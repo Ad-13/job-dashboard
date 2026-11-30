@@ -1,13 +1,9 @@
 import type { ReactNode } from 'react';
 import styles from './Badge.module.css';
 
-export function Badge({
-  tone = 'neutral',
-  children,
-}: {
-  tone?: 'neutral' | 'accent' | 'warning' | 'danger';
-  children: ReactNode;
-}) {
+export type BadgeTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger';
+
+export function Badge({ tone = 'neutral', children }: { tone?: BadgeTone; children: ReactNode }) {
   return (
     <span className={styles.badge} data-tone={tone}>
       {children}

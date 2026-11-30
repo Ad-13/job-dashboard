@@ -7,13 +7,12 @@
   background: var(--color-idle);
 
   &[data-state="lit"] {
-    background: var(--color-accent);
+    background: var(--color-success);
     box-shadow: var(--lamp-glow);
     animation: var(--lamp-animation);
   }
 
   &[data-state="dim"] {
     background: var(--color-accent);
-    opacity: 0.45;
   }
 }

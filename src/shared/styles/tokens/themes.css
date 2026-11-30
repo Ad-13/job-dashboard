@@ -1,45 +1,51 @@
 /*
  * Semantic colour roles. Components ask for a role ("accent", "surface"),
- * the active theme answers with a colour. Dark is the default; the
- * appearance store sets data-theme from the saved choice or the OS setting.
+ * the active theme answers with a colour. Palette: graphite neutrals with a
+ * slight blue bias and one indigo accent; status colours are separate from it.
  */
 :root,
 :root[data-theme="dark"] {
-  --color-bg: var(--ink-950);
-  --color-surface: var(--ink-900);
-  --color-surface-raised: var(--ink-850);
-  --color-line: var(--ink-800);
-  --color-line-strong: var(--ink-700);
-  --color-text: var(--mist-50);
-  --color-text-muted: var(--mist-500);
-  --color-accent: var(--teal-300);
-  --color-accent-soft: color-mix(in srgb, var(--teal-300) 11%, transparent);
-  --color-on-accent: var(--ink-950);
-  --color-warning: var(--amber-300);
-  --color-warning-soft: color-mix(in srgb, var(--amber-300) 12%, transparent);
-  --color-danger: var(--rose-300);
-  --color-danger-soft: color-mix(in srgb, var(--rose-300) 12%, transparent);
-  --color-idle: var(--ink-700);
-  --glow-accent: 0 0 14px 2px color-mix(in srgb, var(--teal-300) 35%, transparent);
+  --color-bg: #0f1115;
+  --color-surface: #15181e;
+  --color-surface-raised: #1c2027;
+  --color-line: #242933;
+  --color-line-strong: #323946;
+  --color-text: #e8eaef;
+  --color-text-muted: #8c95a5;
+  --color-accent: #8f97ff;
+  --color-accent-soft: color-mix(in srgb, #8f97ff 14%, transparent);
+  --color-on-accent: #0f1115;
+  --color-success: #5fcf96;
+  --color-success-soft: color-mix(in srgb, #5fcf96 14%, transparent);
+  --color-warning: #f0b860;
+  --color-warning-soft: color-mix(in srgb, #f0b860 13%, transparent);
+  --color-danger: #f2877e;
+  --color-danger-soft: color-mix(in srgb, #f2877e 13%, transparent);
+  --color-idle: #3b4251;
+  --shadow-card: none;
+  --glow-accent: 0 0 0 3px color-mix(in srgb, #5fcf96 18%, transparent);
   color-scheme: dark;
 }
 
 :root[data-theme="light"] {
-  --color-bg: var(--mist-50);
-  --color-surface: var(--white);
-  --color-surface-raised: var(--mist-100);
-  --color-line: var(--mist-200);
-  --color-line-strong: #c3ced6;
-  --color-text: var(--navy-900);
-  --color-text-muted: var(--slate-600);
-  --color-accent: var(--teal-600);
-  --color-accent-soft: color-mix(in srgb, var(--teal-600) 13%, transparent);
-  --color-on-accent: var(--white);
-  --color-warning: var(--amber-700);
-  --color-warning-soft: color-mix(in srgb, var(--amber-300) 22%, transparent);
-  --color-danger: var(--rose-700);
-  --color-danger-soft: color-mix(in srgb, var(--rose-300) 22%, transparent);
-  --color-idle: #c3ced6;
-  --glow-accent: 0 0 0 4px color-mix(in srgb, var(--teal-600) 14%, transparent);
+  --color-bg: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-surface-raised: #f1f3f6;
+  --color-line: #e4e7ec;
+  --color-line-strong: #cfd5de;
+  --color-text: #111827;
+  --color-text-muted: #5f6b7b;
+  --color-accent: #4f55d9;
+  --color-accent-soft: color-mix(in srgb, #4f55d9 10%, transparent);
+  --color-on-accent: #ffffff;
+  --color-success: #17824a;
+  --color-success-soft: color-mix(in srgb, #17824a 10%, transparent);
+  --color-warning: #a96500;
+  --color-warning-soft: color-mix(in srgb, #f0b860 22%, transparent);
+  --color-danger: #c2392f;
+  --color-danger-soft: color-mix(in srgb, #c2392f 10%, transparent);
+  --color-idle: #c7ced8;
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.05);
+  --glow-accent: 0 0 0 3px color-mix(in srgb, #17824a 16%, transparent);
   color-scheme: light;
 }

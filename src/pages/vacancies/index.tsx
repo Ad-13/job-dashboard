@@ -1,3 +1,138 @@
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { useSearchParams } from 'react-router';
+import {
+  packageCommand,
+  useVacancyRepository,
+  VACANCY_STATUSES,
+  VacancyList,
+  VacancyRow,
+  type VacancyStatus,
+  type VacancyTier,
+  vacanciesQuery,
+} from '@/entities/vacancy';
+import { CopyCommandButton } from '@/features/copy-command/CopyCommandButton';
+import { useChangeVacancyStatus } from '@/features/vacancy-status/useChangeVacancyStatus';
+import { Badge, Button, PageHeader, Panel, Segmented } from '@/shared/ui';
+import styles from './VacanciesPage.module.css';
+
+type TierFilter = 'all' | VacancyTier;
+type StatusFilter = 'all' | VacancyStatus;
+
+const TIER_ORDER = { A: 0, B: 1, C: 2 } as const;
+
+/** Filters live in the URL (?tier=A&status=new): they survive navigation and the last-location restore. */
+function useFilters() {
+  const [params, setParams] = useSearchParams();
+  const tier = (
+    ['A', 'B', 'C'].includes(params.get('tier') ?? '') ? params.get('tier') : 'all'
+  ) as TierFilter;
+  const rawStatus = params.get('status') ?? 'new';
+  const status = ([...VACANCY_STATUSES, 'all'] as string[]).includes(rawStatus)
+    ? (rawStatus as StatusFilter)
+    : 'new';
+  const set = (key: 'tier' | 'status', value: string) =>
+    setParams((prev) => {
+      const next = new URLSearchParams(prev);
+      next.set(key, value);
+      return next;
+    });
+  return {
+    tier,
+    status,
+    setTier: (v: TierFilter) => set('tier', v),
+    setStatus: (v: StatusFilter) => set('status', v),
+  };
+}
+
 export function VacanciesPage() {
-  return <h1>Vacancies</h1>;
+  const { data } = useSuspenseQuery(vacanciesQuery(useVacancyRepository()));
+  const { tier, status, setTier, setStatus } = useFilters();
+  const changeStatus = useChangeVacancyStatus();
+
+  const byStatus = (s: StatusFilter) => data.items.filter((v) => s === 'all' || v.status === s);
+  const visible = byStatus(status)
+    .filter((v) => tier === 'all' || v.tier === tier)
+    .sort((a, b) => TIER_ORDER[a.tier] - TIER_ORDER[b.tier] || b.posted.localeCompare(a.posted));
+  const inStatus = byStatus(status);
+
+  return (
+    <div className={styles.page}>
+      <PageHeader
+        title="Vacancies"
+        lede="Found by /job-digest. Copy a command to build the application in the chat."
+      />
+
+      <div className={styles.filters}>
+        <Segmented
+          label="Status"
+          value={status}
+          onChange={setStatus}
+          options={[
+            { value: 'new', label: 'New', count: byStatus('new').length },
+            { value: 'applying', label: 'Applying', count: byStatus('applying').length },
+            { value: 'applied', label: 'Applied', count: byStatus('applied').length },
+            { value: 'skipped', label: 'Skipped', count: byStatus('skipped').length },
+            { value: 'all', label: 'All', count: data.items.length },
+          ]}
+        />
+        <Segmented
+          label="Tier"
+          value={tier}
+          onChange={setTier}
+          options={[
+            { value: 'all', label: 'All tiers' },
+            { value: 'A', label: 'A', count: inStatus.filter((v) => v.tier === 'A').length },
+            { value: 'B', label: 'B', count: inStatus.filter((v) => v.tier === 'B').length },
+            { value: 'C', label: 'C', count: inStatus.filter((v) => v.tier === 'C').length },
+          ]}
+        />
+      </div>
+
+      {data.invalid.length > 0 && (
+        <p className={styles.warning} role="status">
+          <Badge tone="warning">{data.invalid.length} rows skipped</Badge> Sheet rows{' '}
+          {data.invalid.map((r) => r.rowNumber).join(', ')} could not be read. Check dates, tier and
+          status there.
+        </p>
+      )}
+
+      <Panel flush title={`${visible.length} ${visible.length === 1 ? 'vacancy' : 'vacancies'}`}>
+        {visible.length === 0 ? (
+          <p className={styles.empty}>
+            Nothing here. Change the filters or run /job-digest in the chat.
+          </p>
+        ) : (
+          <VacancyList>
+            {visible.map((vacancy) => (
+              <VacancyRow
+                key={vacancy.id}
+                vacancy={vacancy}
+                showStatus={status === 'all'}
+                actions={
+                  <>
+                    {vacancy.status === 'new' && (
+                      <Button
+                        variant="ghost"
+                        disabled={changeStatus.isPending}
+                        onClick={() => changeStatus.mutate({ vacancy, status: 'skipped' })}
+                      >
+                        Skip
+                      </Button>
+                    )}
+                    <CopyCommandButton
+                      command={packageCommand(vacancy)}
+                      label="Copy command"
+                      variant={
+                        vacancy.tier === 'A' && vacancy.status === 'new' ? 'primary' : 'secondary'
+                      }
+                    />
+                  </>
+                }
+              />
+            ))}
+          </VacancyList>
+        )}
+      </Panel>
+    </div>
+  );
 }

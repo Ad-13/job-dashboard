@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 import { safeStorage } from './safe-storage';
 
 export type ColorScheme = 'system' | 'light' | 'dark';
-export const SKINS = ['calm'] as const;
+export const SKINS = ['studio', 'calm'] as const;
 export type Skin = (typeof SKINS)[number];
 
 export interface Appearance {
@@ -11,7 +11,7 @@ export interface Appearance {
 }
 
 const STORAGE_KEY = 'job-dashboard:appearance';
-const DEFAULT: Appearance = { scheme: 'system', skin: 'calm' };
+const DEFAULT: Appearance = { scheme: 'system', skin: 'studio' };
 
 function load(): Appearance {
   try {

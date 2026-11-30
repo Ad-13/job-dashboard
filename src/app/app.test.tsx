@@ -26,6 +26,7 @@ describe('app', () => {
 
     expect(await screen.findByRole('heading', { level: 1, name: /^Today/ })).toBeInTheDocument();
     expect(screen.getByText(/2 strong matches to apply to/)).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: 'Copy command' })).toHaveLength(3);
     expect(transport.calls).toBe(1);
   });
 });

@@ -30,10 +30,10 @@ export function AppShell() {
         <nav aria-label="Main" className={styles.nav}>
           {NAV_ITEMS.map(({ to, label, icon: Icon, ...rest }) => (
             <NavLink key={to} to={to} end={'end' in rest} className={styles.navItem}>
-              <Icon size={20} strokeWidth={1.8} aria-hidden />
+              <Icon size={17} strokeWidth={1.8} aria-hidden />
               {label}
               {to === '/vacancies' && newCount > 0 && (
-                <span className={styles.count}>{newCount} new</span>
+                <span className={styles.count}>{newCount}</span>
               )}
             </NavLink>
           ))}

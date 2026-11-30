@@ -3,11 +3,10 @@
  * A new skin = a copy of this file with other values (or other primitives),
  * selected with data-skin on <html>. Components never hard-code these values.
  */
-:root,
 :root[data-skin="calm"] {
   /* typography roles */
-  --font-ui: var(--font-onest);
-  --font-display: var(--font-bricolage);
+  --font-ui: var(--font-geist);
+  --font-display: var(--font-geist);
   --text-base: 1.0625rem; /* 17px: a little larger than the browser default */
   --text-small: 0.9375rem;
   --text-tiny: 0.8125rem;

@@ -26,8 +26,7 @@
   --rose-700: #b3373a;
 
   /* type */
-  --font-onest: "Onest Variable", "Segoe UI", system-ui, sans-serif;
-  --font-bricolage: "Bricolage Grotesque Variable", "Onest Variable", system-ui, sans-serif;
+  --font-geist: "Geist Variable", "Inter", "Segoe UI", system-ui, sans-serif;
 
   /* spacing scale (4px base) */
   --space-1: 4px;

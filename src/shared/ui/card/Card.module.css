@@ -16,10 +16,32 @@
   background: var(--card-bg);
   border: var(--card-border);
   border-radius: var(--panel-radius);
-  padding: var(--panel-padding);
   box-shadow: var(--card-shadow);
+  min-width: 0;
 }
 
-.panelTitle {
-  margin-bottom: var(--space-4);
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--panel-padding);
+
+  & h2 {
+    font-size: var(--heading-2);
+  }
+}
+
+.panelBody {
+  padding: 0 var(--panel-padding) var(--panel-padding);
+}
+
+.panel[data-flush] {
+  & .panelHeader {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  & .panelBody {
+    padding: 0;
+  }
 }

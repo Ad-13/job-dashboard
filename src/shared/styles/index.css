@@ -13,11 +13,11 @@
  */
 @layer reset, tokens, skin, base, components, utilities;
 
-@import "@fontsource-variable/onest";
-@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/geist";
 @import "./reset.css" layer(reset);
 @import "./tokens/primitives.css" layer(tokens);
 @import "./tokens/themes.css" layer(tokens);
+@import "./skins/studio.css" layer(skin);
 @import "./skins/calm.css" layer(skin);
 @import "./base.css" layer(base);
 @import "./utilities.css" layer(utilities);

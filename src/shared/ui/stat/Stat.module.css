@@ -1,14 +1,35 @@
+.strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  background: var(--card-bg);
+  border: var(--card-border);
+  border-radius: var(--panel-radius);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+
+  & > * + * {
+    border-left: 1px solid var(--color-line);
+  }
+}
+
 .stat {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-}
-
-.value {
-  font: 600 1.9rem / 1 var(--font-display);
+  gap: 4px;
+  padding: var(--space-4) var(--space-5);
 }
 
 .label {
   font-size: var(--text-small);
+  color: var(--color-text-muted);
+}
+
+.value {
+  font: 600 1.625rem / 1.15 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.hint {
+  font-size: var(--text-tiny);
   color: var(--color-text-muted);
 }

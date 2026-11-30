@@ -1,42 +1,41 @@
-/* Wide working column for what to do now, narrow side column for time-sensitive context. */
 .page {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
-  gap: var(--page-gap);
-  align-content: start;
-
-  & > header {
-    grid-column: 1 / -1;
-  }
-}
-
-.week {
-  display: flex;
-  gap: var(--space-6);
-}
-
-.main {
-  min-width: 0;
-}
-
-.sectionTitle {
-  margin-bottom: var(--space-4);
-}
-
-.list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--page-gap);
+}
+
+/* Wide column for what to do now, narrow column for time-sensitive context. */
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: var(--page-gap);
+  align-items: start;
 }
 
 .side {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--page-gap);
+}
+
+.panelLink {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-accent);
+  }
 }
 
 .empty {
+  padding: var(--space-6) var(--space-5);
   color: var(--color-text-muted);
+}
+
+.muted {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
 }
 
 .followUps {
@@ -48,27 +47,16 @@
 .followUp {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 2px var(--space-3);
+  align-items: center;
+  gap: 4px var(--space-3);
 
-  & b {
-    font-weight: 600;
+  & > :last-child {
+    grid-column: 1 / -1;
   }
 }
 
-.when {
-  color: var(--color-warning);
-  font-size: var(--text-small);
-  font-weight: 500;
-
-  &[data-overdue] {
-    color: var(--color-danger);
-  }
-}
-
-.what {
-  grid-column: 1 / -1;
-  color: var(--color-text-muted);
-  font-size: var(--text-small);
+.company {
+  font-weight: 600;
 }
 
 .funnel {
@@ -79,7 +67,7 @@
 
 .bar {
   display: grid;
-  grid-template-columns: 92px 1fr 32px;
+  grid-template-columns: 80px 1fr 28px;
   align-items: center;
   gap: var(--space-3);
   font-size: var(--text-small);
@@ -87,8 +75,8 @@
 
 .track {
   display: block;
-  height: 10px;
-  border-radius: var(--radius-xs);
+  height: 6px;
+  border-radius: 3px;
   background: var(--color-surface-raised);
   overflow: hidden;
 }
@@ -104,10 +92,11 @@
 .count {
   text-align: right;
   color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 1080px) {
-  .page {
+  .columns {
     grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -1,0 +1,54 @@
+/*
+ * Skin "studio" (default): a working tool, not a poster. Compact type scale,
+ * small radii, hairline borders, lists inside panels instead of floating cards.
+ * Same token names as skins/calm.css, so switching skins needs no component changes.
+ */
+:root,
+:root[data-skin="studio"] {
+  --font-ui: var(--font-geist);
+  --font-display: var(--font-geist);
+  --text-base: 1rem;
+  --text-small: 0.875rem;
+  --text-tiny: 0.8125rem;
+  --leading: 1.5;
+  --heading-1: 1.625rem;
+  --heading-2: 0.9375rem;
+  --heading-weight: 600;
+  --heading-tracking: -0.015em;
+
+  --rail-width: 240px;
+  --rail-padding: var(--space-4) var(--space-3);
+  --content-max-width: 1320px;
+  --page-gutter: clamp(16px, 3vw, 40px);
+  --page-padding-block: var(--space-6);
+  --page-gap: var(--space-5);
+
+  --nav-item-padding: 7px var(--space-3);
+  --nav-item-radius: 7px;
+  --nav-item-active-bg: var(--color-surface-raised);
+
+  --card-bg: var(--color-surface);
+  --card-border: 1px solid var(--color-line);
+  --card-radius: 10px;
+  --card-padding: var(--space-4) var(--space-5);
+  --card-shadow: var(--shadow-card);
+  --card-hover-border-color: var(--color-line-strong);
+  --card-hover-lift: 0px;
+  --panel-radius: 12px;
+  --panel-padding: var(--space-5);
+
+  --control-height: 34px;
+  --control-padding-inline: 12px;
+  --control-radius: 7px;
+  --badge-radius: 6px;
+  --focus-ring: 2px solid var(--color-accent);
+
+  --lamp-size: 8px;
+  --lamp-glow: var(--glow-accent);
+  --lamp-animation: none;
+
+  --transition-colors:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  --transition-lift: transform var(--duration-base) var(--ease-out);
+}
