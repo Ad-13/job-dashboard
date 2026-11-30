@@ -9,7 +9,7 @@ import {
   SAMPLE_VACANCY_ROWS,
   type VacancyRepository,
 } from '@/entities/vacancy';
-import { createClaudeSheetTransport } from '@/shared/api/claude-sheet-transport';
+import { createClaudeSheetTransport, isRetryableError } from '@/shared/api/claude-sheet-transport';
 import { createFakeSheetTransport } from '@/shared/api/fake-sheet-transport';
 import { createBatchingSheetClient, type SheetTransport } from '@/shared/api/sheet-client';
 import { env } from '@/shared/config/env';
@@ -44,7 +44,14 @@ export function createAppDeps(transport?: SheetTransport): AppDeps {
     // Sheet data changes only when the chat or the user edits it: one minute of freshness
     // avoids refetching on every page switch, and a refocus pulls in edits made in the chat.
     queryClient: new QueryClient({
-      defaultOptions: { queries: { staleTime: 60_000, retry: 1, refetchOnWindowFocus: true } },
+      defaultOptions: {
+        queries: {
+          staleTime: 60_000,
+          refetchOnWindowFocus: true,
+          // One retry for transient failures; a missing connector or lapsed login will not fix itself.
+          retry: (failureCount, error) => failureCount < 1 && isRetryableError(error),
+        },
+      },
     }),
     vacancies: createVacancyRepository(client),
     applications: createApplicationRepository(client),
