@@ -1,8 +1,21 @@
 import { useQuery } from '@tanstack/react-query';
-import { BarChart3, BriefcaseBusiness, Network, ScrollText, Settings, Sun } from 'lucide-react';
+import {
+  BarChart3,
+  BriefcaseBusiness,
+  ExternalLink,
+  Network,
+  RefreshCw,
+  ScrollText,
+  Settings,
+  Sheet,
+  Sun,
+} from 'lucide-react';
 import { NavLink, Outlet } from 'react-router';
 import { useVacancyRepository, vacanciesQuery } from '@/entities/vacancy';
 import { AppearanceToggle } from '@/features/appearance/AppearanceToggle';
+import { useRefreshData } from '@/features/refresh-data/useRefreshData';
+import { SPREADSHEET_ID } from '@/shared/config/sheet';
+import { cx } from '@/shared/lib/cx';
 import { VacancyQuickView } from '@/widgets/vacancy-quick-view/VacancyQuickView';
 import styles from './AppShell.module.css';
 
@@ -15,11 +28,14 @@ const NAV_ITEMS = [
   { to: '/settings', label: 'Settings', icon: Settings },
 ] as const;
 
+const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/edit`;
+
 /** Persistent frame: navigation rail + the current page. */
 export function AppShell() {
   // Not suspense: the rail must render even while vacancies are still loading.
   const { data } = useQuery(vacanciesQuery(useVacancyRepository()));
   const newCount = data?.items.filter((v) => v.status === 'new').length ?? 0;
+  const { isRefreshing, refresh } = useRefreshData();
 
   return (
     <div className={styles.app}>
@@ -40,6 +56,33 @@ export function AppShell() {
           ))}
         </nav>
         <div className={styles.footer}>
+          <div className={styles.tools}>
+            <button
+              type="button"
+              className={styles.navItem}
+              onClick={refresh}
+              disabled={isRefreshing}
+              title="Re-read the Google Sheet"
+            >
+              <RefreshCw
+                size={17}
+                strokeWidth={1.8}
+                aria-hidden
+                className={cx(isRefreshing && styles.spinning)}
+              />
+              {isRefreshing ? 'Refreshing…' : 'Refresh'}
+            </button>
+            <a
+              className={styles.navItem}
+              href={SHEET_URL}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              <Sheet size={17} strokeWidth={1.8} aria-hidden />
+              Open sheet
+              <ExternalLink size={13} aria-hidden className={styles.trailing} />
+            </a>
+          </div>
           <AppearanceToggle />
         </div>
       </aside>
