@@ -2,6 +2,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   background: var(--card-bg);
+  backdrop-filter: var(--card-backdrop, none);
   border: var(--card-border);
   border-radius: var(--panel-radius);
   box-shadow: var(--card-shadow);

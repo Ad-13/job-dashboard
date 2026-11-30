@@ -16,7 +16,8 @@
 }
 
 body {
-  background: var(--color-bg);
+  background: var(--app-bg, var(--color-bg));
+  background-attachment: fixed;
   color: var(--color-text);
   font: 400 var(--text-base) / var(--leading) var(--font-ui);
 }

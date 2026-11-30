@@ -20,7 +20,7 @@
   }
 
   &[data-variant="primary"] {
-    background: var(--color-accent);
+    background: var(--accent-fill, var(--color-accent));
     border-color: transparent;
     color: var(--color-on-accent);
 

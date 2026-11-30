@@ -12,7 +12,8 @@
   gap: var(--space-5);
   height: 100vh;
   padding: var(--rail-padding);
-  background: var(--color-surface);
+  background: var(--rail-bg, var(--color-surface));
+  backdrop-filter: var(--card-backdrop, none);
   border-right: 1px solid var(--color-line);
 }
 

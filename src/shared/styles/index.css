@@ -18,6 +18,7 @@
 @import "./tokens/primitives.css" layer(tokens);
 @import "./tokens/themes.css" layer(tokens);
 @import "./skins/studio.css" layer(skin);
+@import "./skins/aurora.css" layer(skin);
 @import "./skins/calm.css" layer(skin);
 @import "./base.css" layer(base);
 @import "./utilities.css" layer(utilities);

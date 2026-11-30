@@ -13,6 +13,7 @@ import {
 import { CopyCommandButton } from '@/features/copy-command/CopyCommandButton';
 import { useChangeVacancyStatus } from '@/features/vacancy-status/useChangeVacancyStatus';
 import { Badge, Button, PageHeader, Panel, Segmented } from '@/shared/ui';
+import { usePreviewLink } from '@/widgets/vacancy-quick-view/VacancyQuickView';
 import styles from './VacanciesPage.module.css';
 
 type TierFilter = 'all' | VacancyTier;
@@ -48,6 +49,7 @@ export function VacanciesPage() {
   const { data } = useSuspenseQuery(vacanciesQuery(useVacancyRepository()));
   const { tier, status, setTier, setStatus } = useFilters();
   const changeStatus = useChangeVacancyStatus();
+  const openPreview = usePreviewLink();
 
   const byStatus = (s: StatusFilter) => data.items.filter((v) => s === 'all' || v.status === s);
   const visible = byStatus(status)
@@ -110,6 +112,9 @@ export function VacanciesPage() {
                 showStatus={status === 'all'}
                 actions={
                   <>
+                    <Button variant="ghost" onClick={() => openPreview(vacancy.id)}>
+                      Details
+                    </Button>
                     {vacancy.status === 'new' && (
                       <Button
                         variant="ghost"

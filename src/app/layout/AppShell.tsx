@@ -3,6 +3,7 @@ import { BarChart3, BriefcaseBusiness, Network, ScrollText, Settings, Sun } from
 import { NavLink, Outlet } from 'react-router';
 import { useVacancyRepository, vacanciesQuery } from '@/entities/vacancy';
 import { AppearanceToggle } from '@/features/appearance/AppearanceToggle';
+import { VacancyQuickView } from '@/widgets/vacancy-quick-view/VacancyQuickView';
 import styles from './AppShell.module.css';
 
 const NAV_ITEMS = [
@@ -45,6 +46,7 @@ export function AppShell() {
       <main className={styles.main}>
         <Outlet />
       </main>
+      <VacancyQuickView />
     </div>
   );
 }

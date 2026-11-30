@@ -7,11 +7,11 @@ import {
   TIER,
   useVacancyRepository,
   VACANCY_STATUSES,
+  VacancyDetails,
   vacanciesQuery,
 } from '@/entities/vacancy';
 import { CopyCommandButton } from '@/features/copy-command/CopyCommandButton';
 import { useChangeVacancyStatus } from '@/features/vacancy-status/useChangeVacancyStatus';
-import { relativeDay } from '@/shared/lib/dates';
 import { Badge, PageHeader, Panel, Segmented } from '@/shared/ui';
 import styles from './VacancyDetailPage.module.css';
 
@@ -30,16 +30,7 @@ export function VacancyDetailPage() {
     );
   }
 
-  const facts: Array<[string, string]> = [
-    ['Company', vacancy.company],
-    ['Mode / location', vacancy.location],
-    ['Language', vacancy.language],
-    ['Source', vacancy.source],
-    ['Posted', vacancy.posted ? `${vacancy.posted} (${relativeDay(vacancy.posted)})` : 'Unknown'],
-    ['Found', vacancy.found],
-    ['Salary', vacancy.salary || 'Not stated'],
-  ];
-  // Only http(s) links are rendered: the value comes from the sheet, which anyone with edit access can change.
+  // Only https links are rendered: the value comes from the sheet, which anyone with edit access can change.
   const safeLink = vacancy.link.startsWith('https://') ? vacancy.link : null;
 
   return (
@@ -61,30 +52,9 @@ export function VacancyDetailPage() {
       />
 
       <div className={styles.columns}>
-        <div className={styles.main}>
-          <Panel title="Why it fits">
-            <p>{vacancy.why || 'No note from the digest.'}</p>
-            {vacancy.flags.length > 0 && (
-              <ul className={styles.flags} aria-label="Caveats">
-                {vacancy.flags.map((flag) => (
-                  <li key={flag}>
-                    <Badge tone="warning">{flag}</Badge>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </Panel>
-          <Panel title="Details">
-            <dl className={styles.facts}>
-              {facts.map(([label, value]) => (
-                <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-            </dl>
-          </Panel>
-        </div>
+        <Panel title="Vacancy">
+          <VacancyDetails vacancy={vacancy} />
+        </Panel>
 
         <aside className={styles.side}>
           <Panel title="Next step">

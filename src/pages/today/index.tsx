@@ -10,7 +10,8 @@ import {
 } from '@/entities/vacancy';
 import { CopyCommandButton } from '@/features/copy-command/CopyCommandButton';
 import { formatLongDate, relativeDay } from '@/shared/lib/dates';
-import { Badge, PageHeader, Panel, Stat, StatStrip } from '@/shared/ui';
+import { Badge, Button, PageHeader, Panel, Stat, StatStrip } from '@/shared/ui';
+import { usePreviewLink } from '@/widgets/vacancy-quick-view/VacancyQuickView';
 import { buildTodaySummary } from './model/summary';
 import styles from './TodayPage.module.css';
 
@@ -22,6 +23,7 @@ export function TodayPage() {
   const summary = buildTodaySummary(vacancies.items, applications.items);
   const maxFunnel = Math.max(1, ...summary.funnel.map((s) => s.count));
   const dueSoon = summary.followUps.filter((f) => f.days <= 3).length;
+  const openPreview = usePreviewLink();
 
   return (
     <div className={styles.page}>
@@ -58,11 +60,16 @@ export function TodayPage() {
                   key={vacancy.id}
                   vacancy={vacancy}
                   actions={
-                    <CopyCommandButton
-                      command={packageCommand(vacancy)}
-                      label="Copy command"
-                      variant={vacancy.tier === 'A' ? 'primary' : 'secondary'}
-                    />
+                    <>
+                      <Button variant="ghost" onClick={() => openPreview(vacancy.id)}>
+                        Details
+                      </Button>
+                      <CopyCommandButton
+                        command={packageCommand(vacancy)}
+                        label="Copy command"
+                        variant={vacancy.tier === 'A' ? 'primary' : 'secondary'}
+                      />
+                    </>
                   }
                 />
               ))}
