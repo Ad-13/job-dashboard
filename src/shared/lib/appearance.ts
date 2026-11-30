@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 import { safeStorage } from './safe-storage';
 
 export type ColorScheme = 'system' | 'light' | 'dark';
-export const SKINS = ['aurora', 'studio', 'calm'] as const;
+export const SKINS = ['aurora', 'slate', 'studio', 'calm'] as const;
 export type Skin = (typeof SKINS)[number];
 
 export interface Appearance {

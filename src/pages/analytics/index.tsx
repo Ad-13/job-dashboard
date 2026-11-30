@@ -118,7 +118,7 @@ export function AnalyticsPage() {
                 <Bar
                   dataKey="found"
                   name="Found"
-                  fill="var(--color-text-muted)"
+                  fill="var(--chart-2, var(--color-text-muted))"
                   fillOpacity={0.45}
                   radius={[4, 4, 0, 0]}
                   maxBarSize={32}
@@ -151,7 +151,7 @@ export function AnalyticsPage() {
               <Bar
                 dataKey="count"
                 name="Vacancies"
-                fill="var(--color-success)"
+                fill="var(--chart-3, var(--color-success))"
                 radius={[4, 4, 0, 0]}
                 barSize={36}
               />

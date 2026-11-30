@@ -1,0 +1,76 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--page-gap);
+}
+
+/* React Flow reads its colours from --xy-* variables: map them to the theme tokens. */
+.flow {
+  height: 360px;
+  --xy-background-color: transparent;
+  --xy-background-pattern-color: var(--color-line);
+  --xy-edge-stroke: var(--color-line-strong);
+  --xy-edge-label-background-color: var(--color-bg);
+  --xy-edge-label-color: var(--color-text-muted);
+
+  /* The reset caps svg at max-width: 100%. React Flow edge svgs sit in a 0-wide
+     container, so the cap made them 0 px wide and the browser skipped drawing them. */
+  & :global(svg) {
+    max-width: none;
+  }
+
+  & :global(.react-flow__edge-text) {
+    font-size: 11px;
+  }
+
+  & :global(.react-flow__edge-textbg) {
+    fill: var(--color-bg);
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--page-gap);
+}
+
+.summary {
+  font-size: var(--text-small);
+}
+
+.io {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-small);
+
+  & div {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  & dt {
+    min-width: 52px;
+    color: var(--color-text-muted);
+  }
+
+  & dd {
+    margin: 0;
+  }
+}
+
+.command {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+
+  & code {
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: var(--color-surface-raised);
+    font-size: var(--text-tiny);
+  }
+}

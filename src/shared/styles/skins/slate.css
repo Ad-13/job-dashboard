@@ -1,0 +1,116 @@
+/*
+ * Skin "slate": flat charcoal panels with thin borders, a teal accent and
+ * gold / lavender as secondary colours. No gradients, no blur: depth comes
+ * from three close shades of grey (page, rail, card) and 1px lines.
+ * Like "aurora", it overrides colour roles, because the palette is the look.
+ */
+:root[data-skin="slate"] {
+  --font-ui: var(--font-geist);
+  --font-display: var(--font-geist);
+  --text-base: 0.9375rem;
+  --text-small: 0.8125rem;
+  --text-tiny: 0.75rem;
+  --leading: 1.5;
+  --heading-1: 1.5rem;
+  --heading-2: 0.9375rem;
+  --heading-weight: 600;
+  --heading-tracking: -0.01em;
+
+  --rail-width: 224px;
+  --rail-padding: var(--space-4) var(--space-3);
+  --content-max-width: 1360px;
+  --page-gutter: clamp(16px, 3vw, 32px);
+  --page-padding-block: var(--space-5);
+  --page-gap: var(--space-4);
+
+  --nav-item-padding: 8px 12px;
+  --nav-item-radius: 10px;
+
+  --card-radius: 14px;
+  --card-padding: var(--space-4);
+  --card-hover-lift: 0px;
+  --panel-radius: 16px;
+  --panel-padding: var(--space-4);
+  --card-backdrop: none;
+
+  --control-height: 34px;
+  --control-padding-inline: 14px;
+  --control-radius: 10px;
+  --badge-radius: 999px;
+  --row-padding: 12px var(--space-4);
+  --stat-value: 1.5rem;
+
+  --lamp-size: 8px;
+  --lamp-animation: none;
+  --focus-ring: 2px solid var(--color-accent);
+  --transition-colors:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  --transition-lift: transform var(--duration-base) var(--ease-out);
+}
+
+:root[data-skin="slate"],
+:root[data-skin="slate"][data-theme="dark"] {
+  --color-bg: #111317;
+  --app-bg: #111317;
+  --rail-bg: #15181d;
+  --color-surface: #1a1d23;
+  --color-surface-raised: #22262d;
+  --color-line: #262a31;
+  --color-line-strong: #343a43;
+  --color-text: #e9ecef;
+  --color-text-muted: #8d949e;
+  --color-accent: #45c4b0;
+  --color-accent-soft: rgb(69 196 176 / 0.14);
+  --accent-fill: #45c4b0;
+  --color-on-accent: #0b1714;
+  --color-success: #45c4b0;
+  --color-success-soft: rgb(69 196 176 / 0.14);
+  --color-warning: #e2b85c;
+  --color-warning-soft: rgb(226 184 92 / 0.14);
+  --color-danger: #f0857a;
+  --color-danger-soft: rgb(240 133 122 / 0.14);
+  --color-info: #a99df0;
+  /* Secondary chart series: gold and lavender, like the reference design. */
+  --chart-2: #e2b85c;
+  --chart-3: #a99df0;
+  --color-idle: #343a43;
+  --card-bg: #1a1d23;
+  --card-border: 1px solid #262a31;
+  --card-shadow: none;
+  --nav-item-active-bg: #22262d;
+  --glow-accent: 0 0 8px 0 rgb(69 196 176 / 0.45);
+  color-scheme: dark;
+}
+
+:root[data-skin="slate"][data-theme="light"] {
+  --color-bg: #f4f5f7;
+  --app-bg: #f4f5f7;
+  --rail-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-raised: #eef0f3;
+  --color-line: #e3e6ea;
+  --color-line-strong: #cfd4da;
+  --color-text: #16191d;
+  --color-text-muted: #5f6670;
+  --color-accent: #128a7a;
+  --color-accent-soft: rgb(18 138 122 / 0.1);
+  --accent-fill: #128a7a;
+  --color-on-accent: #ffffff;
+  --color-success: #128a7a;
+  --color-success-soft: rgb(18 138 122 / 0.1);
+  --color-warning: #9a6b00;
+  --color-warning-soft: rgb(226 184 92 / 0.22);
+  --color-danger: #c2412f;
+  --color-danger-soft: rgb(194 65 47 / 0.1);
+  --color-info: #6a5acd;
+  --chart-2: #c99a2e;
+  --chart-3: #7b6ad8;
+  --color-idle: #cfd4da;
+  --card-bg: #ffffff;
+  --card-border: 1px solid #e3e6ea;
+  --card-shadow: 0 1px 2px rgb(16 24 40 / 0.04);
+  --nav-item-active-bg: #eef0f3;
+  --glow-accent: 0 0 0 3px rgb(18 138 122 / 0.15);
+  color-scheme: light;
+}
