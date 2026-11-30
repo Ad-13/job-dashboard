@@ -1,0 +1,22 @@
+/*
+ * Deliberately UNLAYERED. The Claude Artifact host wraps the page in its own skeleton
+ * with an unlayered reset: `:root{color-scheme:light} body{background:#fff;color:#000}`.
+ * Unlayered rules beat every @layer rule regardless of order, so a layered
+ * `body { background: var(--color-bg) }` loses and the page ends up with a white body,
+ * black text and dark tokenised panels at the same time (seen in production, 30.11.2026).
+ * These few properties therefore live outside the layers; this file loads after the host's
+ * reset, so equal specificity + later order wins.
+ */
+:root {
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: 400 var(--text-base) / var(--leading) var(--font-ui);
+}
