@@ -1,0 +1,74 @@
+import { z } from 'zod';
+import type { SheetRow } from '@/shared/api/sheet-client';
+import { stableId } from '@/shared/lib/stable-id';
+
+export const VACANCY_TIERS = ['A', 'B', 'C'] as const;
+export const VACANCY_STATUSES = ['new', 'applying', 'applied', 'skipped'] as const;
+
+export const VacancyTierSchema = z.enum(VACANCY_TIERS);
+export const VacancyStatusSchema = z.enum(VACANCY_STATUSES);
+
+/**
+ * One row of the "Vacancies" tab (columns B..N), written by the /job-digest skill.
+ * The Link column holds a plain URL: the Sheets connector returns formatted values,
+ * so a HYPERLINK label would hide the address from the dashboard.
+ */
+export const VacancySchema = z.object({
+  id: z.string(),
+  rowNumber: z.number().int().positive(),
+  found: z.iso.date(),
+  company: z.string().trim().min(1),
+  title: z.string().trim().min(1),
+  location: z.string().trim(),
+  language: z.string().trim(),
+  source: z.string().trim(),
+  link: z.url(),
+  posted: z.string().trim(),
+  tier: VacancyTierSchema,
+  why: z.string().trim(),
+  flags: z.array(z.string()),
+  salary: z.string().trim(),
+  status: VacancyStatusSchema,
+});
+
+export type Vacancy = z.infer<typeof VacancySchema>;
+export type VacancyTier = z.infer<typeof VacancyTierSchema>;
+export type VacancyStatus = z.infer<typeof VacancyStatusSchema>;
+
+export function vacancyFromRow(row: SheetRow, rowNumber: number): unknown {
+  const [
+    found,
+    company,
+    title,
+    location,
+    language,
+    source,
+    link,
+    posted,
+    tier,
+    why,
+    flags,
+    salary,
+    status,
+  ] = row;
+  return {
+    id: stableId(link ?? `row-${rowNumber}`),
+    rowNumber,
+    found,
+    company,
+    title,
+    location: location ?? '',
+    language: language ?? '',
+    source: source ?? '',
+    link,
+    posted: posted ?? '',
+    tier,
+    why: why ?? '',
+    flags: (flags ?? '')
+      .split(';')
+      .map((f) => f.trim())
+      .filter(Boolean),
+    salary: salary ?? '',
+    status: (status || 'new').toLowerCase(),
+  };
+}

@@ -1,0 +1,65 @@
+import { z } from 'zod';
+import type { SheetRow } from '@/shared/api/sheet-client';
+import { stableId } from '@/shared/lib/stable-id';
+
+const optionalDate = z.union([z.iso.date(), z.literal('')]);
+
+/**
+ * One row of the "Applications" tab (columns B..P), kept by the application-tracker skill.
+ * Link, CV and letter columns currently hold HYPERLINK labels; raw URLs are added
+ * as extra columns in step 0.5.
+ */
+export const ApplicationSchema = z.object({
+  id: z.string(),
+  rowNumber: z.number().int().positive(),
+  dateApplied: optionalDate,
+  company: z.string().trim().min(1),
+  role: z.string().trim().min(1),
+  location: z.string().trim(),
+  source: z.string().trim(),
+  postingDate: optionalDate,
+  status: z.string().trim().min(1),
+  salary: z.string().trim(),
+  nextStep: z.string().trim(),
+  nextStepDate: optionalDate,
+  contact: z.string().trim(),
+  notes: z.string().trim(),
+});
+
+export type Application = z.infer<typeof ApplicationSchema>;
+
+export function applicationFromRow(row: SheetRow, rowNumber: number): unknown {
+  const [
+    dateApplied,
+    company,
+    role,
+    location,
+    source,
+    postingDate,
+    ,
+    ,
+    ,
+    salary,
+    status,
+    nextStep,
+    nextStepDate,
+    contact,
+    notes,
+  ] = row;
+  return {
+    id: stableId(`${company ?? ''}|${role ?? ''}|${rowNumber}`),
+    rowNumber,
+    dateApplied: dateApplied ?? '',
+    company,
+    role,
+    location: location ?? '',
+    source: source ?? '',
+    postingDate: postingDate ?? '',
+    status,
+    salary: salary ?? '',
+    nextStep: nextStep ?? '',
+    nextStepDate: nextStepDate ?? '',
+    contact: contact ?? '',
+    notes: notes ?? '',
+  };
+}
