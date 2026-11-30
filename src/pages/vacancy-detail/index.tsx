@@ -8,9 +8,11 @@ import {
   useVacancyRepository,
   VACANCY_STATUSES,
   VacancyDetails,
+  VacancyDocuments,
   vacanciesQuery,
 } from '@/entities/vacancy';
 import { CopyCommandButton } from '@/features/copy-command/CopyCommandButton';
+import { VacancyNotes } from '@/features/vacancy-notes/VacancyNotes';
 import { useChangeVacancyStatus } from '@/features/vacancy-status/useChangeVacancyStatus';
 import { Badge, PageHeader, Panel, Segmented } from '@/shared/ui';
 import styles from './VacancyDetailPage.module.css';
@@ -74,6 +76,12 @@ export function VacancyDetailPage() {
                   Open posting <ExternalLink size={14} aria-hidden />
                 </a>
               )}
+            </div>
+          </Panel>
+          <Panel title="Application">
+            <div className={styles.stack}>
+              <VacancyDocuments vacancy={vacancy} />
+              <VacancyNotes key={vacancy.id} vacancy={vacancy} />
             </div>
           </Panel>
           <Panel title="Status">

@@ -1,4 +1,4 @@
-import { Background, type Edge, MarkerType, ReactFlow } from '@xyflow/react';
+import { Background, Controls, type Edge, MarkerType, ReactFlow } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import { CopyCommandButton } from '@/features/copy-command/CopyCommandButton';
 import { Badge, type BadgeTone, PageHeader, Panel } from '@/shared/ui';
@@ -78,13 +78,13 @@ export function AgentsPage() {
             nodesDraggable={false}
             nodesConnectable={false}
             elementsSelectable={false}
-            panOnDrag={false}
             zoomOnScroll={false}
-            zoomOnDoubleClick={false}
             preventScrolling={false}
             proOptions={{ hideAttribution: true }}
           >
             <Background gap={24} size={1} />
+            {/* Zoom in/out and "fit" buttons; the wheel scrolls the page, so zoom lives here and in pinch. */}
+            <Controls showInteractive={false} position="bottom-right" />
           </ReactFlow>
         </div>
       </Panel>

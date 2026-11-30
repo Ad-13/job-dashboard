@@ -24,6 +24,20 @@ describe('vacancy repository', () => {
     expect(after.items.filter((v) => v.status === 'skipped')).toHaveLength(1);
   });
 
+  it('saves notes into column R and keeps the generated document links', async () => {
+    const repository = setup();
+    const { items } = await repository.list();
+    const target = items[0];
+    if (!target) throw new Error('sample data missing');
+
+    await repository.updateNotes(target, 'Called HR on Monday');
+
+    const after = (await repository.list()).items.find((v) => v.id === target.id);
+    expect(after?.notes).toBe('Called HR on Monday');
+    expect(after?.cvUrl).toBe(target.cvUrl);
+    expect(after?.letterUrl).toBe(target.letterUrl);
+  });
+
   it('refuses to write when the row now holds another vacancy', async () => {
     const repository = setup();
     await expect(

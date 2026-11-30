@@ -16,6 +16,10 @@ export const SAMPLE_VACANCY_ROWS: SheetRow[] = [
     '',
     '',
     'new',
+    '',
+    'https://docs.google.com/document/d/example-cv',
+    'https://docs.google.com/document/d/example-letter',
+    'Ask about the design system team size.',
   ],
   [
     '2026-11-30',

@@ -4,6 +4,7 @@ import { relativeDay } from '@/shared/lib/dates';
 import { Badge, Lamp } from '@/shared/ui';
 import { STATUS, TIER } from '../model/presentation';
 import type { Vacancy } from '../model/vacancy';
+import { hasDocuments } from './VacancyDocuments';
 import styles from './VacancyRow.module.css';
 
 /** One vacancy as a list row. Actions come from the caller, so the row stays free of business logic. */
@@ -32,11 +33,18 @@ export function VacancyRow({
           <span className={styles.company}>{vacancy.company}</span>
         </div>
         <p className={styles.meta}>{meta}</p>
-        {(vacancy.flags.length > 0 || showStatus) && (
+        {(vacancy.flags.length > 0 || showStatus || hasDocuments(vacancy)) && (
           <ul className={styles.tags} aria-label="Status and caveats">
             {showStatus && (
               <li>
                 <Badge tone={STATUS[vacancy.status].tone}>{STATUS[vacancy.status].label}</Badge>
+              </li>
+            )}
+            {hasDocuments(vacancy) && (
+              <li>
+                <Badge tone="accent">
+                  {vacancy.status === 'applied' ? 'Docs sent' : 'Docs ready'}
+                </Badge>
               </li>
             )}
             {vacancy.flags.map((flag) => (

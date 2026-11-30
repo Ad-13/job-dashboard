@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import {
+  patchCachedVacancy,
   STATUS,
   StaleRowError,
   useVacancyRepository,
@@ -7,7 +8,6 @@ import {
   type VacancyStatus,
   vacancyKeys,
 } from '@/entities/vacancy';
-import type { ParsedRows } from '@/shared/api/parse-rows';
 import { useToast } from '@/shared/ui';
 
 /**
@@ -23,19 +23,9 @@ export function useChangeVacancyStatus() {
   return useMutation({
     mutationFn: ({ vacancy, status }: { vacancy: Vacancy; status: VacancyStatus }) =>
       repository.updateStatus(vacancy, status),
-    onMutate: async ({ vacancy, status }) => {
-      await queryClient.cancelQueries({ queryKey: vacancyKeys.all });
-      const previous = queryClient.getQueryData<ParsedRows<Vacancy>>(vacancyKeys.list());
-      queryClient.setQueryData<ParsedRows<Vacancy>>(
-        vacancyKeys.list(),
-        (old) =>
-          old && {
-            ...old,
-            items: old.items.map((v) => (v.id === vacancy.id ? { ...v, status } : v)),
-          },
-      );
-      return { previous };
-    },
+    onMutate: async ({ vacancy, status }) => ({
+      previous: await patchCachedVacancy(queryClient, vacancy.id, { status }),
+    }),
     onError: (error, _variables, context) => {
       if (context?.previous) queryClient.setQueryData(vacancyKeys.list(), context.previous);
       toast.add({

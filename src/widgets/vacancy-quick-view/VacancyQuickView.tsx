@@ -9,9 +9,11 @@ import {
   useVacancyRepository,
   VACANCY_STATUSES,
   VacancyDetails,
+  VacancyDocuments,
   vacanciesQuery,
 } from '@/entities/vacancy';
 import { CopyCommandButton } from '@/features/copy-command/CopyCommandButton';
+import { VacancyNotes } from '@/features/vacancy-notes/VacancyNotes';
 import { useChangeVacancyStatus } from '@/features/vacancy-status/useChangeVacancyStatus';
 import { Badge, Segmented } from '@/shared/ui';
 import styles from './VacancyQuickView.module.css';
@@ -102,6 +104,9 @@ export function VacancyQuickView() {
                 onChange={(status) => changeStatus.mutate({ vacancy, status })}
                 options={VACANCY_STATUSES.map((value) => ({ value, label: STATUS[value].label }))}
               />
+
+              <VacancyDocuments vacancy={vacancy} />
+              <VacancyNotes key={vacancy.id} vacancy={vacancy} />
 
               <div className={styles.body}>
                 <VacancyDetails vacancy={vacancy} descriptionOpen />

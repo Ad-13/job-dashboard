@@ -12,6 +12,13 @@
   --xy-edge-stroke: var(--color-line-strong);
   --xy-edge-label-background-color: var(--color-bg);
   --xy-edge-label-color: var(--color-text-muted);
+  --xy-controls-button-background-color: var(--color-surface-raised);
+  --xy-controls-button-background-color-hover: var(--color-surface);
+  --xy-controls-button-color: var(--color-text);
+  --xy-controls-button-color-hover: var(--color-text);
+  --xy-controls-button-border-color: var(--color-line);
+  --xy-controls-box-shadow: none;
+  cursor: grab;
 
   /* The reset caps svg at max-width: 100%. React Flow edge svgs sit in a 0-wide
      container, so the cap made them 0 px wide and the browser skipped drawing them. */

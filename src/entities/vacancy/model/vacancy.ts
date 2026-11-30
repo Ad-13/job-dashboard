@@ -9,7 +9,7 @@ export const VacancyTierSchema = z.enum(VACANCY_TIERS);
 export const VacancyStatusSchema = z.enum(VACANCY_STATUSES);
 
 /**
- * One row of the "Vacancies" tab (columns B..O), written by the /job-digest skill.
+ * One row of the "Vacancies" tab (columns B..R), written by the /job-digest skill.
  * The Link column holds a plain URL: the Sheets connector returns formatted values,
  * so a HYPERLINK label would hide the address from the dashboard.
  */
@@ -31,6 +31,11 @@ export const VacancySchema = z.object({
   status: VacancyStatusSchema,
   /** Full posting text (column O), saved by /job-digest. Empty for rows saved before it existed. */
   description: z.string(),
+  /** Google Docs links written by /job-application-package (columns P, Q). Empty until generated. */
+  cvUrl: z.string().trim(),
+  letterUrl: z.string().trim(),
+  /** Andrew's own notes (column R), edited from the dashboard. */
+  notes: z.string(),
 });
 
 export type Vacancy = z.infer<typeof VacancySchema>;
@@ -53,6 +58,9 @@ export function vacancyFromRow(row: SheetRow, rowNumber: number): unknown {
     salary,
     status,
     description,
+    cvUrl,
+    letterUrl,
+    notes,
   ] = row;
   return {
     id: stableId(link ?? `row-${rowNumber}`),
@@ -74,5 +82,8 @@ export function vacancyFromRow(row: SheetRow, rowNumber: number): unknown {
     salary: salary ?? '',
     status: (status || 'new').toLowerCase(),
     description: description ?? '',
+    cvUrl: cvUrl ?? '',
+    letterUrl: letterUrl ?? '',
+    notes: notes ?? '',
   };
 }
