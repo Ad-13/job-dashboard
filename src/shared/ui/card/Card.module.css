@@ -1,0 +1,25 @@
+.card {
+  background: var(--card-bg);
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  padding: var(--card-padding);
+  box-shadow: var(--card-shadow);
+  transition: var(--transition-colors), var(--transition-lift);
+
+  &[data-interactive]:hover {
+    border-color: var(--card-hover-border-color);
+    transform: translateY(var(--card-hover-lift));
+  }
+}
+
+.panel {
+  background: var(--card-bg);
+  border: var(--card-border);
+  border-radius: var(--panel-radius);
+  padding: var(--panel-padding);
+  box-shadow: var(--card-shadow);
+}
+
+.panelTitle {
+  margin-bottom: var(--space-4);
+}

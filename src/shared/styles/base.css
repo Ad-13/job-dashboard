@@ -1,0 +1,32 @@
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: 400 var(--text-base) / var(--leading) var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color var(--duration-slow) var(--ease-out),
+    color var(--duration-slow) var(--ease-out);
+}
+
+h1 {
+  font: var(--heading-weight) var(--heading-1) / 1.05 var(--font-display);
+  letter-spacing: var(--heading-tracking);
+  text-wrap: balance;
+}
+
+h2 {
+  font: 600 var(--heading-2) / 1.2 var(--font-display);
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-accent-soft);
+}

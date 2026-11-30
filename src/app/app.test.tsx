@@ -24,7 +24,7 @@ describe('app', () => {
       </AppProviders>,
     );
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Today' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: /^Today/ })).toBeInTheDocument();
     expect(screen.getByText(/2 strong matches to apply to/)).toBeInTheDocument();
     expect(transport.calls).toBe(1);
   });

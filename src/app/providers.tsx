@@ -2,6 +2,7 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { lazy, type ReactNode, Suspense } from 'react';
 import { ApplicationRepositoryContext } from '@/entities/application';
 import { VacancyRepositoryContext } from '@/entities/vacancy';
+import { ToastProvider } from '@/shared/ui';
 import type { AppDeps } from './deps';
 
 // Devtools are loaded only in development, so they never reach the published bundle.
@@ -16,7 +17,7 @@ export function AppProviders({ deps, children }: { deps: AppDeps; children: Reac
     <QueryClientProvider client={deps.queryClient}>
       <VacancyRepositoryContext value={deps.vacancies}>
         <ApplicationRepositoryContext value={deps.applications}>
-          {children}
+          <ToastProvider>{children}</ToastProvider>
         </ApplicationRepositoryContext>
       </VacancyRepositoryContext>
       <Suspense>

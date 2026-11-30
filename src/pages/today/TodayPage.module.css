@@ -1,0 +1,113 @@
+/* Wide working column for what to do now, narrow side column for time-sensitive context. */
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: var(--page-gap);
+  align-content: start;
+
+  & > header {
+    grid-column: 1 / -1;
+  }
+}
+
+.week {
+  display: flex;
+  gap: var(--space-6);
+}
+
+.main {
+  min-width: 0;
+}
+
+.sectionTitle {
+  margin-bottom: var(--space-4);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.empty {
+  color: var(--color-text-muted);
+}
+
+.followUps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.followUp {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px var(--space-3);
+
+  & b {
+    font-weight: 600;
+  }
+}
+
+.when {
+  color: var(--color-warning);
+  font-size: var(--text-small);
+  font-weight: 500;
+
+  &[data-overdue] {
+    color: var(--color-danger);
+  }
+}
+
+.what {
+  grid-column: 1 / -1;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.funnel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: 92px 1fr 32px;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-small);
+}
+
+.track {
+  display: block;
+  height: 10px;
+  border-radius: var(--radius-xs);
+  background: var(--color-surface-raised);
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-accent);
+  transition: width var(--duration-slow) var(--ease-out);
+}
+
+.count {
+  text-align: right;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 1080px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

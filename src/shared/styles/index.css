@@ -1,0 +1,23 @@
+/*
+ * Design system entry. Cascade layers fix the order once, so a later file can never
+ * accidentally override an earlier layer by specificity:
+ *   reset → tokens → skin → base → components (CSS Modules) → utilities
+ *
+ * How to restyle the app:
+ *   colours only            → tokens/themes.css (semantic colour roles per light/dark)
+ *   shape, density, type,   → skins/<name>.css (component tokens: radii, paddings, sizes,
+ *   elevation, motion          font roles, glow, animation). Add a new skin file with the
+ *                              same token names and switch it in Settings.
+ *   layout / representation → the components in shared/ui and the page widgets; they read
+ *                              only component tokens, never raw values.
+ */
+@layer reset, tokens, skin, base, components, utilities;
+
+@import "@fontsource-variable/onest";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "./reset.css" layer(reset);
+@import "./tokens/primitives.css" layer(tokens);
+@import "./tokens/themes.css" layer(tokens);
+@import "./skins/calm.css" layer(skin);
+@import "./base.css" layer(base);
+@import "./utilities.css" layer(utilities);

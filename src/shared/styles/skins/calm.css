@@ -1,0 +1,67 @@
+/*
+ * Skin "calm": the visual language of the app expressed as component tokens.
+ * A new skin = a copy of this file with other values (or other primitives),
+ * selected with data-skin on <html>. Components never hard-code these values.
+ */
+:root,
+:root[data-skin="calm"] {
+  /* typography roles */
+  --font-ui: var(--font-onest);
+  --font-display: var(--font-bricolage);
+  --text-base: 1.0625rem; /* 17px: a little larger than the browser default */
+  --text-small: 0.9375rem;
+  --text-tiny: 0.8125rem;
+  --leading: 1.55;
+  --heading-1: clamp(2.1rem, 3.6vw, 2.9rem);
+  --heading-2: 1.25rem;
+  --heading-weight: 650;
+  --heading-tracking: -0.02em;
+
+  /* app frame */
+  --rail-width: 248px;
+  --rail-padding: var(--space-5) var(--space-4);
+  --content-max-width: 1380px;
+  --page-gutter: clamp(16px, 4vw, 56px);
+  --page-padding-block: var(--space-7);
+  --page-gap: var(--space-6);
+
+  /* navigation */
+  --nav-item-padding: 12px var(--space-3);
+  --nav-item-radius: var(--radius-s);
+  --nav-item-active-bg: var(--color-accent-soft);
+
+  /* cards and panels */
+  --card-bg: var(--color-surface);
+  --card-border: 1px solid var(--color-line);
+  --card-radius: var(--radius-m);
+  --card-padding: 20px var(--space-5);
+  --card-shadow: none;
+  --card-hover-border-color: var(--color-accent);
+  --card-hover-lift: -1px;
+  --panel-radius: var(--radius-l);
+  --panel-padding: var(--space-5);
+
+  /* controls */
+  --control-height: 44px;
+  --control-padding-inline: var(--space-4);
+  --control-radius: var(--radius-s);
+  --badge-radius: var(--radius-pill);
+  --focus-ring: 2px solid var(--color-accent);
+
+  /* signal lamp: the one expressive element of this skin */
+  --lamp-size: 12px;
+  --lamp-glow: var(--glow-accent);
+  --lamp-animation: lamp-breathe 3.6s ease-in-out infinite;
+
+  /* motion */
+  --transition-colors:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  --transition-lift: transform var(--duration-base) var(--ease-out);
+}
+
+@keyframes lamp-breathe {
+  50% {
+    box-shadow: 0 0 6px 1px color-mix(in srgb, var(--color-accent) 30%, transparent);
+  }
+}

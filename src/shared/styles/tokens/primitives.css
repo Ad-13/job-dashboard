@@ -1,0 +1,54 @@
+/*
+ * Raw values. Nothing in the app uses these directly: themes and skins map them
+ * to meaning (semantic and component tokens). Changing a primitive changes every
+ * place that refers to it through a role.
+ */
+:root {
+  /* colour */
+  --ink-950: #0d1720;
+  --ink-900: #122130;
+  --ink-850: #172a3a;
+  --ink-800: #1e3446;
+  --ink-700: #2a4559;
+  --mist-500: #8ea4b3;
+  --mist-400: #6f8796;
+  --mist-200: #d5dfe6;
+  --mist-100: #e8eef3;
+  --mist-50: #f1f5f8;
+  --white: #ffffff;
+  --navy-900: #13222e;
+  --slate-600: #5b7080;
+  --teal-300: #6ee6cb;
+  --teal-600: #0f8a74;
+  --amber-300: #f3bd63;
+  --amber-700: #a86a06;
+  --rose-300: #f19a9a;
+  --rose-700: #b3373a;
+
+  /* type */
+  --font-onest: "Onest Variable", "Segoe UI", system-ui, sans-serif;
+  --font-bricolage: "Bricolage Grotesque Variable", "Onest Variable", system-ui, sans-serif;
+
+  /* spacing scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* radius scale */
+  --radius-xs: 6px;
+  --radius-s: 10px;
+  --radius-m: 16px;
+  --radius-l: 22px;
+  --radius-pill: 999px;
+
+  /* motion */
+  --duration-fast: 0.2s;
+  --duration-base: 0.3s;
+  --duration-slow: 0.45s;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

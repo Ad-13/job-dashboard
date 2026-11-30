@@ -1,0 +1,20 @@
+const DAY_MS = 86_400_000;
+
+/** Whole days from `from` to an ISO date (yyyy-mm-dd), in local time. Negative = in the past. */
+export function daysUntil(isoDate: string, from: Date = new Date()): number {
+  const [y, m, d] = isoDate.split('-').map(Number);
+  const target = new Date(y ?? 0, (m ?? 1) - 1, d ?? 1);
+  const start = new Date(from.getFullYear(), from.getMonth(), from.getDate());
+  return Math.round((target.getTime() - start.getTime()) / DAY_MS);
+}
+
+const relative = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
+
+/** "today", "tomorrow", "in 14 days", "3 days ago". */
+export function relativeDay(isoDate: string, from?: Date): string {
+  return relative.format(daysUntil(isoDate, from), 'day');
+}
+
+export function formatLongDate(date: Date): string {
+  return new Intl.DateTimeFormat('en', { day: 'numeric', month: 'long' }).format(date);
+}

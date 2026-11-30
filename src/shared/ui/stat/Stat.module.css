@@ -1,0 +1,14 @@
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.value {
+  font: 600 1.9rem / 1 var(--font-display);
+}
+
+.label {
+  font-size: var(--text-small);
+  color: var(--color-text-muted);
+}

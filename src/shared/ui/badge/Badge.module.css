@@ -1,0 +1,25 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--badge-radius);
+  background: var(--color-surface-raised);
+  color: var(--color-text-muted);
+  font-size: var(--text-tiny);
+  line-height: 1.5;
+
+  &[data-tone="accent"] {
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+  }
+
+  &[data-tone="warning"] {
+    background: var(--color-warning-soft);
+    color: var(--color-warning);
+  }
+
+  &[data-tone="danger"] {
+    background: var(--color-danger-soft);
+    color: var(--color-danger);
+  }
+}

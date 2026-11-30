@@ -1,0 +1,13 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.lede {
+  margin-top: var(--space-2);
+  max-width: 60ch;
+  color: var(--color-text-muted);
+}

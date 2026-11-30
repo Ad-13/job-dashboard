@@ -1,0 +1,19 @@
+.lamp {
+  display: inline-block;
+  flex: none;
+  width: var(--lamp-size);
+  height: var(--lamp-size);
+  border-radius: 50%;
+  background: var(--color-idle);
+
+  &[data-state="lit"] {
+    background: var(--color-accent);
+    box-shadow: var(--lamp-glow);
+    animation: var(--lamp-animation);
+  }
+
+  &[data-state="dim"] {
+    background: var(--color-accent);
+    opacity: 0.45;
+  }
+}
