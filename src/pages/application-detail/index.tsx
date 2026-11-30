@@ -1,3 +1,83 @@
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { ArrowLeft } from 'lucide-react';
+import { Link, useParams } from 'react-router';
+import {
+  applicationStatusTone,
+  applicationsQuery,
+  useApplicationRepository,
+} from '@/entities/application';
+import { relativeDay } from '@/shared/lib/dates';
+import { Badge, PageHeader, Panel } from '@/shared/ui';
+import styles from '../vacancy-detail/VacancyDetailPage.module.css';
+
 export function ApplicationDetailPage() {
-  return <h1>Application</h1>;
+  const { applicationId } = useParams();
+  const { data } = useSuspenseQuery(applicationsQuery(useApplicationRepository()));
+  const application = data.items.find((a) => a.id === applicationId);
+
+  if (!application) {
+    return (
+      <div className={styles.page}>
+        <PageHeader
+          title="Application not found"
+          lede="It may have been removed from the tracker."
+        />
+        <Link to="/applications">Back to applications</Link>
+      </div>
+    );
+  }
+
+  const facts: Array<[string, string]> = [
+    ['Company', application.company],
+    ['Location', application.location],
+    ['Source', application.source],
+    ['Applied', application.dateApplied || 'Not set'],
+    ['Posting date', application.postingDate || 'Unknown'],
+    ['Salary', application.salary || 'Not set'],
+    ['Contact', application.contact || 'None yet'],
+  ];
+
+  return (
+    <div className={styles.page}>
+      <Link to="/applications" className={styles.back}>
+        <ArrowLeft size={16} aria-hidden /> Applications
+      </Link>
+      <PageHeader
+        title={application.role}
+        lede={
+          <span className={styles.badges}>
+            <Badge tone={applicationStatusTone(application.status)}>{application.status}</Badge>
+            <span>{application.company}</span>
+          </span>
+        }
+      />
+      <div className={styles.columns}>
+        <div className={styles.main}>
+          <Panel title="Details">
+            <dl className={styles.facts}>
+              {facts.map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </Panel>
+          <Panel title="Notes">
+            <p>{application.notes || 'No notes.'}</p>
+          </Panel>
+        </div>
+        <aside className={styles.side}>
+          <Panel title="Next step">
+            <p>{application.nextStep || 'None planned.'}</p>
+            {application.nextStepDate && (
+              <p className={styles.hint}>
+                {application.nextStepDate} ({relativeDay(application.nextStepDate)})
+              </p>
+            )}
+          </Panel>
+        </aside>
+      </div>
+    </div>
+  );
 }

@@ -1,0 +1,77 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--page-gap);
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-small);
+
+  & th {
+    padding: 8px var(--space-4);
+    border-bottom: 1px solid var(--color-line);
+    color: var(--color-text-muted);
+    font-weight: 500;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  & td {
+    padding: var(--row-padding);
+    vertical-align: middle;
+  }
+
+  & tbody tr + tr td {
+    border-top: 1px solid var(--color-line);
+  }
+}
+
+.row {
+  cursor: pointer;
+  transition: var(--transition-colors);
+
+  &:hover {
+    background: color-mix(in srgb, var(--color-surface-raised) 55%, transparent);
+  }
+}
+
+.sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+
+  &:hover {
+    color: var(--color-text);
+  }
+}
+
+.companyCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.company {
+  font-weight: 600;
+  font-size: var(--text-base);
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.empty {
+  padding: var(--space-6) var(--space-4);
+  color: var(--color-text-muted);
+}

@@ -25,7 +25,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: var(--space-4) var(--panel-padding);
+  padding: var(--space-3) var(--panel-padding);
 
   & h2 {
     font-size: var(--heading-2);

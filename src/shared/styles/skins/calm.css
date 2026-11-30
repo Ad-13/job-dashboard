@@ -42,6 +42,8 @@
 
   /* controls */
   --control-height: 44px;
+  --row-padding: var(--space-4) var(--space-5);
+  --stat-value: 1.9rem;
   --control-padding-inline: var(--space-4);
   --control-radius: var(--radius-s);
   --badge-radius: var(--radius-pill);
