@@ -14,6 +14,7 @@
 @layer reset, tokens, skin, base, components, utilities;
 
 @import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
 @import "./reset.css" layer(reset);
 @import "./tokens/primitives.css" layer(tokens);
 @import "./tokens/themes.css" layer(tokens);
@@ -23,6 +24,7 @@
 @import "./skins/orbit.css" layer(skin);
 @import "./skins/dusk.css" layer(skin);
 @import "./skins/indigo.css" layer(skin);
+@import "./skins/hud.css" layer(skin);
 @import "./skins/calm.css" layer(skin);
 @import "./base.css" layer(base);
 @import "./utilities.css" layer(utilities);

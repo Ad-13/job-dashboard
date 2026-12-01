@@ -2,7 +2,16 @@ import { useSyncExternalStore } from 'react';
 import { safeStorage } from './safe-storage';
 
 export type ColorScheme = 'system' | 'light' | 'dark';
-export const SKINS = ['aurora', 'orbit', 'dusk', 'indigo', 'slate', 'studio', 'calm'] as const;
+export const SKINS = [
+  'aurora',
+  'orbit',
+  'dusk',
+  'indigo',
+  'hud',
+  'slate',
+  'studio',
+  'calm',
+] as const;
 export type Skin = (typeof SKINS)[number];
 
 /**
@@ -14,6 +23,7 @@ export const SKIN_FEATURES: Record<Skin, { hero?: 'globe' | 'greeting'; stats?: 
   orbit: { hero: 'globe' },
   dusk: { hero: 'greeting' },
   indigo: { stats: 'spotlight' },
+  hud: { hero: 'globe' },
   slate: {},
   studio: {},
   calm: {},

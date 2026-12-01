@@ -52,9 +52,9 @@ export function JobGlobe({ vacancies }: { vacancies: Vacancy[] }) {
       diffuse: 1.2,
       mapSamples: 16000,
       mapBrightness: isDark ? 5 : 1.6,
-      baseColor: isDark ? [0.06, 0.16, 0.17] : [0.92, 0.97, 0.97],
+      baseColor: tokenRgb('--globe-base', isDark ? [0.06, 0.16, 0.17] : [0.92, 0.97, 0.97]),
       markerColor: accent,
-      glowColor: isDark ? [0.05, 0.3, 0.3] : [0.8, 0.95, 0.94],
+      glowColor: tokenRgb('--globe-glow', isDark ? [0.05, 0.3, 0.3] : [0.8, 0.95, 0.94]),
       markers: [
         { location: HOME, size: 0.07, color: [1, 1, 1] },
         ...places.map((location) => ({ location, size: 0.045 })),

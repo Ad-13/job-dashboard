@@ -1,0 +1,164 @@
+/*
+ * Skin "hud": a ship console. Monospace type, square corners, thin teal lines,
+ * amber as the signal colour, corner brackets on every panel (drawn with
+ * background gradients, no extra markup) and a faint grid with scanlines.
+ * Today gets the globe hero in amber (SKIN_FEATURES.hero = "globe").
+ */
+:root[data-skin="hud"] {
+  --font-ui: var(--font-geist-mono);
+  --font-display: var(--font-geist-mono);
+  --text-base: 0.875rem;
+  --text-small: 0.8125rem;
+  --text-tiny: 0.6875rem;
+  --leading: 1.5;
+  --heading-1: 1.5rem;
+  --heading-2: 0.9375rem;
+  --heading-weight: 500;
+  --heading-tracking: 0.08em;
+
+  --rail-width: 224px;
+  --rail-padding: var(--space-4) var(--space-3);
+  --content-max-width: 1360px;
+  --page-gutter: clamp(16px, 3vw, 32px);
+  --page-padding-block: var(--space-5);
+  --page-gap: var(--space-4);
+
+  --nav-item-padding: 8px 12px;
+  --nav-item-radius: 2px;
+
+  --card-radius: 2px;
+  --card-padding: var(--space-4);
+  --card-hover-lift: 0px;
+  --panel-radius: 2px;
+  --panel-padding: var(--space-4);
+  --card-backdrop: none;
+
+  --control-height: 34px;
+  --control-padding-inline: 14px;
+  --control-radius: 2px;
+  --badge-radius: 2px;
+  --row-padding: 12px var(--space-4);
+  --stat-value: 1.5rem;
+
+  --lamp-size: 8px;
+  --lamp-animation: none;
+  --focus-ring: 2px solid var(--color-accent);
+  --transition-colors:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  --transition-lift: transform var(--duration-base) var(--ease-out);
+}
+
+/* Upper-case titles with wide tracking read as console labels. Components set no
+   text-transform, so this skin-layer rule applies without fighting them. */
+:root[data-skin="hud"] :is(h1, h2, h3, legend) {
+  text-transform: uppercase;
+}
+
+:root[data-skin="hud"],
+:root[data-skin="hud"][data-theme="dark"] {
+  --hud-line: rgb(79 209 197 / 0.28);
+  --hud-corner: #4fd1c5;
+  --color-bg: #05080b;
+  --app-bg:
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.018) 0 1px, transparent 1px 3px),
+    linear-gradient(rgb(79 209 197 / 0.045) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgb(79 209 197 / 0.045) 1px, transparent 1px) 0 0 / 48px 48px,
+    radial-gradient(900px 600px at 70% 10%, rgb(255 159 67 / 0.08), transparent 65%), #05080b;
+  --rail-bg: rgb(6 10 14 / 0.92);
+  --color-surface: rgb(8 14 19 / 0.82);
+  --color-surface-raised: rgb(79 209 197 / 0.07);
+  --color-line: rgb(79 209 197 / 0.16);
+  --color-line-strong: rgb(79 209 197 / 0.32);
+  --color-text: #d8f3ef;
+  --color-text-muted: #6f9a96;
+  --color-accent: #ff9f43;
+  --color-accent-soft: rgb(255 159 67 / 0.14);
+  --accent-fill: #ff9f43;
+  --color-on-accent: #1a0d00;
+  --color-success: #4fd1c5;
+  --color-success-soft: rgb(79 209 197 / 0.14);
+  --color-warning: #ffd166;
+  --color-warning-soft: rgb(255 209 102 / 0.14);
+  --color-danger: #ff5d5d;
+  --color-danger-soft: rgb(255 93 93 / 0.14);
+  --color-info: #7cc7ff;
+  --chart-2: #4fd1c5;
+  --chart-3: #ffd166;
+  --color-idle: #1b2b30;
+  /* Panels: four corner brackets over a translucent fill. */
+  --card-bg:
+    linear-gradient(var(--hud-corner), var(--hud-corner)) top left / 14px 1.5px no-repeat,
+    linear-gradient(var(--hud-corner), var(--hud-corner)) top left / 1.5px 14px no-repeat,
+    linear-gradient(var(--hud-corner), var(--hud-corner)) top right / 14px 1.5px no-repeat,
+    linear-gradient(var(--hud-corner), var(--hud-corner)) top right / 1.5px 14px no-repeat,
+    linear-gradient(var(--hud-corner), var(--hud-corner)) bottom left / 14px 1.5px no-repeat,
+    linear-gradient(var(--hud-corner), var(--hud-corner)) bottom left / 1.5px 14px no-repeat,
+    linear-gradient(var(--hud-corner), var(--hud-corner)) bottom right / 14px 1.5px no-repeat,
+    linear-gradient(var(--hud-corner), var(--hud-corner)) bottom right / 1.5px 14px no-repeat,
+    rgb(8 14 19 / 0.78);
+  --card-border: 1px solid var(--hud-line);
+  --card-shadow: none;
+  --card-backdrop: blur(6px);
+  --nav-item-active-bg: linear-gradient(90deg, rgb(255 159 67 / 0.22), transparent);
+  --glow-accent: 0 0 8px 1px rgb(255 159 67 / 0.55);
+  --globe-accent: #ff9f43;
+  --globe-base: #1a1206;
+  --globe-glow: #6b3a10;
+  --gauge-from: #4fd1c5;
+  --gauge-to: #ff9f43;
+  --spotlight-bg: rgb(255 159 67 / 0.12);
+  --spotlight-text: #ffd7ae;
+  color-scheme: dark;
+}
+
+:root[data-skin="hud"][data-theme="light"] {
+  --hud-line: rgb(15 110 104 / 0.3);
+  --hud-corner: #0f6e68;
+  --color-bg: #eef3f2;
+  --app-bg:
+    linear-gradient(rgb(15 110 104 / 0.05) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgb(15 110 104 / 0.05) 1px, transparent 1px) 0 0 / 48px 48px, #eef3f2;
+  --rail-bg: rgb(250 252 252 / 0.92);
+  --color-surface: rgb(255 255 255 / 0.85);
+  --color-surface-raised: rgb(15 110 104 / 0.06);
+  --color-line: rgb(15 110 104 / 0.16);
+  --color-line-strong: rgb(15 110 104 / 0.3);
+  --color-text: #0d2522;
+  --color-text-muted: #4e6c69;
+  --color-accent: #c2620a;
+  --color-accent-soft: rgb(194 98 10 / 0.1);
+  --accent-fill: #c2620a;
+  --color-on-accent: #ffffff;
+  --color-success: #0f6e68;
+  --color-success-soft: rgb(15 110 104 / 0.1);
+  --color-warning: #9a6b00;
+  --color-warning-soft: rgb(255 209 102 / 0.24);
+  --color-danger: #c0282d;
+  --color-danger-soft: rgb(192 40 45 / 0.1);
+  --color-info: #1d5fa5;
+  --chart-2: #0f6e68;
+  --chart-3: #9a6b00;
+  --color-idle: #c8d6d4;
+  --card-bg:
+    linear-gradient(var(--hud-corner), var(--hud-corner)) top left / 14px 1.5px no-repeat,
+    linear-gradient(var(--hud-corner), var(--hud-corner)) top left / 1.5px 14px no-repeat,
+    linear-gradient(var(--hud-corner), var(--hud-corner)) top right / 14px 1.5px no-repeat,
+    linear-gradient(var(--hud-corner), var(--hud-corner)) top right / 1.5px 14px no-repeat,
+    linear-gradient(var(--hud-corner), var(--hud-corner)) bottom left / 14px 1.5px no-repeat,
+    linear-gradient(var(--hud-corner), var(--hud-corner)) bottom left / 1.5px 14px no-repeat,
+    linear-gradient(var(--hud-corner), var(--hud-corner)) bottom right / 14px 1.5px no-repeat,
+    linear-gradient(var(--hud-corner), var(--hud-corner)) bottom right / 1.5px 14px no-repeat,
+    rgb(255 255 255 / 0.85);
+  --card-border: 1px solid var(--hud-line);
+  --card-shadow: none;
+  --card-backdrop: none;
+  --nav-item-active-bg: linear-gradient(90deg, rgb(194 98 10 / 0.14), transparent);
+  --glow-accent: 0 0 0 3px rgb(194 98 10 / 0.15);
+  --globe-accent: #c2620a;
+  --globe-base: #f6efe6;
+  --globe-glow: #f1d9bf;
+  --spotlight-bg: rgb(194 98 10 / 0.1);
+  --spotlight-text: #7a3c05;
+  color-scheme: light;
+}

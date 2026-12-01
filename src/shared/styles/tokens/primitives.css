@@ -27,6 +27,7 @@
 
   /* type */
   --font-geist: "Geist Variable", "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-geist-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
 
   /* spacing scale (4px base) */
   --space-1: 4px;
