@@ -1,0 +1,138 @@
+/*
+ * Skin "dusk": deep navy with violet light, soft rounded cards and a warm lamp glow
+ * in the greeting card on Today (SKIN_FEATURES.hero = "greeting", with the weekly goal dial).
+ * Inspired by calm smart-home dashboards.
+ */
+:root[data-skin="dusk"] {
+  --font-ui: var(--font-geist);
+  --font-display: var(--font-geist);
+  --text-base: 0.9375rem;
+  --text-small: 0.8125rem;
+  --text-tiny: 0.75rem;
+  --leading: 1.5;
+  --heading-1: 1.5rem;
+  --heading-2: 0.9375rem;
+  --heading-weight: 600;
+  --heading-tracking: -0.01em;
+
+  --rail-width: 224px;
+  --rail-padding: var(--space-4) var(--space-3);
+  --content-max-width: 1360px;
+  --page-gutter: clamp(16px, 3vw, 32px);
+  --page-padding-block: var(--space-5);
+  --page-gap: var(--space-4);
+
+  --nav-item-padding: 8px 12px;
+  --nav-item-radius: 10px;
+
+  --card-radius: 14px;
+  --card-padding: var(--space-4);
+  --card-hover-lift: 0px;
+  --panel-radius: 16px;
+  --panel-padding: var(--space-4);
+  --card-backdrop: none;
+
+  --control-height: 34px;
+  --control-padding-inline: 14px;
+  --control-radius: 10px;
+  --badge-radius: 999px;
+  --row-padding: 12px var(--space-4);
+  --stat-value: 1.5rem;
+
+  --lamp-size: 8px;
+  --lamp-animation: none;
+  --focus-ring: 2px solid var(--color-accent);
+  --transition-colors:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  --transition-lift: transform var(--duration-base) var(--ease-out);
+}
+
+:root[data-skin="dusk"],
+:root[data-skin="dusk"][data-theme="dark"] {
+  --color-bg: #0f1024;
+  --app-bg:
+    radial-gradient(900px 600px at 85% -10%, rgb(108 92 231 / 0.16), transparent 65%),
+    linear-gradient(180deg, #12132b 0%, #0d0e20 100%);
+  --rail-bg: rgb(20 21 46 / 0.9);
+  --color-surface: rgb(26 27 58 / 0.86);
+  --color-surface-raised: rgb(160 150 255 / 0.07);
+  --color-line: rgb(160 150 255 / 0.1);
+  --color-line-strong: rgb(160 150 255 / 0.2);
+  --color-text: #eceafe;
+  --color-text-muted: #9a98c2;
+  --color-accent: #8b7cf6;
+  --color-accent-soft: rgb(139 124 246 / 0.16);
+  --accent-fill: linear-gradient(135deg, #7c6cf4 0%, #5b4ee0 100%);
+  --color-on-accent: #ffffff;
+  --color-success: #4ade80;
+  --color-success-soft: rgb(74 222 128 / 0.12);
+  --color-warning: #fb923c;
+  --color-warning-soft: rgb(251 146 60 / 0.14);
+  --color-danger: #f87171;
+  --color-danger-soft: rgb(248 113 113 / 0.14);
+  --color-info: #60a5fa;
+  --chart-2: #fb923c;
+  --chart-3: #4ade80;
+  --color-idle: #2c2d5a;
+  --card-bg: rgb(26 27 58 / 0.86);
+  --card-border: 1px solid rgb(160 150 255 / 0.1);
+  --card-shadow: 0 12px 32px rgb(0 0 0 / 0.3);
+  --card-backdrop: blur(10px);
+  --nav-item-active-bg: rgb(139 124 246 / 0.18);
+  --glow-accent: 0 0 8px 1px rgb(74 222 128 / 0.5);
+  /* Greeting card: night window with a warm lamp in the lower left. */
+  --hero-bg:
+    radial-gradient(420px 260px at 12% 110%, rgb(255 170 90 / 0.22), transparent 70%),
+    radial-gradient(600px 300px at 90% 0%, rgb(139 124 246 / 0.28), transparent 70%),
+    linear-gradient(135deg, #1d1e45 0%, #151634 100%);
+  --gauge-from: #4ade80;
+  --gauge-to: #8b7cf6;
+  --gauge-glow: rgb(139 124 246 / 0.6);
+  --panel-radius: 20px;
+  --card-radius: 18px;
+  color-scheme: dark;
+}
+
+:root[data-skin="dusk"][data-theme="light"] {
+  --color-bg: #f3f2fb;
+  --app-bg:
+    radial-gradient(900px 600px at 85% -10%, rgb(108 92 231 / 0.12), transparent 65%), #f3f2fb;
+  --rail-bg: rgb(255 255 255 / 0.88);
+  --color-surface: rgb(255 255 255 / 0.9);
+  --color-surface-raised: rgb(91 78 224 / 0.06);
+  --color-line: rgb(91 78 224 / 0.12);
+  --color-line-strong: rgb(91 78 224 / 0.22);
+  --color-text: #17163a;
+  --color-text-muted: #5f5d86;
+  --color-accent: #5b4ee0;
+  --color-accent-soft: rgb(91 78 224 / 0.1);
+  --accent-fill: linear-gradient(135deg, #6a5cf0 0%, #4c3fd0 100%);
+  --color-on-accent: #ffffff;
+  --color-success: #15803d;
+  --color-success-soft: rgb(21 128 61 / 0.1);
+  --color-warning: #c2410c;
+  --color-warning-soft: rgb(251 146 60 / 0.18);
+  --color-danger: #b91c1c;
+  --color-danger-soft: rgb(185 28 28 / 0.1);
+  --color-info: #1d4ed8;
+  --chart-2: #ea7a24;
+  --chart-3: #15803d;
+  --color-idle: #d4d2ee;
+  --card-bg: rgb(255 255 255 / 0.9);
+  --card-border: 1px solid rgb(91 78 224 / 0.1);
+  --card-shadow: 0 10px 28px rgb(40 30 120 / 0.08);
+  --card-backdrop: blur(10px);
+  --nav-item-active-bg: rgb(91 78 224 / 0.12);
+  --glow-accent: 0 0 0 3px rgb(21 128 61 / 0.15);
+  --hero-bg:
+    radial-gradient(420px 260px at 12% 110%, rgb(255 170 90 / 0.2), transparent 70%),
+    radial-gradient(600px 300px at 90% 0%, rgb(139 124 246 / 0.22), transparent 70%),
+    linear-gradient(135deg, #ffffff 0%, #eeecfb 100%);
+  --gauge-from: #16a34a;
+  --gauge-to: #5b4ee0;
+  --gauge-glow: rgb(91 78 224 / 0.35);
+  --panel-radius: 20px;
+  --card-radius: 18px;
+  color-scheme: light;
+}

@@ -12,12 +12,16 @@ import { CopyCommandButton } from '@/features/copy-command/CopyCommandButton';
 import { SKIN_FEATURES, useAppearance } from '@/shared/lib/appearance';
 import { formatLongDate, relativeDay } from '@/shared/lib/dates';
 import { Badge, Button, PageHeader, Panel, Stat, StatStrip } from '@/shared/ui';
+import { GoalGauge } from '@/widgets/goal-gauge/GoalGauge';
 import { JobGlobe } from '@/widgets/job-globe/JobGlobe';
 import { usePreviewLink } from '@/widgets/vacancy-quick-view/VacancyQuickView';
 import { buildTodaySummary } from './model/summary';
 import styles from './TodayPage.module.css';
 
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
+/** Applications per week Andrew aims for; shown as the dial in skins with a greeting hero. */
+const WEEKLY_GOAL = 5;
 
 function greeting(hour: number) {
   if (hour < 5) return 'Good night';
@@ -35,36 +39,56 @@ export function TodayPage() {
   const openPreview = usePreviewLink();
   const { skin } = useAppearance();
   const hero = SKIN_FEATURES[skin].hero;
+  const lede = `${formatLongDate(new Date())} · ${count(summary.strongCount, 'strong match', 'strong matches')} to apply to · ${count(summary.followUps.length, 'follow-up', 'follow-ups')} planned`;
 
   return (
     <div className={styles.page}>
-      {hero === 'globe' ? (
+      {hero === 'globe' && (
         <section className={styles.hero}>
           <div className={styles.heroText}>
             <p className={styles.greeting}>{greeting(new Date().getHours())}, Andrew</p>
             <h1>Today</h1>
-            <p
-              className={styles.heroLede}
-            >{`${formatLongDate(new Date())} · ${count(summary.strongCount, 'strong match', 'strong matches')} to apply to · ${count(summary.followUps.length, 'follow-up', 'follow-ups')} planned`}</p>
+            <p className={styles.heroLede}>{lede}</p>
           </div>
           <JobGlobe
             key={document.documentElement.dataset.theme}
             vacancies={vacancies.items.filter((v) => v.status !== 'skipped')}
           />
         </section>
-      ) : (
-        <PageHeader
-          title="Today"
-          lede={`${formatLongDate(new Date())} · ${count(summary.strongCount, 'strong match', 'strong matches')} to apply to · ${count(summary.followUps.length, 'follow-up', 'follow-ups')} planned`}
-        />
       )}
 
-      <StatStrip>
-        <Stat label="To apply" value={summary.toApply.length} hint="tier A and B, new" />
-        <Stat label="Found this week" value={summary.week.found} />
-        <Stat label="Applied this week" value={summary.week.applied} />
-        <Stat label="Follow-ups due" value={dueSoon} hint="within 3 days" />
-      </StatStrip>
+      {hero === 'greeting' && (
+        <section className={styles.greetingHero}>
+          <div className={styles.heroText}>
+            <p className={styles.heroDate}>{formatLongDate(new Date())}</p>
+            <h1>{greeting(new Date().getHours())}, Andrew</h1>
+            <p className={styles.heroLede}>Here is where your job search stands today.</p>
+            <ul className={styles.chips}>
+              <li>
+                <strong>{summary.toApply.length}</strong> to apply
+              </li>
+              <li>
+                <strong>{summary.week.found}</strong> found this week
+              </li>
+              <li>
+                <strong>{dueSoon}</strong> follow-ups due
+              </li>
+            </ul>
+          </div>
+          <GoalGauge value={summary.week.applied} goal={WEEKLY_GOAL} label="applied this week" />
+        </section>
+      )}
+
+      {hero === undefined && <PageHeader title="Today" lede={lede} />}
+
+      {hero !== 'greeting' && (
+        <StatStrip>
+          <Stat label="To apply" value={summary.toApply.length} hint="tier A and B, new" />
+          <Stat label="Found this week" value={summary.week.found} />
+          <Stat label="Applied this week" value={summary.week.applied} />
+          <Stat label="Follow-ups due" value={dueSoon} hint="within 3 days" />
+        </StatStrip>
+      )}
 
       <div className={styles.columns}>
         <Panel
