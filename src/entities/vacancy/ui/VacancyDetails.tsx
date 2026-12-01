@@ -1,4 +1,4 @@
-import { relativeDay } from '@/shared/lib/dates';
+import { postedLabel } from '@/shared/lib/dates';
 import { Badge } from '@/shared/ui';
 import type { Vacancy } from '../model/vacancy';
 import styles from './VacancyDetails.module.css';
@@ -19,7 +19,7 @@ export function VacancyDetails({
     ['Mode / location', vacancy.location],
     ['Language', vacancy.language],
     ['Source', vacancy.source],
-    ['Posted', vacancy.posted ? `${vacancy.posted} (${relativeDay(vacancy.posted)})` : 'Unknown'],
+    ['Posted', postedLabel(vacancy.posted)],
     ['Salary', vacancy.salary || 'Not stated'],
   ];
 

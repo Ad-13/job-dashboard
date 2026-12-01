@@ -18,3 +18,8 @@ export function relativeDay(isoDate: string, from?: Date): string {
 export function formatLongDate(date: Date): string {
   return new Intl.DateTimeFormat('en', { day: 'numeric', month: 'long' }).format(date);
 }
+
+/** "yesterday (2026-11-30)", or "date unknown" when the posting date is missing. */
+export function postedLabel(isoDate: string, from?: Date): string {
+  return isoDate ? `${relativeDay(isoDate, from)} (${isoDate})` : 'date unknown';
+}

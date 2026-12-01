@@ -1,26 +1,23 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { ArrowLeft, ExternalLink } from 'lucide-react';
+import { ArrowLeft, Building2, ExternalLink } from 'lucide-react';
 import { Link, useParams } from 'react-router';
 import {
   packageCommand,
-  STATUS,
   TIER,
   useVacancyRepository,
-  VACANCY_STATUSES,
   VacancyDetails,
   VacancyDocuments,
   vacanciesQuery,
 } from '@/entities/vacancy';
 import { CopyCommandButton } from '@/features/copy-command/CopyCommandButton';
 import { VacancyNotes } from '@/features/vacancy-notes/VacancyNotes';
-import { useChangeVacancyStatus } from '@/features/vacancy-status/useChangeVacancyStatus';
-import { Badge, PageHeader, Panel, Segmented } from '@/shared/ui';
+import { StatusMenu } from '@/features/vacancy-status/StatusMenu';
+import { Badge, PageHeader, Panel } from '@/shared/ui';
 import styles from './VacancyDetailPage.module.css';
 
 export function VacancyDetailPage() {
   const { vacancyId } = useParams();
   const { data } = useSuspenseQuery(vacanciesQuery(useVacancyRepository()));
-  const changeStatus = useChangeVacancyStatus();
   const vacancy = data.items.find((v) => v.id === vacancyId);
 
   if (!vacancy) {
@@ -47,8 +44,11 @@ export function VacancyDetailPage() {
             <Badge tone={TIER[vacancy.tier].tone}>
               Tier {vacancy.tier} · {TIER[vacancy.tier].label}
             </Badge>
-            <Badge tone={STATUS[vacancy.status].tone}>{STATUS[vacancy.status].label}</Badge>
-            <span>{vacancy.company}</span>
+            <StatusMenu vacancy={vacancy} />
+            <span className={styles.company}>
+              <Building2 size={16} aria-hidden />
+              {vacancy.company}
+            </span>
           </span>
         }
       />
@@ -61,11 +61,7 @@ export function VacancyDetailPage() {
         <aside className={styles.side}>
           <Panel title="Next step">
             <div className={styles.actions}>
-              <CopyCommandButton
-                command={packageCommand(vacancy)}
-                label="Copy package command"
-                variant="primary"
-              />
+              <CopyCommandButton command={packageCommand(vacancy)} variant="primary" />
               {safeLink && (
                 <a
                   className={styles.external}
@@ -83,15 +79,6 @@ export function VacancyDetailPage() {
               <VacancyDocuments vacancy={vacancy} />
               <VacancyNotes key={vacancy.id} vacancy={vacancy} />
             </div>
-          </Panel>
-          <Panel title="Status">
-            <Segmented
-              label="Status"
-              value={vacancy.status}
-              onChange={(status) => changeStatus.mutate({ vacancy, status })}
-              options={VACANCY_STATUSES.map((value) => ({ value, label: STATUS[value].label }))}
-            />
-            <p className={styles.hint}>Saved to the Vacancies tab of the tracker.</p>
           </Panel>
         </aside>
       </div>

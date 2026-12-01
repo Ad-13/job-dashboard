@@ -1,4 +1,5 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
+import { Search } from 'lucide-react';
 import { useSearchParams } from 'react-router';
 import {
   packageCommand,
@@ -11,6 +12,7 @@ import {
   vacanciesQuery,
 } from '@/entities/vacancy';
 import { CopyCommandButton } from '@/features/copy-command/CopyCommandButton';
+import { StatusMenu } from '@/features/vacancy-status/StatusMenu';
 import { useChangeVacancyStatus } from '@/features/vacancy-status/useChangeVacancyStatus';
 import { Badge, Button, PageHeader, Panel, Segmented } from '@/shared/ui';
 import { usePreviewLink } from '@/widgets/vacancy-quick-view/VacancyQuickView';
@@ -52,8 +54,13 @@ export function VacanciesPage() {
   const openPreview = usePreviewLink();
 
   const byStatus = (s: StatusFilter) => data.items.filter((v) => s === 'all' || v.status === s);
+  const [params, setParams] = useSearchParams();
+  const query = (params.get('q') ?? '').trim().toLowerCase();
+  const matches = (v: (typeof data.items)[number]) =>
+    query === '' || `${v.title} ${v.company}`.toLowerCase().includes(query);
   const visible = byStatus(status)
     .filter((v) => tier === 'all' || v.tier === tier)
+    .filter(matches)
     .sort((a, b) => TIER_ORDER[a.tier] - TIER_ORDER[b.tier] || b.posted.localeCompare(a.posted));
   const inStatus = byStatus(status);
 
@@ -61,10 +68,36 @@ export function VacanciesPage() {
     <div className={styles.page}>
       <PageHeader
         title="Vacancies"
-        lede="Found by /job-digest. Copy a command to build the application in the chat."
+        lede={
+          <>
+            Found by <code className={styles.cmd}>/job-digest</code>. Copy a command to build the
+            application in the chat.
+          </>
+        }
       />
 
       <div className={styles.filters}>
+        <label className={styles.search}>
+          <Search size={15} aria-hidden />
+          <input
+            type="search"
+            placeholder="Search title or company"
+            aria-label="Search vacancies by title or company"
+            value={params.get('q') ?? ''}
+            onChange={(event) => {
+              const value = event.target.value;
+              setParams(
+                (prev) => {
+                  const next = new URLSearchParams(prev);
+                  if (value) next.set('q', value);
+                  else next.delete('q');
+                  return next;
+                },
+                { replace: true },
+              );
+            }}
+          />
+        </label>
         <Segmented
           label="Status"
           value={status}
@@ -109,7 +142,7 @@ export function VacanciesPage() {
               <VacancyRow
                 key={vacancy.id}
                 vacancy={vacancy}
-                showStatus={status === 'all'}
+                status={<StatusMenu vacancy={vacancy} />}
                 actions={
                   <>
                     <Button variant="ghost" onClick={() => openPreview(vacancy.id)}>
@@ -126,7 +159,6 @@ export function VacanciesPage() {
                     )}
                     <CopyCommandButton
                       command={packageCommand(vacancy)}
-                      label="Copy command"
                       variant={
                         vacancy.tier === 'A' && vacancy.status === 'new' ? 'primary' : 'secondary'
                       }

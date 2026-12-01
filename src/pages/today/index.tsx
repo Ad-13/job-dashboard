@@ -120,7 +120,6 @@ export function TodayPage() {
                       </Button>
                       <CopyCommandButton
                         command={packageCommand(vacancy)}
-                        label="Copy command"
                         variant={vacancy.tier === 'A' ? 'primary' : 'secondary'}
                       />
                     </>

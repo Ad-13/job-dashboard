@@ -1,0 +1,109 @@
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 6px 2px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--badge-radius, 999px);
+  background: var(--tone-bg);
+  color: var(--tone-fg);
+  font: inherit;
+  font-size: var(--text-tiny);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-colors);
+
+  &:hover,
+  &:focus-visible,
+  &[data-popup-open] {
+    border-color: var(--tone-fg);
+  }
+
+  &:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* The chevron appears on hover or focus, so at rest the badge looks like a badge. */
+.chevron {
+  width: 0;
+  opacity: 0;
+  transition:
+    width var(--duration-fast) var(--ease-out),
+    opacity var(--duration-fast) var(--ease-out);
+
+  .trigger:hover &,
+  .trigger:focus-visible &,
+  .trigger[data-popup-open] & {
+    width: 13px;
+    opacity: 1;
+  }
+}
+
+.neutral {
+  --tone-bg: var(--color-surface-raised);
+  --tone-fg: var(--color-text-muted);
+}
+
+.accent {
+  --tone-bg: var(--color-accent-soft);
+  --tone-fg: var(--color-accent);
+}
+
+.success {
+  --tone-bg: var(--color-success-soft);
+  --tone-fg: var(--color-success);
+}
+
+.warning {
+  --tone-bg: var(--color-warning-soft);
+  --tone-fg: var(--color-warning);
+}
+
+.danger {
+  --tone-bg: var(--color-danger-soft);
+  --tone-fg: var(--color-danger);
+}
+
+.positioner {
+  z-index: 50;
+}
+
+.popup {
+  min-width: 160px;
+  padding: 4px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--control-radius);
+  background: var(--color-bg);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.3);
+  outline: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 7px 10px;
+  border-radius: calc(var(--control-radius) - 2px);
+  color: var(--color-text);
+  font-size: var(--text-small);
+  cursor: pointer;
+  outline: none;
+
+  &[data-highlighted] {
+    background: var(--color-surface-raised);
+  }
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tone-fg);
+}
+
+.check {
+  margin-left: auto;
+  color: var(--color-accent);
+}

@@ -52,3 +52,19 @@
 .missing {
   color: var(--color-text-muted);
 }
+
+.dim {
+  opacity: 0.55;
+}
+
+.hint {
+  max-width: 280px;
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-tiny);
+  overflow-wrap: anywhere;
+
+  & code {
+    font-size: inherit;
+  }
+}

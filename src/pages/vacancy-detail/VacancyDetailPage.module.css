@@ -104,3 +104,12 @@
   flex-direction: column;
   gap: var(--space-4);
 }
+
+.company {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text);
+  font-size: 1.0625rem;
+  font-weight: 550;
+}

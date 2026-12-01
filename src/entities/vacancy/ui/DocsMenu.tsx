@@ -1,8 +1,10 @@
 import { Popover } from '@base-ui/react/popover';
 import { ExternalLink, FileText, Mail } from 'lucide-react';
 import { Button } from '@/shared/ui';
+import { packageCommand } from '../model/command';
 import type { Vacancy } from '../model/vacancy';
 import styles from './DocsMenu.module.css';
+import { hasDocuments } from './VacancyDocuments';
 
 const isLink = (url: string) => url.startsWith('https://');
 
@@ -19,7 +21,10 @@ export function DocsMenu({ vacancy }: { vacancy: Vacancy }) {
 
   return (
     <Popover.Root>
-      <Popover.Trigger render={<Button variant="ghost" />}>
+      <Popover.Trigger
+        render={<Button variant="ghost" />}
+        className={hasDocuments(vacancy) ? undefined : styles.dim}
+      >
         <FileText size={15} aria-hidden />
         Docs
       </Popover.Trigger>
@@ -47,6 +52,11 @@ export function DocsMenu({ vacancy }: { vacancy: Vacancy }) {
                 </li>
               ))}
             </ul>
+            {!hasDocuments(vacancy) && (
+              <p className={styles.hint}>
+                Run <code>{packageCommand(vacancy)}</code> in the chat to generate them.
+              </p>
+            )}
           </Popover.Popup>
         </Popover.Positioner>
       </Popover.Portal>

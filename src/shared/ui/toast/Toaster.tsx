@@ -1,4 +1,5 @@
 import { Toast } from '@base-ui/react/toast';
+import { X } from 'lucide-react';
 import type { ReactNode } from 'react';
 import styles from './Toaster.module.css';
 
@@ -24,6 +25,9 @@ function ToastList() {
         <Toast.Title className={styles.title} />
         <Toast.Description className={styles.description} />
       </Toast.Content>
+      <Toast.Close className={styles.close} aria-label="Close">
+        <X size={14} aria-hidden />
+      </Toast.Close>
     </Toast.Root>
   ));
 }
