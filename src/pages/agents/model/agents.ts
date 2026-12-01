@@ -74,6 +74,26 @@ export const AGENTS: Agent[] = [
     writes: [],
   },
   {
+    id: 'mail',
+    name: 'Job mail',
+    kind: 'command',
+    command: '/job-mail',
+    summary:
+      'Reads Gmail for employer replies, explains each one and what to do, updates statuses after you confirm.',
+    reads: ['Gmail', 'Tracker'],
+    writes: ['Applications tab (after confirm)'],
+  },
+  {
+    id: 'cleanup',
+    name: 'Job cleanup',
+    kind: 'command',
+    command: '/job-cleanup',
+    summary:
+      'Checks postings are still open. Deletes dead or 21+ day old ones you did not apply to, flags applied ones Expired.',
+    reads: ['Posting sources', 'Tracker'],
+    writes: ['Vacancies tab'],
+  },
+  {
     id: 'decisions',
     name: 'Tech decisions + recheck',
     kind: 'meta',
@@ -95,4 +115,18 @@ export const FLOW: Array<{ from: string; to: string; label?: string; out?: Side;
   { from: 'package', to: 'interview', label: 'when invited' },
   { from: 'package', to: 'tracker', label: 'after sending', out: 'bottom', in: 'top' },
   { from: 'tracker', to: 'dashboard', label: 'Applications tab', out: 'left', in: 'bottom' },
+];
+
+/** The everyday commands, in the order of a normal day. Typing "/job" in the chat lists them too. */
+export const COMMANDS: Array<{ command: string; what: string }> = [
+  { command: '/job-digest', what: 'Find new vacancies, rank A/B/C, save to the sheet' },
+  { command: '/job-mail', what: 'Check Gmail for employer replies and what to do next' },
+  { command: '/job-cleanup', what: 'Remove dead and old vacancies, flag applied ones Expired' },
+  {
+    command: '/job-application-package all',
+    what: 'CV and cover letter for new A/B vacancies (up to 5)',
+  },
+  { command: '/job-application-package <link>', what: 'Full package for one posting' },
+  { command: '/interview-prep', what: 'Questions, answers and a self-introduction before a call' },
+  { command: '/recheck', what: 'Re-examine a decision or advice you doubt' },
 ];

@@ -3,7 +3,7 @@ import '@xyflow/react/dist/style.css';
 import { CopyCommandButton } from '@/features/copy-command/CopyCommandButton';
 import { Badge, type BadgeTone, PageHeader, Panel } from '@/shared/ui';
 import styles from './AgentsPage.module.css';
-import { AGENTS, type AgentKind, FLOW } from './model/agents';
+import { AGENTS, type AgentKind, COMMANDS, FLOW } from './model/agents';
 import { AgentNode, type AgentNodeType } from './ui/AgentNode';
 
 const KIND: Record<AgentKind, { label: string; tone: BadgeTone }> = {
@@ -66,6 +66,21 @@ export function AgentsPage() {
         title="Agents"
         lede="The Claude skills behind the dashboard and how work flows between them."
       />
+
+      <Panel title="Commands" flush>
+        <ul className={styles.commands}>
+          {COMMANDS.map(({ command, what }) => (
+            <li key={command}>
+              <code>{command}</code>
+              <span>{what}</span>
+              {/* A <placeholder> needs a real value, so that command is copied from a vacancy instead. */}
+              {!command.includes('<') && (
+                <CopyCommandButton command={command} label="Copy" variant="ghost" />
+              )}
+            </li>
+          ))}
+        </ul>
+      </Panel>
 
       <Panel title="Flow" flush>
         <div className={styles.flow}>

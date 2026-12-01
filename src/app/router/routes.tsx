@@ -7,6 +7,7 @@ import { ApplicationDetailPage } from '@/pages/application-detail';
 import { ApplicationsPage } from '@/pages/applications';
 import { NotFoundPage } from '@/pages/not-found';
 import { SettingsPage } from '@/pages/settings';
+import { SourcesPage } from '@/pages/sources';
 import { TodayPage } from '@/pages/today';
 import { VacanciesPage } from '@/pages/vacancies';
 import { VacancyDetailPage } from '@/pages/vacancy-detail';
@@ -85,6 +86,11 @@ export function createRoutes({ queryClient, vacancies, applications }: AppDeps):
           path: 'agents',
           ErrorBoundary: RouteError,
           Component: AgentsPage,
+        },
+        {
+          path: 'sources',
+          ErrorBoundary: RouteError,
+          Component: SourcesPage,
         },
         {
           path: 'settings',

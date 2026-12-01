@@ -3,6 +3,7 @@ import {
   BarChart3,
   BriefcaseBusiness,
   ExternalLink,
+  Globe,
   Network,
   RefreshCw,
   ScrollText,
@@ -25,6 +26,7 @@ const NAV_ITEMS = [
   { to: '/applications', label: 'Applications', icon: BriefcaseBusiness },
   { to: '/analytics', label: 'Analytics', icon: BarChart3 },
   { to: '/agents', label: 'Agents', icon: Network },
+  { to: '/sources', label: 'Sources', icon: Globe },
   { to: '/settings', label: 'Settings', icon: Settings },
 ] as const;
 
