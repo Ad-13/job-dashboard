@@ -1,44 +1,9 @@
 import { z } from 'zod';
 import { getMcp, isMcpError } from './claude-runtime';
+import { ConnectorError, notGrantedError, toConnectorError } from './connector-error';
 import type { SheetRow, SheetTransport } from './sheet-client';
 
-const SERVER = 'Google Sheets';
-
-/** A failure the UI can explain: `code` drives what we tell the user to do. */
-export class SheetsError extends Error {
-  constructor(
-    readonly code: string,
-    message: string,
-    readonly retryable = false,
-  ) {
-    super(message);
-    this.name = 'SheetsError';
-  }
-}
-
-/** Only transient failures are worth an automatic retry; auth and setup problems are not. */
-export function isRetryableError(error: unknown): boolean {
-  return !(error instanceof SheetsError) || error.retryable;
-}
-
-const FIX_BY_CODE: Record<string, string> = {
-  needs_reauth: 'Google Sheets needs to be reconnected: claude.ai → Settings → Connectors.',
-  server_not_connected: 'Add the Google Sheets connector in claude.ai → Settings → Connectors.',
-  selection_required: 'Choose which Google Sheets connection to use in the prompt claude.ai shows.',
-  not_in_manifest: 'Allow Google Sheets for this dashboard to load your data.',
-  approval_required: 'Allow Google Sheets for this dashboard to load your data.',
-  not_granted: 'This view cannot use connectors. Open the dashboard on claude.ai.',
-  capability_disabled: 'This view cannot use connectors. Open the dashboard on claude.ai.',
-  blocked_by_policy: 'Your organisation blocks this Google Sheets action.',
-  server_unavailable: 'Google Sheets did not answer. Try again in a moment.',
-};
-
-function toSheetsError(error: unknown): SheetsError {
-  if (!isMcpError(error))
-    return new SheetsError('unknown', 'Unexpected error while talking to Google Sheets.', true);
-  const fix = FIX_BY_CODE[error.code] ?? `Google Sheets error: ${error.message}`;
-  return new SheetsError(error.code, fix, error.retryable === true);
-}
+const SHEETS = { service: 'Google Sheets', purpose: 'load your data' } as const;
 
 /** The connector returns `{ range, values }`; trailing empty cells and empty rows are omitted. */
 const ValuesPayload = z.object({
@@ -55,7 +20,7 @@ const ValuesPayload = z.object({
 export function createClaudeSheetTransport(spreadsheetId: string): SheetTransport {
   async function mcp() {
     const api = await getMcp();
-    if (!api) throw new SheetsError('not_granted', FIX_BY_CODE.not_granted ?? '');
+    if (!api) throw notGrantedError();
     return api;
   }
 
@@ -64,7 +29,7 @@ export function createClaudeSheetTransport(spreadsheetId: string): SheetTranspor
     try {
       // cache: false — TanStack Query owns caching; a second cache would serve stale rows.
       const result = await api.callTool(
-        SERVER,
+        SHEETS.service,
         'get_values',
         { spreadsheetId, range },
         { cache: false },
@@ -80,8 +45,8 @@ export function createClaudeSheetTransport(spreadsheetId: string): SheetTranspor
         return [];
       }
       throw error instanceof z.ZodError
-        ? new SheetsError('bad_payload', 'Google Sheets answered in an unexpected format.')
-        : toSheetsError(error);
+        ? new ConnectorError('bad_payload', 'Google Sheets answered in an unexpected format.')
+        : toConnectorError(SHEETS, error);
     }
   }
 
@@ -94,13 +59,13 @@ export function createClaudeSheetTransport(spreadsheetId: string): SheetTranspor
       const api = await mcp();
       try {
         await api.callTool(
-          SERVER,
+          SHEETS.service,
           'update_values',
           { spreadsheetId, range, values: rows },
           { cache: false },
         );
       } catch (error) {
-        throw toSheetsError(error);
+        throw toConnectorError(SHEETS, error);
       }
     },
   };

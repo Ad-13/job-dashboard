@@ -12,12 +12,12 @@ import { ArrowDown, ArrowUp } from 'lucide-react';
 import { useNavigate } from 'react-router';
 import {
   type Application,
-  applicationStatusTone,
   applicationsQuery,
   useApplicationRepository,
 } from '@/entities/application';
+import { ApplicationStatusMenu } from '@/features/application-status/ApplicationStatusMenu';
 import { relativeDay } from '@/shared/lib/dates';
-import { Badge, PageHeader, Panel } from '@/shared/ui';
+import { CompanyLine, PageHeader, Panel } from '@/shared/ui';
 import styles from './ApplicationsPage.module.css';
 
 const features = tableFeatures({
@@ -29,23 +29,22 @@ const helper = createColumnHelper<typeof features, Application>();
 
 // Columns are defined once at module level: a new array every render would make the table recompute.
 const columns = helper.columns([
-  helper.accessor('company', {
-    header: 'Company',
+  // Same reading order as the vacancy rows: role, then company with its status after it.
+  helper.accessor('role', {
+    header: 'Role',
     sortFn: 'text',
     cell: ({ row }) => (
       <div className={styles.companyCell}>
-        <span className={styles.company}>{row.original.company}</span>
-        <span className={styles.muted}>{row.original.role}</span>
+        <span className={styles.company}>{row.original.role}</span>
+        <CompanyLine
+          company={row.original.company}
+          status={<ApplicationStatusMenu application={row.original} />}
+        />
       </div>
     ),
   }),
   helper.accessor('location', { header: 'Location', enableSorting: false }),
   helper.accessor('dateApplied', { header: 'Applied', sortFn: 'alphanumeric' }),
-  helper.accessor('status', {
-    header: 'Status',
-    sortFn: 'text',
-    cell: ({ getValue }) => <Badge tone={applicationStatusTone(getValue())}>{getValue()}</Badge>,
-  }),
   helper.accessor('nextStepDate', {
     header: 'Next step',
     sortFn: 'alphanumeric',
@@ -131,7 +130,14 @@ export function ApplicationsPage() {
                   <tr
                     key={row.id}
                     className={styles.row}
-                    onClick={() => navigate(`/applications/${row.original.id}`)}
+                    onClick={(event) => {
+                      // The status menu lives in the row: its trigger is a button, and its items
+                      // render in a portal outside the row, but React still bubbles their clicks here.
+                      const target = event.target as Element;
+                      if (!event.currentTarget.contains(target) || target.closest('button, a'))
+                        return;
+                      navigate(`/applications/${row.original.id}`);
+                    }}
                   >
                     {row.getAllCells().map((cell) => (
                       <td key={cell.id}>

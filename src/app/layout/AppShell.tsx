@@ -10,13 +10,15 @@ import {
   Settings,
   Sheet,
   Sun,
+  Table2,
 } from 'lucide-react';
 import { NavLink, Outlet } from 'react-router';
 import { useVacancyRepository, vacanciesQuery } from '@/entities/vacancy';
 import { AppearanceToggle } from '@/features/appearance/AppearanceToggle';
 import { useRefreshData } from '@/features/refresh-data/useRefreshData';
-import { SPREADSHEET_ID } from '@/shared/config/sheet';
+import { SHEET_URL } from '@/shared/config/sheet';
 import { cx } from '@/shared/lib/cx';
+import { DocumentReader } from '@/widgets/document-reader/DocumentReader';
 import { VacancyQuickView } from '@/widgets/vacancy-quick-view/VacancyQuickView';
 import styles from './AppShell.module.css';
 
@@ -24,13 +26,12 @@ const NAV_ITEMS = [
   { to: '/', label: 'Today', icon: Sun, end: true },
   { to: '/vacancies', label: 'Vacancies', icon: ScrollText },
   { to: '/applications', label: 'Applications', icon: BriefcaseBusiness },
+  { to: '/sheet', label: 'Sheet', icon: Table2 },
   { to: '/analytics', label: 'Analytics', icon: BarChart3 },
   { to: '/agents', label: 'Agents', icon: Network },
   { to: '/sources', label: 'Sources', icon: Globe },
   { to: '/settings', label: 'Settings', icon: Settings },
 ] as const;
-
-const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/edit`;
 
 /** Persistent frame: navigation rail + the current page. */
 export function AppShell() {
@@ -92,6 +93,7 @@ export function AppShell() {
         <Outlet />
       </main>
       <VacancyQuickView />
+      <DocumentReader />
     </div>
   );
 }

@@ -1,8 +1,10 @@
 export { Badge, type BadgeTone } from './badge/Badge';
 export { Button, type ButtonProps } from './button/Button';
 export { Card, Panel } from './card/Card';
+export { CompanyLine } from './company-line/CompanyLine';
 export { Lamp } from './lamp/Lamp';
 export { PageHeader } from './page-header/PageHeader';
 export { Segmented } from './segmented/Segmented';
 export { Stat, StatStrip } from './stat/Stat';
+export { type StatusOption, StatusPill } from './status-pill/StatusPill';
 export { ToastProvider, useToast } from './toast/Toaster';

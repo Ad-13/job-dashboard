@@ -67,3 +67,24 @@ export const SAMPLE_VACANCY_ROWS: SheetRow[] = [
     'new',
   ],
 ];
+
+/** Header row 2 of the Vacancies tab (B..R), so the Sheet page looks like the real sheet in dev. */
+export const SAMPLE_VACANCY_HEADER: SheetRow = [
+  'Found',
+  'Company',
+  'Title',
+  'Mode / Location',
+  'Language',
+  'Source',
+  'Link',
+  'Posted',
+  'Tier',
+  'Why',
+  'Flags',
+  'Salary info',
+  'Status',
+  'Description',
+  'CV',
+  'Cover letter',
+  'Notes',
+];

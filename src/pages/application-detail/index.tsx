@@ -1,13 +1,10 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { ArrowLeft } from 'lucide-react';
 import { Link, useParams } from 'react-router';
-import {
-  applicationStatusTone,
-  applicationsQuery,
-  useApplicationRepository,
-} from '@/entities/application';
+import { applicationsQuery, useApplicationRepository } from '@/entities/application';
+import { ApplicationStatusMenu } from '@/features/application-status/ApplicationStatusMenu';
 import { relativeDay } from '@/shared/lib/dates';
-import { Badge, PageHeader, Panel } from '@/shared/ui';
+import { CompanyLine, PageHeader, Panel } from '@/shared/ui';
 import styles from '../vacancy-detail/VacancyDetailPage.module.css';
 
 export function ApplicationDetailPage() {
@@ -46,8 +43,11 @@ export function ApplicationDetailPage() {
         title={application.role}
         lede={
           <span className={styles.badges}>
-            <Badge tone={applicationStatusTone(application.status)}>{application.status}</Badge>
-            <span>{application.company}</span>
+            <CompanyLine
+              size="lg"
+              company={application.company}
+              status={<ApplicationStatusMenu application={application} />}
+            />
           </span>
         }
       />

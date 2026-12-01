@@ -1,19 +1,19 @@
 import { Dialog } from '@base-ui/react/dialog';
 import { useQuery } from '@tanstack/react-query';
-import { Building2, ExternalLink, X } from 'lucide-react';
+import { ExternalLink, X } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router';
 import {
   packageCommand,
   TIER,
   useVacancyRepository,
   VacancyDetails,
-  VacancyDocuments,
   vacanciesQuery,
 } from '@/entities/vacancy';
 import { CopyCommandButton } from '@/features/copy-command/CopyCommandButton';
+import { VacancyDocuments } from '@/features/vacancy-documents';
 import { VacancyNotes } from '@/features/vacancy-notes/VacancyNotes';
 import { StatusMenu } from '@/features/vacancy-status/StatusMenu';
-import { Badge } from '@/shared/ui';
+import { Badge, CompanyLine } from '@/shared/ui';
 import styles from './VacancyQuickView.module.css';
 
 export const PREVIEW_PARAM = 'preview';
@@ -64,13 +64,17 @@ export function VacancyQuickView() {
                 <header className={styles.header}>
                   <div>
                     <Dialog.Title className={styles.title}>{vacancy.title}</Dialog.Title>
-                    <p className={styles.company}>
-                      <Building2 size={16} aria-hidden />
-                      {vacancy.company}
-                    </p>
+                    <div className={styles.company}>
+                      <CompanyLine
+                        size="lg"
+                        company={vacancy.company}
+                        status={<StatusMenu vacancy={vacancy} />}
+                      />
+                    </div>
                     <Dialog.Description className={styles.subtitle}>
-                      <Badge tone={TIER[vacancy.tier].tone}>Tier {vacancy.tier}</Badge>
-                      <StatusMenu vacancy={vacancy} />
+                      <Badge tone={TIER[vacancy.tier].tone}>
+                        Tier {vacancy.tier} · {TIER[vacancy.tier].label}
+                      </Badge>
                     </Dialog.Description>
                   </div>
                   <Dialog.Close className={styles.close} aria-label="Close">

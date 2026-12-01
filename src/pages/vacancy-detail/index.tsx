@@ -1,18 +1,18 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { ArrowLeft, Building2, ExternalLink } from 'lucide-react';
+import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { Link, useParams } from 'react-router';
 import {
   packageCommand,
   TIER,
   useVacancyRepository,
   VacancyDetails,
-  VacancyDocuments,
   vacanciesQuery,
 } from '@/entities/vacancy';
 import { CopyCommandButton } from '@/features/copy-command/CopyCommandButton';
+import { VacancyDocuments } from '@/features/vacancy-documents';
 import { VacancyNotes } from '@/features/vacancy-notes/VacancyNotes';
 import { StatusMenu } from '@/features/vacancy-status/StatusMenu';
-import { Badge, PageHeader, Panel } from '@/shared/ui';
+import { Badge, CompanyLine, PageHeader, Panel } from '@/shared/ui';
 import styles from './VacancyDetailPage.module.css';
 
 export function VacancyDetailPage() {
@@ -41,14 +41,14 @@ export function VacancyDetailPage() {
         title={vacancy.title}
         lede={
           <span className={styles.badges}>
+            <CompanyLine
+              size="lg"
+              company={vacancy.company}
+              status={<StatusMenu vacancy={vacancy} />}
+            />
             <Badge tone={TIER[vacancy.tier].tone}>
               Tier {vacancy.tier} · {TIER[vacancy.tier].label}
             </Badge>
-            <StatusMenu vacancy={vacancy} />
-            <span className={styles.company}>
-              <Building2 size={16} aria-hidden />
-              {vacancy.company}
-            </span>
           </span>
         }
       />

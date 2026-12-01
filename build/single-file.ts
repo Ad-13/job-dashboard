@@ -19,7 +19,12 @@ export function singleFileArtifact(): Plugin {
 
       for (const [fileName, output] of Object.entries(bundle)) {
         if (output.type === 'chunk') {
-          const code = output.code.replace(/<\/script/gi, '<\\/script');
+          // A literal U+FFFD (micromark keeps the replacement character as a constant) is
+          // refused by the Artifact host as broken UTF-8. In JS strings, templates and regexes
+          // the escape \uFFFD means the same character, so write that instead.
+          const code = output.code
+            .replace(/<\/script/gi, '<\\/script')
+            .replace(/\uFFFD/g, '\\uFFFD');
           html = html.replace(
             new RegExp(`<script[^>]*src="\\./${fileName}"[^>]*></script>`),
             () => `<script type="module">${code}</script>`,

@@ -1,5 +1,6 @@
 import { type ParsedRows, parseRows } from '@/shared/api/parse-rows';
 import type { SheetClient } from '@/shared/api/sheet-client';
+import { StaleRowError } from '@/shared/api/stale-row-error';
 import { SHEET_RANGES } from '@/shared/config/sheet';
 import { type Vacancy, VacancySchema, type VacancyStatus, vacancyFromRow } from '../model/vacancy';
 
@@ -14,13 +15,7 @@ export interface VacancyRepository {
   updateNotes(vacancy: RowRef, notes: string): Promise<void>;
 }
 
-/** Raised when the row no longer holds the vacancy we loaded (someone sorted or edited the sheet). */
-export class StaleRowError extends Error {
-  constructor() {
-    super('The sheet changed since it was loaded. The list was refreshed, try again.');
-    this.name = 'StaleRowError';
-  }
-}
+export { StaleRowError };
 
 export function createVacancyRepository(client: SheetClient): VacancyRepository {
   // Rows have no ids: check the row still holds this vacancy before writing into it,

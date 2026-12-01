@@ -1,0 +1,104 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--page-gap);
+}
+
+.open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-text);
+  }
+}
+
+.tabs {
+  align-self: flex-start;
+}
+
+.note {
+  padding: var(--space-3) var(--space-4) 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-tiny);
+}
+
+/* Scrolls both ways inside the panel; the header row and the row numbers stay in view. */
+.scroll {
+  max-height: 70vh;
+  overflow: auto;
+}
+
+.grid {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--text-tiny);
+
+  & th,
+  & td {
+    padding: 6px 10px;
+    border-right: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  & thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
+
+.letter {
+  display: block;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono, monospace);
+  font-weight: 500;
+}
+
+.corner,
+.rowNumber {
+  position: sticky;
+  left: 0;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono, monospace);
+  font-weight: 500;
+  text-align: right;
+}
+
+thead .corner {
+  z-index: 2;
+}
+
+.text {
+  display: -webkit-box;
+  min-width: 180px;
+  max-width: 280px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+/* Dates, tiers, statuses: one line, so short values never wrap into a tall row. */
+.short {
+  white-space: nowrap;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-accent);
+  white-space: nowrap;
+}

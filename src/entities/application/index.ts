@@ -2,8 +2,16 @@ export {
   type ApplicationRepository,
   createApplicationRepository,
 } from './api/application-repository';
+export { patchCachedApplication } from './api/cache';
 export { applicationKeys, applicationsQuery } from './api/queries';
 export { ApplicationRepositoryContext, useApplicationRepository } from './api/repository-context';
 export * from './model/application';
-export { applicationStatusTone, isClosed, isInterview } from './model/presentation';
-export { SAMPLE_APPLICATION_ROWS } from './model/sample-rows';
+export {
+  APPLICATION_STATUS_OPTIONS,
+  APPLICATION_STATUSES,
+  applicationStatusTone,
+  canonicalApplicationStatus,
+  isClosed,
+  isInterview,
+} from './model/presentation';
+export { SAMPLE_APPLICATION_HEADER, SAMPLE_APPLICATION_ROWS } from './model/sample-rows';

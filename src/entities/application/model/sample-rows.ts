@@ -20,3 +20,22 @@ export const SAMPLE_APPLICATION_ROWS: SheetRow[] = [
     'PaaS company since 2006 (django CMS).',
   ],
 ];
+
+/** Header row 2 of the Applications tab (B..P). */
+export const SAMPLE_APPLICATION_HEADER: SheetRow = [
+  'Date applied',
+  'Company',
+  'Role',
+  'Location / Remote',
+  'Source',
+  'Posting date',
+  'Link',
+  'CV (Google Doc)',
+  'Cover letter (Google Doc)',
+  'Salary range',
+  'Status',
+  'Next step',
+  'Next step date',
+  'Contact',
+  'Notes',
+];

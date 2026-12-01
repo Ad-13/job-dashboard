@@ -1,11 +1,9 @@
-import { Building2 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { postedLabel } from '@/shared/lib/dates';
-import { Badge, Lamp } from '@/shared/ui';
+import { Badge, CompanyLine, Lamp } from '@/shared/ui';
 import { TIER } from '../model/presentation';
 import type { Vacancy } from '../model/vacancy';
-import { DocsMenu } from './DocsMenu';
 import styles from './VacancyRow.module.css';
 
 /** One vacancy as a list row. Actions come from the caller, so the row stays free of business logic. */
@@ -13,11 +11,14 @@ export function VacancyRow({
   vacancy,
   actions,
   status,
+  documents,
 }: {
   vacancy: Vacancy;
   actions?: ReactNode;
-  /** The status control (a feature), passed in so the entity stays free of mutations. */
+  /** The status control (a feature), passed in so the entity stays free of mutations. Shown after the company. */
   status?: ReactNode;
+  /** The documents control (a feature), first in the actions so every row has it in the same place. */
+  documents?: ReactNode;
 }) {
   const tier = TIER[vacancy.tier];
   const meta = [vacancy.location, vacancy.language, postedLabel(vacancy.posted)]
@@ -32,15 +33,11 @@ export function VacancyRow({
           <Link to={`/vacancies/${vacancy.id}`} className={styles.title}>
             {vacancy.title}
           </Link>
-          <span className={styles.company}>
-            <Building2 size={14} aria-hidden />
-            {vacancy.company}
-          </span>
+          <CompanyLine company={vacancy.company} status={status} />
         </div>
         <p className={styles.meta}>{meta}</p>
-        {(vacancy.flags.length > 0 || status !== undefined) && (
-          <ul className={styles.tags} aria-label="Status and caveats">
-            {status !== undefined && <li>{status}</li>}
+        {vacancy.flags.length > 0 && (
+          <ul className={styles.tags} aria-label="Caveats">
             {vacancy.flags.map((flag) => (
               <li key={flag}>
                 <Badge tone="warning">{flag}</Badge>
@@ -51,8 +48,7 @@ export function VacancyRow({
       </div>
       <Badge tone={tier.tone}>{vacancy.tier}</Badge>
       <div className={styles.actions}>
-        {/* Always shown, so every row answers "where are my documents?" in the same place. */}
-        <DocsMenu vacancy={vacancy} />
+        {documents}
         {actions}
       </div>
     </li>

@@ -2,16 +2,29 @@ import { QueryClient } from '@tanstack/react-query';
 import {
   type ApplicationRepository,
   createApplicationRepository,
+  SAMPLE_APPLICATION_HEADER,
   SAMPLE_APPLICATION_ROWS,
 } from '@/entities/application';
+import { SAMPLE_DOCUMENTS } from '@/entities/document';
 import {
   createVacancyRepository,
+  SAMPLE_VACANCY_HEADER,
   SAMPLE_VACANCY_ROWS,
   type VacancyRepository,
 } from '@/entities/vacancy';
-import { createClaudeSheetTransport, isRetryableError } from '@/shared/api/claude-sheet-transport';
+import { createClaudeSheetTransport } from '@/shared/api/claude-sheet-transport';
+import { isRetryableError } from '@/shared/api/connector-error';
+import {
+  createClaudeDocumentReader,
+  createFakeDocumentReader,
+  type DocumentReader,
+} from '@/shared/api/document-reader';
 import { createFakeSheetTransport } from '@/shared/api/fake-sheet-transport';
-import { createBatchingSheetClient, type SheetTransport } from '@/shared/api/sheet-client';
+import {
+  createBatchingSheetClient,
+  type SheetClient,
+  type SheetTransport,
+} from '@/shared/api/sheet-client';
 import { env } from '@/shared/config/env';
 import { SHEET_RANGES, SPREADSHEET_ID } from '@/shared/config/sheet';
 
@@ -20,24 +33,38 @@ export interface AppDeps {
   queryClient: QueryClient;
   vacancies: VacancyRepository;
   applications: ApplicationRepository;
+  /** The raw sheet, for the read-only Sheet page. */
+  sheet: SheetClient;
+  /** CVs and letters from Google Drive, for the read-only document reader. */
+  documents: DocumentReader;
 }
 
 export function createSampleTransport(latencyMs = 0): SheetTransport {
   return createFakeSheetTransport(
     {
+      'Vacancies!B2:R2': [SAMPLE_VACANCY_HEADER],
       [SHEET_RANGES.vacancies]: SAMPLE_VACANCY_ROWS,
+      'Applications!B2:P2': [SAMPLE_APPLICATION_HEADER],
       [SHEET_RANGES.applications]: SAMPLE_APPLICATION_ROWS,
     },
     { latencyMs },
   );
 }
 
-export function createAppDeps(transport?: SheetTransport): AppDeps {
+export function createAppDeps(
+  transport?: SheetTransport,
+  documentReader?: DocumentReader,
+): AppDeps {
   const sheetTransport =
     transport ??
     (env.VITE_DATA_SOURCE === 'sheets'
       ? createClaudeSheetTransport(SPREADSHEET_ID)
       : createSampleTransport(250));
+  const documents =
+    documentReader ??
+    (env.VITE_DATA_SOURCE === 'sheets'
+      ? createClaudeDocumentReader()
+      : createFakeDocumentReader(SAMPLE_DOCUMENTS, { latencyMs: 250 }));
   const client = createBatchingSheetClient(sheetTransport);
 
   return {
@@ -55,5 +82,7 @@ export function createAppDeps(transport?: SheetTransport): AppDeps {
     }),
     vacancies: createVacancyRepository(client),
     applications: createApplicationRepository(client),
+    sheet: client,
+    documents,
   };
 }

@@ -12,6 +12,7 @@ import {
   vacanciesQuery,
 } from '@/entities/vacancy';
 import { CopyCommandButton } from '@/features/copy-command/CopyCommandButton';
+import { DocsMenu } from '@/features/vacancy-documents';
 import { StatusMenu } from '@/features/vacancy-status/StatusMenu';
 import { useChangeVacancyStatus } from '@/features/vacancy-status/useChangeVacancyStatus';
 import { Badge, Button, PageHeader, Panel, Segmented } from '@/shared/ui';
@@ -143,6 +144,7 @@ export function VacanciesPage() {
                 key={vacancy.id}
                 vacancy={vacancy}
                 status={<StatusMenu vacancy={vacancy} />}
+                documents={<DocsMenu vacancy={vacancy} />}
                 actions={
                   <>
                     <Button variant="ghost" onClick={() => openPreview(vacancy.id)}>

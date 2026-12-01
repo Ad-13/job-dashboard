@@ -1,0 +1,100 @@
+.documents {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.heading {
+  font-size: var(--text-tiny);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One tile, two targets: the wide part reads in place, the arrow opens Google Docs. */
+.doc {
+  display: flex;
+  align-items: stretch;
+  min-height: var(--control-height);
+  border: 1px solid var(--color-line);
+  border-radius: var(--control-radius);
+  background: var(--color-surface-raised);
+  overflow: hidden;
+  transition: var(--transition-colors);
+
+  &:hover,
+  &:focus-within {
+    border-color: var(--color-accent);
+  }
+}
+
+.read {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: 8px 12px;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-small);
+  text-align: left;
+}
+
+button.read {
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: color-mix(in srgb, var(--color-accent-soft) 60%, transparent);
+  }
+}
+
+.hintIcon {
+  margin-left: auto;
+  color: var(--color-text-muted);
+}
+
+.external {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  border-left: 1px solid var(--color-line);
+  color: var(--color-text-muted);
+  transition: var(--transition-colors);
+
+  &:hover,
+  &:focus-visible {
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+}
+
+.missing {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  padding: 8px 12px;
+  border: 1px dashed var(--color-line);
+  border-radius: var(--control-radius);
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.empty {
+  font-size: var(--text-small);
+  color: var(--color-text-muted);
+}

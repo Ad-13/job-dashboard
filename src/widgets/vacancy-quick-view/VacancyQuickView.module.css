@@ -114,16 +114,5 @@
 }
 
 .company {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 4px;
-  color: var(--color-text);
-  font-size: 1.0625rem;
-  font-weight: 550;
-  opacity: 0.9;
-
-  & svg {
-    color: var(--color-text-muted);
-  }
+  margin-top: 6px;
 }

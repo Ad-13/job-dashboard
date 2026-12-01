@@ -41,7 +41,7 @@ describe('createClaudeSheetTransport', () => {
   it('turns connector failures into an actionable, non-retryable error', async () => {
     const callTool = vi.fn().mockRejectedValue({ code: 'needs_reauth', message: 'token expired' });
     const transport = await transportWith(callTool);
-    const { isRetryableError } = await import('./claude-sheet-transport');
+    const { isRetryableError } = await import('./connector-error');
 
     const error = await transport.batchGet(['A']).catch((e: unknown) => e);
     expect((error as Error).message).toMatch(/reconnected/);

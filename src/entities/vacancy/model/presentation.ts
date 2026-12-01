@@ -1,5 +1,5 @@
-import type { BadgeTone } from '@/shared/ui';
-import type { VacancyStatus, VacancyTier } from './vacancy';
+import type { BadgeTone, StatusOption } from '@/shared/ui';
+import { VACANCY_STATUSES, type VacancyStatus, type VacancyTier } from './vacancy';
 
 export const TIER: Record<
   VacancyTier,
@@ -16,3 +16,8 @@ export const STATUS: Record<VacancyStatus, { tone: BadgeTone; label: string }> =
   applied: { tone: 'success', label: 'Applied' },
   skipped: { tone: 'neutral', label: 'Skipped' },
 };
+
+/** Options for the shared status pill, in the order of the sheet's workflow. */
+export const VACANCY_STATUS_OPTIONS: StatusOption<VacancyStatus>[] = VACANCY_STATUSES.map(
+  (status) => ({ value: status, ...STATUS[status] }),
+);

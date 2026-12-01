@@ -24,7 +24,7 @@
 .titleLine {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   gap: 4px 10px;
 }
 
@@ -34,19 +34,6 @@
 
   &:hover {
     color: var(--color-accent);
-  }
-}
-
-.company {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  color: var(--color-text);
-  font-weight: 500;
-  opacity: 0.85;
-
-  & svg {
-    color: var(--color-text-muted);
   }
 }
 

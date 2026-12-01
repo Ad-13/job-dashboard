@@ -9,6 +9,8 @@ import {
   vacanciesQuery,
 } from '@/entities/vacancy';
 import { CopyCommandButton } from '@/features/copy-command/CopyCommandButton';
+import { DocsMenu } from '@/features/vacancy-documents';
+import { StatusMenu } from '@/features/vacancy-status/StatusMenu';
 import { SKIN_FEATURES, useAppearance } from '@/shared/lib/appearance';
 import { formatLongDate, relativeDay } from '@/shared/lib/dates';
 import { Badge, Button, PageHeader, Panel, Stat, StatStrip } from '@/shared/ui';
@@ -113,6 +115,8 @@ export function TodayPage() {
                 <VacancyRow
                   key={vacancy.id}
                   vacancy={vacancy}
+                  status={<StatusMenu vacancy={vacancy} />}
+                  documents={<DocsMenu vacancy={vacancy} />}
                   actions={
                     <>
                       <Button variant="ghost" onClick={() => openPreview(vacancy.id)}>

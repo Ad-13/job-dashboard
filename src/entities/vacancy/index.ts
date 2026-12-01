@@ -7,10 +7,9 @@ export {
   type VacancyRepository,
 } from './api/vacancy-repository';
 export { packageCommand } from './model/command';
-export { STATUS, TIER } from './model/presentation';
-export { SAMPLE_VACANCY_ROWS } from './model/sample-rows';
+export { hasDocuments, type VacancyDocument, vacancyDocuments } from './model/documents';
+export { STATUS, TIER, VACANCY_STATUS_OPTIONS } from './model/presentation';
+export { SAMPLE_VACANCY_HEADER, SAMPLE_VACANCY_ROWS } from './model/sample-rows';
 export * from './model/vacancy';
-export { DocsMenu } from './ui/DocsMenu';
 export { VacancyDetails } from './ui/VacancyDetails';
-export { hasDocuments, VacancyDocuments } from './ui/VacancyDocuments';
 export { VacancyList, VacancyRow } from './ui/VacancyRow';

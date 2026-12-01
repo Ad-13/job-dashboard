@@ -1,15 +1,23 @@
-.trigger {
+.pill {
   display: inline-flex;
+  flex: none;
   align-items: center;
-  gap: 2px;
-  padding: 2px 6px 2px 8px;
-  border: 1px solid transparent;
+  gap: 6px;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid color-mix(in srgb, var(--tone-fg) 45%, transparent);
   border-radius: var(--badge-radius, 999px);
   background: var(--tone-bg);
   color: var(--tone-fg);
   font: inherit;
   font-size: var(--text-tiny);
   font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.trigger {
+  padding-right: 6px;
   cursor: pointer;
   transition: var(--transition-colors);
 
@@ -23,20 +31,36 @@
     outline: var(--focus-ring);
     outline-offset: 2px;
   }
+
+  &:disabled {
+    cursor: progress;
+    opacity: 0.7;
+  }
 }
 
-/* The chevron appears on hover or focus, so at rest the badge looks like a badge. */
+.dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tone-fg);
+}
+
+/* The chevron appears on hover or focus, so at rest the control looks like the read-only pill. */
 .chevron {
   width: 0;
+  margin-left: -6px;
   opacity: 0;
   transition:
     width var(--duration-fast) var(--ease-out),
+    margin var(--duration-fast) var(--ease-out),
     opacity var(--duration-fast) var(--ease-out);
 
   .trigger:hover &,
   .trigger:focus-visible &,
   .trigger[data-popup-open] & {
     width: 13px;
+    margin-left: -2px;
     opacity: 1;
   }
 }
@@ -67,11 +91,11 @@
 }
 
 .positioner {
-  z-index: 50;
+  z-index: 70;
 }
 
 .popup {
-  min-width: 160px;
+  min-width: 170px;
   padding: 4px;
   border: 1px solid var(--color-line-strong);
   border-radius: var(--control-radius);
@@ -94,13 +118,6 @@
   &[data-highlighted] {
     background: var(--color-surface-raised);
   }
-}
-
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--tone-fg);
 }
 
 .check {

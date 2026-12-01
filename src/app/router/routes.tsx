@@ -7,6 +7,7 @@ import { ApplicationDetailPage } from '@/pages/application-detail';
 import { ApplicationsPage } from '@/pages/applications';
 import { NotFoundPage } from '@/pages/not-found';
 import { SettingsPage } from '@/pages/settings';
+import { SHEET_TABS, SheetPage, sheetGridQuery } from '@/pages/sheet';
 import { SourcesPage } from '@/pages/sources';
 import { TodayPage } from '@/pages/today';
 import { VacanciesPage } from '@/pages/vacancies';
@@ -32,12 +33,24 @@ function NoFallback() {
  * Loaders that need several datasets call them in parallel; the batching sheet
  * client turns that into a single request.
  */
-export function createRoutes({ queryClient, vacancies, applications }: AppDeps): RouteObject[] {
+export function createRoutes({
+  queryClient,
+  vacancies,
+  applications,
+  sheet,
+}: AppDeps): RouteObject[] {
   const loadVacancies = () =>
     queryClient.query({ ...vacanciesQuery(vacancies), staleTime: 'static' });
   const loadApplications = () =>
     queryClient.query({ ...applicationsQuery(applications), staleTime: 'static' });
   const loadAll = () => Promise.all([loadVacancies(), loadApplications()]);
+  // Both tabs at once: three ranges in one tick, one batch; switching tabs then never waits.
+  const loadSheet = () =>
+    Promise.all(
+      SHEET_TABS.map((tab) =>
+        queryClient.query({ ...sheetGridQuery(sheet, tab), staleTime: 'static' }),
+      ),
+    );
 
   return [
     {
@@ -75,6 +88,12 @@ export function createRoutes({ queryClient, vacancies, applications }: AppDeps):
           loader: loadApplications,
           ErrorBoundary: RouteError,
           Component: ApplicationDetailPage,
+        },
+        {
+          path: 'sheet',
+          loader: loadSheet,
+          ErrorBoundary: RouteError,
+          Component: SheetPage,
         },
         {
           path: 'analytics',

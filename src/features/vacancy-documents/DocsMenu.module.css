@@ -1,5 +1,9 @@
+.positioner {
+  z-index: 50;
+}
+
 .popup {
-  min-width: 220px;
+  min-width: 240px;
   padding: var(--space-2);
   border: 1px solid var(--color-line-strong);
   border-radius: var(--control-radius);
@@ -7,7 +11,6 @@
   box-shadow: 0 12px 32px rgb(0 0 0 / 0.3);
   backdrop-filter: blur(12px);
   font-size: var(--text-small);
-  z-index: 50;
 }
 
 .title {
@@ -25,7 +28,14 @@
   list-style: none;
 }
 
-.link,
+.item {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.read,
+.external,
 .missing {
   display: flex;
   align-items: center;
@@ -34,17 +44,35 @@
   border-radius: 6px;
 }
 
-.link {
+.read {
+  flex: 1;
+  border: 0;
+  background: none;
   color: var(--color-text);
-  text-decoration: none;
+  font: inherit;
+  text-align: left;
+}
+
+button.read {
+  cursor: pointer;
+}
+
+.external {
+  color: var(--color-text-muted);
+}
+
+button.read,
+.external {
+  transition: var(--transition-colors);
 
   &:hover,
   &:focus-visible {
     background: var(--color-surface-raised);
+    color: var(--color-text);
   }
 }
 
-.external {
+.hintIcon {
   margin-left: auto;
   color: var(--color-text-muted);
 }

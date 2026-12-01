@@ -8,3 +8,5 @@ export const SHEET_RANGES = {
   vacancies: 'Vacancies!B3:R',
   applications: 'Applications!B3:P',
 } as const;
+
+export const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/edit`;
