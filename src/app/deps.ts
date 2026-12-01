@@ -42,7 +42,7 @@ export interface AppDeps {
 export function createSampleTransport(latencyMs = 0): SheetTransport {
   return createFakeSheetTransport(
     {
-      'Vacancies!B2:T2': [SAMPLE_VACANCY_HEADER],
+      'Vacancies!B2:U2': [SAMPLE_VACANCY_HEADER],
       [SHEET_RANGES.vacancies]: SAMPLE_VACANCY_ROWS,
       'Applications!B2:P2': [SAMPLE_APPLICATION_HEADER],
       [SHEET_RANGES.applications]: SAMPLE_APPLICATION_ROWS,

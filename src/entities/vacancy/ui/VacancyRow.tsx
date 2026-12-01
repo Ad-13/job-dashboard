@@ -31,11 +31,15 @@ export function VacancyRow({
     <li className={styles.row}>
       <Lamp state={tier.lamp} label={`Tier ${vacancy.tier}: ${tier.label}`} />
       <div className={styles.body}>
-        <TitleLine status={status} after={<VacancyLinks vacancy={vacancy} />}>
+        <TitleLine status={status}>
           <Link to={`/vacancies/${vacancy.id}`} className={styles.title}>
             {vacancy.title}
           </Link>
         </TitleLine>
+        {/* Line 2: where the vacancy lives (posting, aggregator, source check). Line 3: the company. */}
+        <div className={styles.links}>
+          <VacancyLinks vacancy={vacancy} />
+        </div>
         <div className={styles.company}>
           <CompanyLine company={vacancy.company} href={vacancyLinks(vacancy).company} />
         </div>

@@ -23,3 +23,43 @@
     text-underline-offset: 3px;
   }
 }
+
+.info {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-warning);
+  cursor: help;
+
+  &:hover,
+  &:focus-visible,
+  &[data-popup-open] {
+    background: var(--color-warning-soft);
+  }
+
+  &:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+.positioner {
+  z-index: 70;
+}
+
+.popup {
+  max-width: 320px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--control-radius);
+  background: var(--color-bg);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.3);
+  color: var(--color-text);
+  font-size: var(--text-small);
+  line-height: 1.45;
+}

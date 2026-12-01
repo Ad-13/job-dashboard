@@ -14,6 +14,8 @@ describe('vacancy rows', () => {
     expect(items[2]?.flags).toEqual(['German in meetings', '1 h commute']);
     expect(items[0]?.foundUrl).toBe('https://example.com/boards/northwind-frontend');
     expect(items[1]?.companyUrl).toBe('');
+    expect(items[0]?.sourceNote).toMatch(/^Example note/);
+    expect(items[1]?.sourceNote).toBe('');
   });
 
   it('returns only https outside links and hides "found at" when it is the posting', () => {

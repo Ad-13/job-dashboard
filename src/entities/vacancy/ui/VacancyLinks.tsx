@@ -1,15 +1,17 @@
-import { ExternalLink } from 'lucide-react';
+import { Tooltip } from '@base-ui/react/tooltip';
+import { ExternalLink, Info } from 'lucide-react';
 import { hostOf, vacancyLinks } from '../model/links';
 import type { Vacancy } from '../model/vacancy';
 import styles from './VacancyLinks.module.css';
 
 /**
- * "Posting" and "Found on <site>" next to the title, so the original pages are one click
- * from the list. The second link shows only when the vacancy was found on another site.
+ * The line under the title: "Posting", "Found on <site>" and, when the sources disagree
+ * (column U, e.g. 404 at the employer but "2 days ago" on an aggregator), an "i" with the explanation.
  */
 export function VacancyLinks({ vacancy }: { vacancy: Vacancy }) {
   const { posting, foundAt } = vacancyLinks(vacancy);
-  if (!posting && !foundAt) return null;
+  const note = vacancy.sourceNote;
+  if (!posting && !foundAt && !note) return null;
 
   return (
     <span className={styles.links}>
@@ -36,6 +38,19 @@ export function VacancyLinks({ vacancy }: { vacancy: Vacancy }) {
           Found on {hostOf(foundAt)}
           <ExternalLink size={12} aria-hidden />
         </a>
+      )}
+      {note && (
+        <Tooltip.Root>
+          {/* A button, so the note is reachable with the keyboard and announced on focus. */}
+          <Tooltip.Trigger className={styles.info} aria-label={`Source check: ${note}`} delay={150}>
+            <Info size={14} aria-hidden />
+          </Tooltip.Trigger>
+          <Tooltip.Portal>
+            <Tooltip.Positioner sideOffset={6} className={styles.positioner}>
+              <Tooltip.Popup className={styles.popup}>{note}</Tooltip.Popup>
+            </Tooltip.Positioner>
+          </Tooltip.Portal>
+        </Tooltip.Root>
       )}
     </span>
   );

@@ -5,7 +5,7 @@ export const SPREADSHEET_ID = '1xVttLT35glXnlIue_8NLUKLfbFTcnLRQZ1E-08mwHB4';
 export const FIRST_DATA_ROW = 3;
 
 export const SHEET_RANGES = {
-  vacancies: 'Vacancies!B3:T',
+  vacancies: 'Vacancies!B3:U',
   applications: 'Applications!B3:P',
 } as const;
 
