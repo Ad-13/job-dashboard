@@ -12,6 +12,10 @@ export interface TodaySummary {
   strongCount: number;
   followUps: FollowUp[];
   week: { found: number; applied: number };
+  /** The 7 days before this week, for the change badges. */
+  prevWeek: { found: number; applied: number };
+  /** Vacancies found per day, oldest first, the last 14 days including today. */
+  foundTrend: number[];
   funnel: Array<{ stage: string; count: number }>;
 }
 
@@ -37,6 +41,12 @@ export function buildTodaySummary(
 
   const withinLastWeek = (iso: string) =>
     iso !== '' && daysUntil(iso, now) > -7 && daysUntil(iso, now) <= 0;
+  const inPrevWeek = (iso: string) =>
+    iso !== '' && daysUntil(iso, now) > -14 && daysUntil(iso, now) <= -7;
+  const foundTrend = Array.from({ length: 14 }, (_, i) => {
+    const offset = i - 13;
+    return vacancies.filter((v) => v.found !== '' && daysUntil(v.found, now) === offset).length;
+  });
   const statusCount = (pattern: RegExp) =>
     applications.filter((a) => pattern.test(a.status)).length;
 
@@ -48,6 +58,11 @@ export function buildTodaySummary(
       found: vacancies.filter((v) => withinLastWeek(v.found)).length,
       applied: applications.filter((a) => withinLastWeek(a.dateApplied)).length,
     },
+    prevWeek: {
+      found: vacancies.filter((v) => inPrevWeek(v.found)).length,
+      applied: applications.filter((a) => inPrevWeek(a.dateApplied)).length,
+    },
+    foundTrend,
     funnel: [
       { stage: 'Found', count: vacancies.length },
       { stage: 'Applied', count: applications.length },

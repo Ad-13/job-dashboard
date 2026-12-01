@@ -17,6 +17,7 @@ import { JobGlobe } from '@/widgets/job-globe/JobGlobe';
 import { usePreviewLink } from '@/widgets/vacancy-quick-view/VacancyQuickView';
 import { buildTodaySummary } from './model/summary';
 import styles from './TodayPage.module.css';
+import { Spotlight } from './ui/Spotlight';
 
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
@@ -38,7 +39,7 @@ export function TodayPage() {
   const dueSoon = summary.followUps.filter((f) => f.days <= 3).length;
   const openPreview = usePreviewLink();
   const { skin } = useAppearance();
-  const hero = SKIN_FEATURES[skin].hero;
+  const { hero, stats } = SKIN_FEATURES[skin];
   const lede = `${formatLongDate(new Date())} · ${count(summary.strongCount, 'strong match', 'strong matches')} to apply to · ${count(summary.followUps.length, 'follow-up', 'follow-ups')} planned`;
 
   return (
@@ -81,7 +82,9 @@ export function TodayPage() {
 
       {hero === undefined && <PageHeader title="Today" lede={lede} />}
 
-      {hero !== 'greeting' && (
+      {stats === 'spotlight' && <Spotlight summary={summary} dueSoon={dueSoon} />}
+
+      {hero !== 'greeting' && stats !== 'spotlight' && (
         <StatStrip>
           <Stat label="To apply" value={summary.toApply.length} hint="tier A and B, new" />
           <Stat label="Found this week" value={summary.week.found} />

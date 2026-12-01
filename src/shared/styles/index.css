@@ -22,6 +22,7 @@
 @import "./skins/slate.css" layer(skin);
 @import "./skins/orbit.css" layer(skin);
 @import "./skins/dusk.css" layer(skin);
+@import "./skins/indigo.css" layer(skin);
 @import "./skins/calm.css" layer(skin);
 @import "./base.css" layer(base);
 @import "./utilities.css" layer(utilities);

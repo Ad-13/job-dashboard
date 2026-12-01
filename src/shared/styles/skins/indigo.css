@@ -1,0 +1,125 @@
+/*
+ * Skin "indigo": periwinkle and indigo analytics look. One bright spotlight card with
+ * a 14-day trend leads the stats (SKIN_FEATURES.stats = "spotlight"); the rest are calm cards.
+ */
+:root[data-skin="indigo"] {
+  --font-ui: var(--font-geist);
+  --font-display: var(--font-geist);
+  --text-base: 0.9375rem;
+  --text-small: 0.8125rem;
+  --text-tiny: 0.75rem;
+  --leading: 1.5;
+  --heading-1: 1.5rem;
+  --heading-2: 0.9375rem;
+  --heading-weight: 600;
+  --heading-tracking: -0.01em;
+
+  --rail-width: 224px;
+  --rail-padding: var(--space-4) var(--space-3);
+  --content-max-width: 1360px;
+  --page-gutter: clamp(16px, 3vw, 32px);
+  --page-padding-block: var(--space-5);
+  --page-gap: var(--space-4);
+
+  --nav-item-padding: 8px 12px;
+  --nav-item-radius: 10px;
+
+  --card-radius: 14px;
+  --card-padding: var(--space-4);
+  --card-hover-lift: 0px;
+  --panel-radius: 16px;
+  --panel-padding: var(--space-4);
+  --card-backdrop: none;
+
+  --control-height: 34px;
+  --control-padding-inline: 14px;
+  --control-radius: 10px;
+  --badge-radius: 999px;
+  --row-padding: 12px var(--space-4);
+  --stat-value: 1.5rem;
+
+  --lamp-size: 8px;
+  --lamp-animation: none;
+  --focus-ring: 2px solid var(--color-accent);
+  --transition-colors:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  --transition-lift: transform var(--duration-base) var(--ease-out);
+}
+
+:root[data-skin="indigo"],
+:root[data-skin="indigo"][data-theme="dark"] {
+  --color-bg: #262860;
+  --app-bg: linear-gradient(160deg, #2c2f72 0%, #24265c 55%, #1f2152 100%);
+  --rail-bg: rgb(33 35 88 / 0.95);
+  --color-surface: #31347a;
+  --color-surface-raised: rgb(255 255 255 / 0.07);
+  --color-line: rgb(190 195 255 / 0.12);
+  --color-line-strong: rgb(190 195 255 / 0.22);
+  --color-text: #f0f1ff;
+  --color-text-muted: #aeb2e6;
+  --color-accent: #7c84ff;
+  --color-accent-soft: rgb(124 132 255 / 0.2);
+  --accent-fill: #6970f0;
+  --color-on-accent: #ffffff;
+  --color-success: #4ee08f;
+  --color-success-soft: rgb(78 224 143 / 0.14);
+  --color-warning: #ffb85c;
+  --color-warning-soft: rgb(255 184 92 / 0.16);
+  --color-danger: #ff6f7d;
+  --color-danger-soft: rgb(255 111 125 / 0.16);
+  --color-info: #8fb8ff;
+  --chart-2: #ffb85c;
+  --chart-3: #4ee08f;
+  --color-idle: #3e4290;
+  --card-bg: #31347a;
+  --card-border: 1px solid rgb(190 195 255 / 0.08);
+  --card-shadow: 0 10px 26px rgb(10 10 40 / 0.25);
+  --card-backdrop: none;
+  --nav-item-active-bg: rgb(124 132 255 / 0.22);
+  --glow-accent: 0 0 8px 1px rgb(78 224 143 / 0.5);
+  --spotlight-bg: linear-gradient(150deg, #7077f5 0%, #565cd8 100%);
+  --spotlight-text: #ffffff;
+  --spotlight-shadow: 0 16px 36px rgb(60 60 200 / 0.35);
+  --panel-radius: 16px;
+  --card-radius: 14px;
+  color-scheme: dark;
+}
+
+:root[data-skin="indigo"][data-theme="light"] {
+  --color-bg: #eef0fb;
+  --app-bg: linear-gradient(160deg, #f2f3fd 0%, #e9ebfa 100%);
+  --rail-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-raised: rgb(80 88 220 / 0.06);
+  --color-line: rgb(80 88 220 / 0.12);
+  --color-line-strong: rgb(80 88 220 / 0.22);
+  --color-text: #1a1c4a;
+  --color-text-muted: #5d6195;
+  --color-accent: #4f56d9;
+  --color-accent-soft: rgb(79 86 217 / 0.1);
+  --accent-fill: #4f56d9;
+  --color-on-accent: #ffffff;
+  --color-success: #12844a;
+  --color-success-soft: rgb(18 132 74 / 0.1);
+  --color-warning: #b45f06;
+  --color-warning-soft: rgb(255 184 92 / 0.22);
+  --color-danger: #c0283a;
+  --color-danger-soft: rgb(192 40 58 / 0.1);
+  --color-info: #2f5bd0;
+  --chart-2: #e08a1e;
+  --chart-3: #12844a;
+  --color-idle: #d3d6f3;
+  --card-bg: #ffffff;
+  --card-border: 1px solid rgb(80 88 220 / 0.1);
+  --card-shadow: 0 8px 22px rgb(40 45 140 / 0.08);
+  --card-backdrop: none;
+  --nav-item-active-bg: rgb(79 86 217 / 0.1);
+  --glow-accent: 0 0 0 3px rgb(18 132 74 / 0.15);
+  --spotlight-bg: linear-gradient(150deg, #6a71f2 0%, #4f56d9 100%);
+  --spotlight-text: #ffffff;
+  --spotlight-shadow: 0 14px 30px rgb(79 86 217 / 0.3);
+  --panel-radius: 16px;
+  --card-radius: 14px;
+  color-scheme: light;
+}
