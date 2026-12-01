@@ -9,7 +9,7 @@ export const VacancyTierSchema = z.enum(VACANCY_TIERS);
 export const VacancyStatusSchema = z.enum(VACANCY_STATUSES);
 
 /**
- * One row of the "Vacancies" tab (columns B..R), written by the /job-digest skill.
+ * One row of the "Vacancies" tab (columns B..T), written by the /job-digest skill.
  * The Link column holds a plain URL: the Sheets connector returns formatted values,
  * so a HYPERLINK label would hide the address from the dashboard.
  */
@@ -36,6 +36,10 @@ export const VacancySchema = z.object({
   letterUrl: z.string().trim(),
   /** Andrew's own notes (column R), edited from the dashboard. */
   notes: z.string(),
+  /** Where /job-digest found the vacancy (column S), e.g. an aggregator page. Empty when it is the posting itself. */
+  foundUrl: z.string().trim(),
+  /** The company website (column T). */
+  companyUrl: z.string().trim(),
 });
 
 export type Vacancy = z.infer<typeof VacancySchema>;
@@ -61,6 +65,8 @@ export function vacancyFromRow(row: SheetRow, rowNumber: number): unknown {
     cvUrl,
     letterUrl,
     notes,
+    foundUrl,
+    companyUrl,
   ] = row;
   return {
     id: stableId(link ?? `row-${rowNumber}`),
@@ -85,5 +91,7 @@ export function vacancyFromRow(row: SheetRow, rowNumber: number): unknown {
     cvUrl: cvUrl ?? '',
     letterUrl: letterUrl ?? '',
     notes: notes ?? '',
+    foundUrl: foundUrl ?? '',
+    companyUrl: companyUrl ?? '',
   };
 }

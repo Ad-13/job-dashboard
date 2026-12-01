@@ -1,12 +1,14 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { ArrowLeft, ExternalLink } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { Link, useParams } from 'react-router';
 import {
   packageCommand,
   TIER,
   useVacancyRepository,
   VacancyDetails,
+  VacancyLinks,
   vacanciesQuery,
+  vacancyLinks,
 } from '@/entities/vacancy';
 import { CopyCommandButton } from '@/features/copy-command/CopyCommandButton';
 import { VacancyDocuments } from '@/features/vacancy-documents';
@@ -29,9 +31,6 @@ export function VacancyDetailPage() {
     );
   }
 
-  // Only https links are rendered: the value comes from the sheet, which anyone with edit access can change.
-  const safeLink = vacancy.link.startsWith('https://') ? vacancy.link : null;
-
   return (
     <div className={styles.page}>
       <Link to="/vacancies" className={styles.back}>
@@ -42,7 +41,7 @@ export function VacancyDetailPage() {
         status={<StatusMenu vacancy={vacancy} />}
         lede={
           <span className={styles.badges}>
-            <CompanyLine size="lg" company={vacancy.company} />
+            <CompanyLine size="lg" company={vacancy.company} href={vacancyLinks(vacancy).company} />
             <Badge tone={TIER[vacancy.tier].tone}>
               Tier {vacancy.tier} · {TIER[vacancy.tier].label}
             </Badge>
@@ -59,16 +58,7 @@ export function VacancyDetailPage() {
           <Panel title="Next step">
             <div className={styles.actions}>
               <CopyCommandButton command={packageCommand(vacancy)} variant="primary" />
-              {safeLink && (
-                <a
-                  className={styles.external}
-                  href={safeLink}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                >
-                  Open posting <ExternalLink size={14} aria-hidden />
-                </a>
-              )}
+              <VacancyLinks vacancy={vacancy} />
             </div>
           </Panel>
           <Panel title="Application">

@@ -8,8 +8,10 @@ export {
 } from './api/vacancy-repository';
 export { packageCommand } from './model/command';
 export { hasDocuments, type VacancyDocument, vacancyDocuments } from './model/documents';
+export { hostOf, vacancyLinks } from './model/links';
 export { STATUS, TIER, VACANCY_STATUS_OPTIONS } from './model/presentation';
 export { SAMPLE_VACANCY_HEADER, SAMPLE_VACANCY_ROWS } from './model/sample-rows';
 export * from './model/vacancy';
 export { VacancyDetails } from './ui/VacancyDetails';
+export { VacancyLinks } from './ui/VacancyLinks';
 export { VacancyList, VacancyRow } from './ui/VacancyRow';

@@ -20,6 +20,8 @@ export const SAMPLE_VACANCY_ROWS: SheetRow[] = [
     'https://docs.google.com/document/d/example-cv',
     'https://docs.google.com/document/d/example-letter',
     'Ask about the design system team size.',
+    'https://example.com/boards/northwind-frontend',
+    'https://example.com',
   ],
   [
     '2026-11-30',
@@ -87,4 +89,6 @@ export const SAMPLE_VACANCY_HEADER: SheetRow = [
   'CV',
   'Cover letter',
   'Notes',
+  'Found at',
+  'Company site',
 ];

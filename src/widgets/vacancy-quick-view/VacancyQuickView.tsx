@@ -1,13 +1,15 @@
 import { Dialog } from '@base-ui/react/dialog';
 import { useQuery } from '@tanstack/react-query';
-import { ExternalLink, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router';
 import {
   packageCommand,
   TIER,
   useVacancyRepository,
   VacancyDetails,
+  VacancyLinks,
   vacanciesQuery,
+  vacancyLinks,
 } from '@/entities/vacancy';
 import { CopyCommandButton } from '@/features/copy-command/CopyCommandButton';
 import { VacancyDocuments } from '@/features/vacancy-documents';
@@ -67,7 +69,11 @@ export function VacancyQuickView() {
                       <Dialog.Title className={styles.title}>{vacancy.title}</Dialog.Title>
                     </TitleLine>
                     <div className={styles.company}>
-                      <CompanyLine size="lg" company={vacancy.company} />
+                      <CompanyLine
+                        size="lg"
+                        company={vacancy.company}
+                        href={vacancyLinks(vacancy).company}
+                      />
                     </div>
                     <Dialog.Description className={styles.subtitle}>
                       <Badge tone={TIER[vacancy.tier].tone}>
@@ -85,16 +91,7 @@ export function VacancyQuickView() {
                   <Link className={styles.link} to={`/vacancies/${vacancy.id}`} onClick={close}>
                     Open full page
                   </Link>
-                  {vacancy.link.startsWith('https://') && (
-                    <a
-                      className={styles.link}
-                      href={vacancy.link}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                    >
-                      Posting <ExternalLink size={13} aria-hidden />
-                    </a>
-                  )}
+                  <VacancyLinks vacancy={vacancy} />
                 </div>
               </div>
 

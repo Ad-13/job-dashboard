@@ -6,6 +6,7 @@
   color: var(--color-text);
   font-weight: 500;
   opacity: 0.85;
+  text-decoration: none;
 
   & svg {
     flex: none;
@@ -16,4 +17,17 @@
     font-size: 1.0625rem;
     opacity: 1;
   }
+
+  &[data-link]:hover,
+  &[data-link]:focus-visible {
+    color: var(--color-accent);
+    opacity: 1;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* The arrow says "opens the website"; it stays quiet until hover. */
+.external {
+  opacity: 0.6;
 }

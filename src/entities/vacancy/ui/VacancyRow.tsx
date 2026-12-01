@@ -2,8 +2,10 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { postedLabel } from '@/shared/lib/dates';
 import { Badge, CompanyLine, Lamp, TitleLine } from '@/shared/ui';
+import { vacancyLinks } from '../model/links';
 import { TIER } from '../model/presentation';
 import type { Vacancy } from '../model/vacancy';
+import { VacancyLinks } from './VacancyLinks';
 import styles from './VacancyRow.module.css';
 
 /** One vacancy as a list row. Actions come from the caller, so the row stays free of business logic. */
@@ -29,13 +31,13 @@ export function VacancyRow({
     <li className={styles.row}>
       <Lamp state={tier.lamp} label={`Tier ${vacancy.tier}: ${tier.label}`} />
       <div className={styles.body}>
-        <TitleLine status={status}>
+        <TitleLine status={status} after={<VacancyLinks vacancy={vacancy} />}>
           <Link to={`/vacancies/${vacancy.id}`} className={styles.title}>
             {vacancy.title}
           </Link>
         </TitleLine>
         <div className={styles.company}>
-          <CompanyLine company={vacancy.company} />
+          <CompanyLine company={vacancy.company} href={vacancyLinks(vacancy).company} />
         </div>
         <p className={styles.meta}>{meta}</p>
         {vacancy.flags.length > 0 && (
