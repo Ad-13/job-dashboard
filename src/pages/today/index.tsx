@@ -9,13 +9,22 @@ import {
   vacanciesQuery,
 } from '@/entities/vacancy';
 import { CopyCommandButton } from '@/features/copy-command/CopyCommandButton';
+import { SKIN_FEATURES, useAppearance } from '@/shared/lib/appearance';
 import { formatLongDate, relativeDay } from '@/shared/lib/dates';
 import { Badge, Button, PageHeader, Panel, Stat, StatStrip } from '@/shared/ui';
+import { JobGlobe } from '@/widgets/job-globe/JobGlobe';
 import { usePreviewLink } from '@/widgets/vacancy-quick-view/VacancyQuickView';
 import { buildTodaySummary } from './model/summary';
 import styles from './TodayPage.module.css';
 
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
+function greeting(hour: number) {
+  if (hour < 5) return 'Good night';
+  if (hour < 12) return 'Good morning';
+  if (hour < 18) return 'Good afternoon';
+  return 'Good evening';
+}
 
 export function TodayPage() {
   const { data: vacancies } = useSuspenseQuery(vacanciesQuery(useVacancyRepository()));
@@ -24,13 +33,31 @@ export function TodayPage() {
   const maxFunnel = Math.max(1, ...summary.funnel.map((s) => s.count));
   const dueSoon = summary.followUps.filter((f) => f.days <= 3).length;
   const openPreview = usePreviewLink();
+  const { skin } = useAppearance();
+  const hero = SKIN_FEATURES[skin].hero;
 
   return (
     <div className={styles.page}>
-      <PageHeader
-        title="Today"
-        lede={`${formatLongDate(new Date())} · ${count(summary.strongCount, 'strong match', 'strong matches')} to apply to · ${count(summary.followUps.length, 'follow-up', 'follow-ups')} planned`}
-      />
+      {hero === 'globe' ? (
+        <section className={styles.hero}>
+          <div className={styles.heroText}>
+            <p className={styles.greeting}>{greeting(new Date().getHours())}, Andrew</p>
+            <h1>Today</h1>
+            <p
+              className={styles.heroLede}
+            >{`${formatLongDate(new Date())} · ${count(summary.strongCount, 'strong match', 'strong matches')} to apply to · ${count(summary.followUps.length, 'follow-up', 'follow-ups')} planned`}</p>
+          </div>
+          <JobGlobe
+            key={document.documentElement.dataset.theme}
+            vacancies={vacancies.items.filter((v) => v.status !== 'skipped')}
+          />
+        </section>
+      ) : (
+        <PageHeader
+          title="Today"
+          lede={`${formatLongDate(new Date())} · ${count(summary.strongCount, 'strong match', 'strong matches')} to apply to · ${count(summary.followUps.length, 'follow-up', 'follow-ups')} planned`}
+        />
+      )}
 
       <StatStrip>
         <Stat label="To apply" value={summary.toApply.length} hint="tier A and B, new" />

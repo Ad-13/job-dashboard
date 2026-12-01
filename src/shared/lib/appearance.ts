@@ -2,8 +2,20 @@ import { useSyncExternalStore } from 'react';
 import { safeStorage } from './safe-storage';
 
 export type ColorScheme = 'system' | 'light' | 'dark';
-export const SKINS = ['aurora', 'slate', 'studio', 'calm'] as const;
+export const SKINS = ['aurora', 'orbit', 'slate', 'studio', 'calm'] as const;
 export type Skin = (typeof SKINS)[number];
+
+/**
+ * What a skin changes beyond tokens: extra widgets or a different arrangement.
+ * Pages read this instead of checking skin names, so a new skin only adds an entry here.
+ */
+export const SKIN_FEATURES: Record<Skin, { hero?: 'globe' }> = {
+  aurora: {},
+  orbit: { hero: 'globe' },
+  slate: {},
+  studio: {},
+  calm: {},
+};
 
 export interface Appearance {
   scheme: ColorScheme;

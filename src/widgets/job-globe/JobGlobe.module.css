@@ -1,0 +1,15 @@
+.wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: 380px;
+  margin-inline: auto;
+  /* Soft edge so the globe melts into the page background. */
+  mask-image: radial-gradient(circle at 50% 50%, #000 62%, transparent 72%);
+}
+
+.canvas {
+  width: 100%;
+  height: 100%;
+  contain: layout paint size;
+}

@@ -1,0 +1,121 @@
+/*
+ * Skin "orbit": near-black with a teal glow, glass panels with thin teal edges,
+ * and a WebGL globe on Today that shows where the vacancies are (see SKIN_FEATURES).
+ * Inspired by security-operations dashboards; toned down for daily use.
+ */
+:root[data-skin="orbit"] {
+  --font-ui: var(--font-geist);
+  --font-display: var(--font-geist);
+  --text-base: 0.9375rem;
+  --text-small: 0.8125rem;
+  --text-tiny: 0.75rem;
+  --leading: 1.5;
+  --heading-1: 1.5rem;
+  --heading-2: 0.9375rem;
+  --heading-weight: 600;
+  --heading-tracking: -0.01em;
+
+  --rail-width: 224px;
+  --rail-padding: var(--space-4) var(--space-3);
+  --content-max-width: 1360px;
+  --page-gutter: clamp(16px, 3vw, 32px);
+  --page-padding-block: var(--space-5);
+  --page-gap: var(--space-4);
+
+  --nav-item-padding: 8px 12px;
+  --nav-item-radius: 10px;
+
+  --card-radius: 14px;
+  --card-padding: var(--space-4);
+  --card-hover-lift: 0px;
+  --panel-radius: 16px;
+  --panel-padding: var(--space-4);
+  --card-backdrop: none;
+
+  --control-height: 34px;
+  --control-padding-inline: 14px;
+  --control-radius: 10px;
+  --badge-radius: 999px;
+  --row-padding: 12px var(--space-4);
+  --stat-value: 1.5rem;
+
+  --lamp-size: 8px;
+  --lamp-animation: none;
+  --focus-ring: 2px solid var(--color-accent);
+  --transition-colors:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  --transition-lift: transform var(--duration-base) var(--ease-out);
+}
+
+:root[data-skin="orbit"],
+:root[data-skin="orbit"][data-theme="dark"] {
+  --color-bg: #050a0c;
+  --app-bg:
+    radial-gradient(900px 520px at 70% -10%, rgb(32 200 185 / 0.16), transparent 65%),
+    radial-gradient(700px 500px at 0% 110%, rgb(20 120 140 / 0.14), transparent 60%), #050a0c;
+  --rail-bg: rgb(9 17 20 / 0.86);
+  --color-surface: rgb(12 22 26 / 0.78);
+  --color-surface-raised: rgb(120 230 220 / 0.06);
+  --color-line: rgb(110 220 210 / 0.1);
+  --color-line-strong: rgb(110 220 210 / 0.22);
+  --color-text: #e6f4f2;
+  --color-text-muted: #86a3a1;
+  --color-accent: #2fd6c3;
+  --color-accent-soft: rgb(47 214 195 / 0.14);
+  --accent-fill: linear-gradient(135deg, #34e0cc 0%, #1aa99a 100%);
+  --color-on-accent: #031614;
+  --color-success: #2fd6c3;
+  --color-success-soft: rgb(47 214 195 / 0.14);
+  --color-warning: #e9c46a;
+  --color-warning-soft: rgb(233 196 106 / 0.14);
+  --color-danger: #ff7a85;
+  --color-danger-soft: rgb(255 122 133 / 0.14);
+  --color-info: #8fd3ff;
+  --chart-2: #e9c46a;
+  --chart-3: #8fd3ff;
+  --color-idle: #1d3236;
+  --card-bg: linear-gradient(160deg, rgb(16 30 34 / 0.82), rgb(8 15 18 / 0.72));
+  --card-border: 1px solid rgb(110 220 210 / 0.12);
+  --card-shadow: 0 0 0 1px rgb(0 0 0 / 0.3), 0 18px 40px rgb(0 0 0 / 0.35);
+  --card-backdrop: blur(12px);
+  --nav-item-active-bg: linear-gradient(90deg, rgb(47 214 195 / 0.2), rgb(47 214 195 / 0.02));
+  --glow-accent: 0 0 10px 1px rgb(47 214 195 / 0.5);
+  --globe-accent: #2fd6c3;
+  color-scheme: dark;
+}
+
+:root[data-skin="orbit"][data-theme="light"] {
+  --color-bg: #eef5f4;
+  --app-bg:
+    radial-gradient(900px 520px at 70% -10%, rgb(20 170 155 / 0.14), transparent 65%), #eef5f4;
+  --rail-bg: rgb(255 255 255 / 0.85);
+  --color-surface: rgb(255 255 255 / 0.85);
+  --color-surface-raised: rgb(15 120 110 / 0.06);
+  --color-line: rgb(15 120 110 / 0.12);
+  --color-line-strong: rgb(15 120 110 / 0.24);
+  --color-text: #0c1f1e;
+  --color-text-muted: #4f6967;
+  --color-accent: #0f8f82;
+  --color-accent-soft: rgb(15 143 130 / 0.1);
+  --accent-fill: linear-gradient(135deg, #12a594 0%, #0d7c71 100%);
+  --color-on-accent: #ffffff;
+  --color-success: #0f8f82;
+  --color-success-soft: rgb(15 143 130 / 0.1);
+  --color-warning: #9a6b00;
+  --color-warning-soft: rgb(233 196 106 / 0.24);
+  --color-danger: #c2412f;
+  --color-danger-soft: rgb(194 65 47 / 0.1);
+  --color-info: #1d6fa5;
+  --chart-2: #c99a2e;
+  --chart-3: #1d6fa5;
+  --color-idle: #c9dad8;
+  --card-bg: rgb(255 255 255 / 0.85);
+  --card-border: 1px solid rgb(15 120 110 / 0.12);
+  --card-shadow: 0 8px 24px rgb(10 60 55 / 0.08);
+  --card-backdrop: blur(12px);
+  --nav-item-active-bg: linear-gradient(90deg, rgb(15 143 130 / 0.14), rgb(15 143 130 / 0.02));
+  --glow-accent: 0 0 0 3px rgb(15 143 130 / 0.15);
+  --globe-accent: #0f8f82;
+  color-scheme: light;
+}
