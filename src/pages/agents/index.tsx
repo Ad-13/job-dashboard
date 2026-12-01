@@ -1,10 +1,16 @@
 import { Background, Controls, type Edge, MarkerType, ReactFlow } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
+import { useState } from 'react';
 import { CopyCommandButton } from '@/features/copy-command/CopyCommandButton';
-import { Badge, type BadgeTone, PageHeader, Panel } from '@/shared/ui';
+import { safeStorage } from '@/shared/lib/safe-storage';
+import { Badge, type BadgeTone, PageHeader, Panel, Segmented } from '@/shared/ui';
 import styles from './AgentsPage.module.css';
 import { AGENTS, type AgentKind, COMMANDS, FLOW } from './model/agents';
 import { AgentNode, type AgentNodeType } from './ui/AgentNode';
+import { AgentTree } from './ui/AgentTree';
+
+type View = 'tree' | 'flow';
+const VIEW_KEY = 'job-dashboard:agents-view';
 
 const KIND: Record<AgentKind, { label: string; tone: BadgeTone }> = {
   command: { label: 'Command', tone: 'accent' },
@@ -60,11 +66,30 @@ const edges: Edge[] = FLOW.map((edge) => ({
 }));
 
 export function AgentsPage() {
+  const [view, setView] = useState<View>(() =>
+    safeStorage.get(VIEW_KEY) === 'flow' ? 'flow' : 'tree',
+  );
+  const changeView = (next: View) => {
+    setView(next);
+    safeStorage.set(VIEW_KEY, next);
+  };
+
   return (
     <div className={styles.page}>
       <PageHeader
         title="Agents"
         lede="The Claude skills behind the dashboard and how work flows between them."
+        aside={
+          <Segmented
+            label="View"
+            value={view}
+            onChange={changeView}
+            options={[
+              { value: 'tree', label: 'Tree' },
+              { value: 'flow', label: 'Flow' },
+            ]}
+          />
+        }
       />
 
       <Panel title="Commands" flush>
@@ -82,27 +107,33 @@ export function AgentsPage() {
         </ul>
       </Panel>
 
-      <Panel title="Flow" flush>
-        <div className={styles.flow}>
-          <ReactFlow
-            nodes={nodes}
-            edges={edges}
-            nodeTypes={nodeTypes}
-            fitView
-            fitViewOptions={{ padding: 0.12 }}
-            nodesDraggable={false}
-            nodesConnectable={false}
-            elementsSelectable={false}
-            zoomOnScroll={false}
-            preventScrolling={false}
-            proOptions={{ hideAttribution: true }}
-          >
-            <Background gap={24} size={1} />
-            {/* Zoom in/out and "fit" buttons; the wheel scrolls the page, so zoom lives here and in pinch. */}
-            <Controls showInteractive={false} position="bottom-right" />
-          </ReactFlow>
-        </div>
-      </Panel>
+      {view === 'tree' ? (
+        <Panel title="Map" flush>
+          <AgentTree />
+        </Panel>
+      ) : (
+        <Panel title="Flow" flush>
+          <div className={styles.flow}>
+            <ReactFlow
+              nodes={nodes}
+              edges={edges}
+              nodeTypes={nodeTypes}
+              fitView
+              fitViewOptions={{ padding: 0.12 }}
+              nodesDraggable={false}
+              nodesConnectable={false}
+              elementsSelectable={false}
+              zoomOnScroll={false}
+              preventScrolling={false}
+              proOptions={{ hideAttribution: true }}
+            >
+              <Background gap={24} size={1} />
+              {/* Zoom in/out and "fit" buttons; the wheel scrolls the page, so zoom lives here and in pinch. */}
+              <Controls showInteractive={false} position="bottom-right" />
+            </ReactFlow>
+          </div>
+        </Panel>
+      )}
 
       <div className={styles.grid}>
         {AGENTS.map((agent) => (

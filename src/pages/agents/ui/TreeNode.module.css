@@ -1,0 +1,86 @@
+.node {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-small);
+  cursor: pointer;
+  transition:
+    var(--transition-colors),
+    opacity var(--duration-fast) var(--ease-out);
+}
+
+.group {
+  min-width: 190px;
+  font-weight: 600;
+}
+
+.skill,
+.vacancy {
+  width: 200px;
+}
+
+.vacancy .label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.root {
+  flex-direction: column;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+}
+
+/* The "you" orb: layered radial gradients with a soft accent glow. */
+.orb {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.85), transparent 18%),
+    radial-gradient(
+      circle at 50% 50%,
+      var(--color-accent),
+      color-mix(in srgb, var(--color-accent) 35%, #000) 70%
+    );
+  box-shadow:
+    0 0 24px 4px color-mix(in srgb, var(--color-accent) 45%, transparent),
+    0 0 0 10px color-mix(in srgb, var(--color-accent) 10%, transparent);
+}
+
+.count {
+  margin-left: auto;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--color-surface-raised);
+  color: var(--color-text-muted);
+  font-size: var(--text-tiny);
+}
+
+.selected {
+  border-color: var(--color-accent);
+  box-shadow:
+    0 0 0 3px var(--color-accent-soft),
+    0 0 16px color-mix(in srgb, var(--color-accent) 30%, transparent);
+}
+
+.root.selected {
+  box-shadow: none;
+}
+
+.dimmed {
+  opacity: 0.45;
+}
+
+.handle {
+  opacity: 0;
+  pointer-events: none;
+}
