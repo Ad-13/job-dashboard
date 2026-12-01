@@ -10,6 +10,7 @@ export { packageCommand } from './model/command';
 export { STATUS, TIER } from './model/presentation';
 export { SAMPLE_VACANCY_ROWS } from './model/sample-rows';
 export * from './model/vacancy';
+export { DocsMenu } from './ui/DocsMenu';
 export { VacancyDetails } from './ui/VacancyDetails';
 export { hasDocuments, VacancyDocuments } from './ui/VacancyDocuments';
 export { VacancyList, VacancyRow } from './ui/VacancyRow';

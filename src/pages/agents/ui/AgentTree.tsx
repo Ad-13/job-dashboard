@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Background, Controls, type Edge, ReactFlow } from '@xyflow/react';
 import { useState } from 'react';
-import { STATUS, useVacancyRepository, vacanciesQuery } from '@/entities/vacancy';
+import { STATUS, useVacancyRepository, VacancyDocuments, vacanciesQuery } from '@/entities/vacancy';
 import { CopyCommandButton } from '@/features/copy-command/CopyCommandButton';
 import { Badge, Button } from '@/shared/ui';
 import { usePreviewLink } from '@/widgets/vacancy-quick-view/VacancyQuickView';
@@ -129,6 +129,7 @@ function Details({ item, items }: { item: TreeItem; items: TreeItem[] }) {
           <Badge tone={STATUS[v.status].tone}>{STATUS[v.status].label}</Badge>
         </p>
         {v.why && <p className={styles.muted}>{v.why}</p>}
+        <VacancyDocuments vacancy={v} />
         <Button variant="primary" onClick={() => openPreview(v.id)}>
           Details
         </Button>
