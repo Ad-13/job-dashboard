@@ -13,7 +13,7 @@ import { CopyCommandButton } from '@/features/copy-command/CopyCommandButton';
 import { VacancyDocuments } from '@/features/vacancy-documents';
 import { VacancyNotes } from '@/features/vacancy-notes/VacancyNotes';
 import { StatusMenu } from '@/features/vacancy-status/StatusMenu';
-import { Badge, CompanyLine } from '@/shared/ui';
+import { Badge, CompanyLine, TitleLine } from '@/shared/ui';
 import styles from './VacancyQuickView.module.css';
 
 export const PREVIEW_PARAM = 'preview';
@@ -63,13 +63,11 @@ export function VacancyQuickView() {
               <div className={styles.top}>
                 <header className={styles.header}>
                   <div>
-                    <Dialog.Title className={styles.title}>{vacancy.title}</Dialog.Title>
+                    <TitleLine status={<StatusMenu vacancy={vacancy} />}>
+                      <Dialog.Title className={styles.title}>{vacancy.title}</Dialog.Title>
+                    </TitleLine>
                     <div className={styles.company}>
-                      <CompanyLine
-                        size="lg"
-                        company={vacancy.company}
-                        status={<StatusMenu vacancy={vacancy} />}
-                      />
+                      <CompanyLine size="lg" company={vacancy.company} />
                     </div>
                     <Dialog.Description className={styles.subtitle}>
                       <Badge tone={TIER[vacancy.tier].tone}>

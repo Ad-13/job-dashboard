@@ -41,15 +41,8 @@ export function ApplicationDetailPage() {
       </Link>
       <PageHeader
         title={application.role}
-        lede={
-          <span className={styles.badges}>
-            <CompanyLine
-              size="lg"
-              company={application.company}
-              status={<ApplicationStatusMenu application={application} />}
-            />
-          </span>
-        }
+        status={<ApplicationStatusMenu application={application} />}
+        lede={<CompanyLine size="lg" company={application.company} />}
       />
       <div className={styles.columns}>
         <div className={styles.main}>

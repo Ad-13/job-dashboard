@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { postedLabel } from '@/shared/lib/dates';
-import { Badge, CompanyLine, Lamp } from '@/shared/ui';
+import { Badge, CompanyLine, Lamp, TitleLine } from '@/shared/ui';
 import { TIER } from '../model/presentation';
 import type { Vacancy } from '../model/vacancy';
 import styles from './VacancyRow.module.css';
@@ -15,7 +15,7 @@ export function VacancyRow({
 }: {
   vacancy: Vacancy;
   actions?: ReactNode;
-  /** The status control (a feature), passed in so the entity stays free of mutations. Shown after the company. */
+  /** The status control (a feature), passed in so the entity stays free of mutations. Shown after the title. */
   status?: ReactNode;
   /** The documents control (a feature), first in the actions so every row has it in the same place. */
   documents?: ReactNode;
@@ -29,18 +29,21 @@ export function VacancyRow({
     <li className={styles.row}>
       <Lamp state={tier.lamp} label={`Tier ${vacancy.tier}: ${tier.label}`} />
       <div className={styles.body}>
-        <div className={styles.titleLine}>
+        <TitleLine status={status}>
           <Link to={`/vacancies/${vacancy.id}`} className={styles.title}>
             {vacancy.title}
           </Link>
-          <CompanyLine company={vacancy.company} status={status} />
+        </TitleLine>
+        <div className={styles.company}>
+          <CompanyLine company={vacancy.company} />
         </div>
         <p className={styles.meta}>{meta}</p>
         {vacancy.flags.length > 0 && (
           <ul className={styles.tags} aria-label="Caveats">
             {vacancy.flags.map((flag) => (
               <li key={flag}>
-                <Badge tone="warning">{flag}</Badge>
+                {/* Neutral on purpose: colour is reserved for the status pill, so it stands out. */}
+                <Badge tone="note">{flag}</Badge>
               </li>
             ))}
           </ul>

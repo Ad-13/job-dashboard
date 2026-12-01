@@ -39,13 +39,10 @@ export function VacancyDetailPage() {
       </Link>
       <PageHeader
         title={vacancy.title}
+        status={<StatusMenu vacancy={vacancy} />}
         lede={
           <span className={styles.badges}>
-            <CompanyLine
-              size="lg"
-              company={vacancy.company}
-              status={<StatusMenu vacancy={vacancy} />}
-            />
+            <CompanyLine size="lg" company={vacancy.company} />
             <Badge tone={TIER[vacancy.tier].tone}>
               Tier {vacancy.tier} · {TIER[vacancy.tier].label}
             </Badge>

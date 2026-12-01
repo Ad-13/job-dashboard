@@ -5,7 +5,7 @@ import { useVacancyRepository, vacanciesQuery } from '@/entities/vacancy';
 import { CopyCommandButton } from '@/features/copy-command/CopyCommandButton';
 import { VacancyDocuments } from '@/features/vacancy-documents';
 import { StatusMenu } from '@/features/vacancy-status/StatusMenu';
-import { Button, CompanyLine } from '@/shared/ui';
+import { Button, CompanyLine, TitleLine } from '@/shared/ui';
 import { usePreviewLink } from '@/widgets/vacancy-quick-view/VacancyQuickView';
 import { buildTree, type TreeItem } from '../model/tree';
 import styles from './AgentTree.module.css';
@@ -123,9 +123,11 @@ function Details({ item, items }: { item: TreeItem; items: TreeItem[] }) {
     return (
       <>
         <p className={styles.kicker}>Vacancy · tier {v.tier}</p>
-        <h3>{v.title}</h3>
+        <TitleLine status={<StatusMenu vacancy={v} />}>
+          <h3>{v.title}</h3>
+        </TitleLine>
         <p>
-          <CompanyLine company={v.company} status={<StatusMenu vacancy={v} />} />
+          <CompanyLine company={v.company} />
         </p>
         <p className={styles.muted}>{v.location}</p>
         {v.why && <p className={styles.muted}>{v.why}</p>}

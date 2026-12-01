@@ -1,15 +1,8 @@
-.line {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 10px;
-  min-width: 0;
-}
-
 .company {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  min-width: 0;
   color: var(--color-text);
   font-weight: 500;
   opacity: 0.85;
@@ -19,7 +12,7 @@
     color: var(--color-text-muted);
   }
 
-  .line[data-size="lg"] & {
+  &[data-size="lg"] {
     font-size: 1.0625rem;
     opacity: 1;
   }

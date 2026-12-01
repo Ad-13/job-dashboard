@@ -17,7 +17,7 @@ import {
 } from '@/entities/application';
 import { ApplicationStatusMenu } from '@/features/application-status/ApplicationStatusMenu';
 import { relativeDay } from '@/shared/lib/dates';
-import { CompanyLine, PageHeader, Panel } from '@/shared/ui';
+import { CompanyLine, PageHeader, Panel, TitleLine } from '@/shared/ui';
 import styles from './ApplicationsPage.module.css';
 
 const features = tableFeatures({
@@ -29,17 +29,16 @@ const helper = createColumnHelper<typeof features, Application>();
 
 // Columns are defined once at module level: a new array every render would make the table recompute.
 const columns = helper.columns([
-  // Same reading order as the vacancy rows: role, then company with its status after it.
+  // Same reading order as the vacancy rows: role and its status, then the company below.
   helper.accessor('role', {
     header: 'Role',
     sortFn: 'text',
     cell: ({ row }) => (
       <div className={styles.companyCell}>
-        <span className={styles.company}>{row.original.role}</span>
-        <CompanyLine
-          company={row.original.company}
-          status={<ApplicationStatusMenu application={row.original} />}
-        />
+        <TitleLine status={<ApplicationStatusMenu application={row.original} />}>
+          <span className={styles.company}>{row.original.role}</span>
+        </TitleLine>
+        <CompanyLine company={row.original.company} />
       </div>
     ),
   }),

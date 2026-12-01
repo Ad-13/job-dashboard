@@ -32,7 +32,8 @@ export function VacancyDetails({
           <ul className={styles.flags} aria-label="Caveats">
             {vacancy.flags.map((flag) => (
               <li key={flag}>
-                <Badge tone="warning">{flag}</Badge>
+                {/* Neutral on purpose: colour is reserved for the status pill, so it stands out. */}
+                <Badge tone="note">{flag}</Badge>
               </li>
             ))}
           </ul>

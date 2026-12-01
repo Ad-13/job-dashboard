@@ -11,6 +11,16 @@
   font-weight: 500;
   white-space: nowrap;
 
+  /* Tags (vacancy flags). Mixed from --color-note, which falls back to the text colour: light text on
+     dark skins gives a light veil, dark text on light skins a dark one, so the tag always differs from
+     what is behind it. Violet/blue skins set --color-note to a soft gold (see skins/*.css). The text
+     leans to muted, so a tag stays calmer than the saturated status pill next to it. */
+  &[data-tone="note"] {
+    border: 1px solid color-mix(in srgb, var(--color-note, var(--color-text)) 24%, transparent);
+    background: color-mix(in srgb, var(--color-note, var(--color-text)) 13%, transparent);
+    color: color-mix(in srgb, var(--color-note, var(--color-text)) 45%, var(--color-text-muted));
+  }
+
   &[data-tone="accent"] {
     background: var(--color-accent-soft);
     color: var(--color-accent);

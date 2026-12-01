@@ -54,3 +54,13 @@
     border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
   --transition-lift: transform var(--duration-base) var(--ease-out);
 }
+
+/* Flag tags: a soft gold veil that complements the cool accent (Badge tone "note"). */
+:root[data-skin="studio"],
+:root[data-skin="studio"][data-theme="dark"] {
+  --color-note: #f2cf86;
+}
+
+:root[data-skin="studio"][data-theme="light"] {
+  --color-note: #a8740f;
+}

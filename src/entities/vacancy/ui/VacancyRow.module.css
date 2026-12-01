@@ -21,11 +21,8 @@
   min-width: 0;
 }
 
-.titleLine {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 10px;
+.company {
+  margin-top: 3px;
 }
 
 .title {
