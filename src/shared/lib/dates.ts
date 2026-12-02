@@ -23,3 +23,17 @@ export function formatLongDate(date: Date): string {
 export function postedLabel(isoDate: string, from?: Date): string {
   return isoDate ? `${relativeDay(isoDate, from)} (${isoDate})` : 'date unknown';
 }
+
+const pad = (n: number) => String(n).padStart(2, '0');
+
+/** A local date as yyyy-mm-dd (not UTC: "today" must match the user's calendar). */
+export function isoDate(date: Date = new Date()): string {
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+/** Monday of the week that contains `date`, at local midnight. */
+export function startOfWeek(date: Date = new Date()): Date {
+  const monday = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
+  return monday;
+}

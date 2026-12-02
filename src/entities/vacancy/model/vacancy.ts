@@ -3,13 +3,13 @@ import type { SheetRow } from '@/shared/api/sheet-client';
 import { stableId } from '@/shared/lib/stable-id';
 
 export const VACANCY_TIERS = ['A', 'B', 'C'] as const;
-export const VACANCY_STATUSES = ['new', 'applying', 'applied', 'skipped'] as const;
+export const VACANCY_STATUSES = ['new', 'applying', 'paused', 'applied', 'skipped'] as const;
 
 export const VacancyTierSchema = z.enum(VACANCY_TIERS);
 export const VacancyStatusSchema = z.enum(VACANCY_STATUSES);
 
 /**
- * One row of the "Vacancies" tab (columns B..U), written by the /job-digest skill.
+ * One row of the "Vacancies" tab (columns B..W), written by the /job-digest skill.
  * The Link column holds a plain URL: the Sheets connector returns formatted values,
  * so a HYPERLINK label would hide the address from the dashboard.
  */
@@ -42,6 +42,10 @@ export const VacancySchema = z.object({
   companyUrl: z.string().trim(),
   /** Why the sources disagree (column U), e.g. "404 on the employer site, 2 days ago on WeAreDevelopers". */
   sourceNote: z.string().trim(),
+  /** When Andrew marked it applied (column V), stamped by the dashboard. Empty for older rows. */
+  appliedOn: z.union([z.iso.date(), z.literal('')]),
+  /** Andrew's favourite (column W): "yes" in the sheet, toggled with the star in the dashboard. */
+  starred: z.boolean(),
 });
 
 export type Vacancy = z.infer<typeof VacancySchema>;
@@ -70,6 +74,8 @@ export function vacancyFromRow(row: SheetRow, rowNumber: number): unknown {
     foundUrl,
     companyUrl,
     sourceNote,
+    appliedOn,
+    starred,
   ] = row;
   return {
     id: stableId(link ?? `row-${rowNumber}`),
@@ -97,5 +103,7 @@ export function vacancyFromRow(row: SheetRow, rowNumber: number): unknown {
     foundUrl: foundUrl ?? '',
     companyUrl: companyUrl ?? '',
     sourceNote: sourceNote ?? '',
+    appliedOn: appliedOn ?? '',
+    starred: /^(yes|true|1|x|★)$/i.test((starred ?? '').trim()),
   };
 }

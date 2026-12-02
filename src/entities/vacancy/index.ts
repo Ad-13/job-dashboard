@@ -2,6 +2,7 @@ export { patchCachedVacancy } from './api/cache';
 export { vacanciesQuery, vacancyKeys } from './api/queries';
 export { useVacancyRepository, VacancyRepositoryContext } from './api/repository-context';
 export {
+  AppliedVacancyError,
   createVacancyRepository,
   StaleRowError,
   type VacancyRepository,

@@ -23,6 +23,8 @@ export const SAMPLE_VACANCY_ROWS: SheetRow[] = [
     'https://example.com/boards/northwind-frontend',
     'https://example.com',
     'Example note: 404 on the employer site, posted 2 days ago on the job board.',
+    '',
+    'yes',
   ],
   [
     '2026-11-30',
@@ -93,4 +95,6 @@ export const SAMPLE_VACANCY_HEADER: SheetRow = [
   'Found at',
   'Company site',
   'Source check',
+  'Applied on',
+  'Starred',
 ];

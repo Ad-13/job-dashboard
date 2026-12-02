@@ -58,7 +58,15 @@ function Delta({ current, previous }: { current: number; previous: number }) {
  * Stats as one highlighted card with a 14-day trend plus smaller cards with
  * week-over-week change. Used by skins with SKIN_FEATURES.stats = "spotlight".
  */
-export function Spotlight({ summary, dueSoon }: { summary: TodaySummary; dueSoon: number }) {
+export function Spotlight({
+  summary,
+  dueSoon,
+  goal,
+}: {
+  summary: TodaySummary;
+  dueSoon: number;
+  goal: number;
+}) {
   const found14 = summary.foundTrend.reduce((a, b) => a + b, 0);
 
   return (
@@ -81,6 +89,7 @@ export function Spotlight({ summary, dueSoon }: { summary: TodaySummary; dueSoon
       <article className={styles.card}>
         <strong>{summary.week.applied}</strong>
         <span>Applied this week</span>
+        <small>goal {goal}</small>
         <Delta current={summary.week.applied} previous={summary.prevWeek.applied} />
       </article>
       <article className={styles.card}>

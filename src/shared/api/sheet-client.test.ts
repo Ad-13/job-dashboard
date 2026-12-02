@@ -23,6 +23,7 @@ describe('createBatchingSheetClient', () => {
     const client = createBatchingSheetClient({
       batchGet: () => Promise.reject(new Error('offline')),
       update: () => Promise.resolve(),
+      deleteRow: () => Promise.resolve(),
     });
 
     await expect(Promise.all([client.read('A'), client.read('B')])).rejects.toThrow('offline');

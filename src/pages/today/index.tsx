@@ -10,9 +10,11 @@ import {
 } from '@/entities/vacancy';
 import { CopyCommandButton } from '@/features/copy-command/CopyCommandButton';
 import { DocsMenu } from '@/features/vacancy-documents';
+import { StarToggle } from '@/features/vacancy-star/StarToggle';
 import { StatusMenu } from '@/features/vacancy-status/StatusMenu';
 import { SKIN_FEATURES, useAppearance } from '@/shared/lib/appearance';
 import { formatLongDate, relativeDay } from '@/shared/lib/dates';
+import { useWeeklyGoal } from '@/shared/lib/weekly-goal';
 import { Badge, Button, PageHeader, Panel, Stat, StatStrip } from '@/shared/ui';
 import { GoalGauge } from '@/widgets/goal-gauge/GoalGauge';
 import { JobGlobe } from '@/widgets/job-globe/JobGlobe';
@@ -22,9 +24,6 @@ import styles from './TodayPage.module.css';
 import { Spotlight } from './ui/Spotlight';
 
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
-
-/** Applications per week Andrew aims for; shown as the dial in skins with a greeting hero. */
-const WEEKLY_GOAL = 5;
 
 function greeting(hour: number) {
   if (hour < 5) return 'Good night';
@@ -42,6 +41,8 @@ export function TodayPage() {
   const openPreview = usePreviewLink();
   const { skin } = useAppearance();
   const { hero, stats } = SKIN_FEATURES[skin];
+  const goal = useWeeklyGoal();
+  const todayIndex = (new Date().getDay() + 6) % 7;
   const lede = `${formatLongDate(new Date())} · ${count(summary.strongCount, 'strong match', 'strong matches')} to apply to · ${count(summary.followUps.length, 'follow-up', 'follow-ups')} planned`;
 
   return (
@@ -78,19 +79,29 @@ export function TodayPage() {
               </li>
             </ul>
           </div>
-          <GoalGauge value={summary.week.applied} goal={WEEKLY_GOAL} label="applied this week" />
+          <GoalGauge
+            value={summary.week.applied}
+            goal={goal}
+            label="applied this week"
+            days={summary.weekDays}
+            todayIndex={todayIndex}
+          />
         </section>
       )}
 
       {hero === undefined && <PageHeader title="Today" lede={lede} />}
 
-      {stats === 'spotlight' && <Spotlight summary={summary} dueSoon={dueSoon} />}
+      {stats === 'spotlight' && <Spotlight summary={summary} dueSoon={dueSoon} goal={goal} />}
 
       {hero !== 'greeting' && stats !== 'spotlight' && (
         <StatStrip>
           <Stat label="To apply" value={summary.toApply.length} hint="tier A and B, new" />
           <Stat label="Found this week" value={summary.week.found} />
-          <Stat label="Applied this week" value={summary.week.applied} />
+          <Stat
+            label="Applied this week"
+            value={summary.week.applied}
+            hint={<Link to="/settings">goal {goal}</Link>}
+          />
           <Stat label="Follow-ups due" value={dueSoon} hint="within 3 days" />
         </StatStrip>
       )}
@@ -116,6 +127,7 @@ export function TodayPage() {
                   key={vacancy.id}
                   vacancy={vacancy}
                   status={<StatusMenu vacancy={vacancy} />}
+                  star={<StarToggle vacancy={vacancy} />}
                   documents={<DocsMenu vacancy={vacancy} />}
                   actions={
                     <>

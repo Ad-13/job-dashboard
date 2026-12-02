@@ -12,19 +12,20 @@ import {
   vacanciesQuery,
 } from '@/entities/vacancy';
 import { CopyCommandButton } from '@/features/copy-command/CopyCommandButton';
+import { DeleteVacancyButton } from '@/features/vacancy-delete/DeleteVacancyButton';
 import { DocsMenu } from '@/features/vacancy-documents';
+import { StarToggle } from '@/features/vacancy-star/StarToggle';
 import { StatusMenu } from '@/features/vacancy-status/StatusMenu';
 import { useChangeVacancyStatus } from '@/features/vacancy-status/useChangeVacancyStatus';
 import { Badge, Button, PageHeader, Panel, Segmented } from '@/shared/ui';
 import { usePreviewLink } from '@/widgets/vacancy-quick-view/VacancyQuickView';
+import { SORT_LABELS, sortVacancies, VACANCY_SORTS, type VacancySort } from './model/sort';
 import styles from './VacanciesPage.module.css';
 
 type TierFilter = 'all' | VacancyTier;
 type StatusFilter = 'all' | VacancyStatus;
 
-const TIER_ORDER = { A: 0, B: 1, C: 2 } as const;
-
-/** Filters live in the URL (?tier=A&status=new): they survive navigation and the last-location restore. */
+/** Filters and sort live in the URL (?tier=A&status=new&sort=starred): they survive navigation. */
 function useFilters() {
   const [params, setParams] = useSearchParams();
   const tier = (
@@ -34,7 +35,10 @@ function useFilters() {
   const status = ([...VACANCY_STATUSES, 'all'] as string[]).includes(rawStatus)
     ? (rawStatus as StatusFilter)
     : 'new';
-  const set = (key: 'tier' | 'status', value: string) =>
+  const sort = (VACANCY_SORTS as readonly string[]).includes(params.get('sort') ?? '')
+    ? (params.get('sort') as VacancySort)
+    : 'recommended';
+  const set = (key: 'tier' | 'status' | 'sort', value: string) =>
     setParams((prev) => {
       const next = new URLSearchParams(prev);
       next.set(key, value);
@@ -45,12 +49,14 @@ function useFilters() {
     status,
     setTier: (v: TierFilter) => set('tier', v),
     setStatus: (v: StatusFilter) => set('status', v),
+    sort,
+    setSort: (v: VacancySort) => set('sort', v),
   };
 }
 
 export function VacanciesPage() {
   const { data } = useSuspenseQuery(vacanciesQuery(useVacancyRepository()));
-  const { tier, status, setTier, setStatus } = useFilters();
+  const { tier, status, setTier, setStatus, sort, setSort } = useFilters();
   const changeStatus = useChangeVacancyStatus();
   const openPreview = usePreviewLink();
 
@@ -59,10 +65,12 @@ export function VacanciesPage() {
   const query = (params.get('q') ?? '').trim().toLowerCase();
   const matches = (v: (typeof data.items)[number]) =>
     query === '' || `${v.title} ${v.company}`.toLowerCase().includes(query);
-  const visible = byStatus(status)
-    .filter((v) => tier === 'all' || v.tier === tier)
-    .filter(matches)
-    .sort((a, b) => TIER_ORDER[a.tier] - TIER_ORDER[b.tier] || b.posted.localeCompare(a.posted));
+  const visible = sortVacancies(
+    byStatus(status)
+      .filter((v) => tier === 'all' || v.tier === tier)
+      .filter(matches),
+    sort,
+  );
   const inStatus = byStatus(status);
 
   return (
@@ -106,6 +114,7 @@ export function VacanciesPage() {
           options={[
             { value: 'new', label: 'New', count: byStatus('new').length },
             { value: 'applying', label: 'Applying', count: byStatus('applying').length },
+            { value: 'paused', label: 'Paused', count: byStatus('paused').length },
             { value: 'applied', label: 'Applied', count: byStatus('applied').length },
             { value: 'skipped', label: 'Skipped', count: byStatus('skipped').length },
             { value: 'all', label: 'All', count: data.items.length },
@@ -121,6 +130,12 @@ export function VacanciesPage() {
             { value: 'B', label: 'B', count: inStatus.filter((v) => v.tier === 'B').length },
             { value: 'C', label: 'C', count: inStatus.filter((v) => v.tier === 'C').length },
           ]}
+        />
+        <Segmented
+          label="Sort"
+          value={sort}
+          onChange={setSort}
+          options={VACANCY_SORTS.map((value) => ({ value, label: SORT_LABELS[value] }))}
         />
       </div>
 
@@ -144,6 +159,7 @@ export function VacanciesPage() {
                 key={vacancy.id}
                 vacancy={vacancy}
                 status={<StatusMenu vacancy={vacancy} />}
+                star={<StarToggle vacancy={vacancy} />}
                 documents={<DocsMenu vacancy={vacancy} />}
                 actions={
                   <>
@@ -165,6 +181,7 @@ export function VacanciesPage() {
                         vacancy.tier === 'A' && vacancy.status === 'new' ? 'primary' : 'secondary'
                       }
                     />
+                    <DeleteVacancyButton vacancy={vacancy} />
                   </>
                 }
               />

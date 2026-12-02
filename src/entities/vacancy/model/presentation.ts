@@ -13,6 +13,7 @@ export const TIER: Record<
 export const STATUS: Record<VacancyStatus, { tone: BadgeTone; label: string }> = {
   new: { tone: 'accent', label: 'New' },
   applying: { tone: 'warning', label: 'Applying' },
+  paused: { tone: 'note', label: 'Paused' },
   applied: { tone: 'success', label: 'Applied' },
   skipped: { tone: 'neutral', label: 'Skipped' },
 };

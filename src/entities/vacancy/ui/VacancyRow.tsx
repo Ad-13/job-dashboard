@@ -14,8 +14,11 @@ export function VacancyRow({
   actions,
   status,
   documents,
+  star,
 }: {
   vacancy: Vacancy;
+  /** The favourite toggle (a feature), shown before the title. */
+  star?: ReactNode;
   actions?: ReactNode;
   /** The status control (a feature), passed in so the entity stays free of mutations. Shown after the title. */
   status?: ReactNode;
@@ -32,6 +35,7 @@ export function VacancyRow({
       <Lamp state={tier.lamp} label={`Tier ${vacancy.tier}: ${tier.label}`} />
       <div className={styles.body}>
         <TitleLine status={status}>
+          {star}
           <Link to={`/vacancies/${vacancy.id}`} className={styles.title}>
             {vacancy.title}
           </Link>

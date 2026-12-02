@@ -1,4 +1,4 @@
-import { type Application, isClosed, isInterview } from '@/entities/application';
+import { type Application, appliedDates, isClosed, isInterview } from '@/entities/application';
 import type { Vacancy } from '@/entities/vacancy';
 
 export interface Analytics {
@@ -33,7 +33,8 @@ export function buildAnalytics(
     weekly.set(week, entry);
   };
   for (const v of vacancies) bump(v.found, 'found');
-  for (const a of applications) bump(a.dateApplied, 'applied');
+  const applied = appliedDates(applications, vacancies);
+  for (const date of applied) bump(date, 'applied');
 
   const countBy = <T>(items: T[], key: (item: T) => string) => {
     const counts = new Map<string, number>();
@@ -52,7 +53,7 @@ export function buildAnalytics(
     funnel: [
       { stage: 'Found', count: vacancies.length },
       { stage: 'Applying', count: vacancies.filter((v) => v.status === 'applying').length },
-      { stage: 'Applied', count: applications.length },
+      { stage: 'Applied', count: applied.length },
       { stage: 'Interview', count: applications.filter((a) => isInterview(a.status)).length },
       { stage: 'Offer', count: applications.filter((a) => /offer/i.test(a.status)).length },
     ],

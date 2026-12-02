@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { SHEET_TAB_IDS } from '@/shared/config/sheet';
 import { getMcp, isMcpError } from './claude-runtime';
 import { ConnectorError, notGrantedError, toConnectorError } from './connector-error';
 import type { SheetRow, SheetTransport } from './sheet-client';
@@ -62,6 +63,36 @@ export function createClaudeSheetTransport(spreadsheetId: string): SheetTranspor
           SHEETS.service,
           'update_values',
           { spreadsheetId, range, values: rows },
+          { cache: false },
+        );
+      } catch (error) {
+        throw toConnectorError(SHEETS, error);
+      }
+    },
+    async deleteRow(tab, rowNumber) {
+      const sheetId = SHEET_TAB_IDS[tab];
+      if (sheetId === undefined) throw new Error(`Unknown tab "${tab}"`);
+      const api = await mcp();
+      try {
+        // update_values cannot remove a row; deleteDimension shifts the rows below up, like in the UI.
+        await api.callTool(
+          SHEETS.service,
+          'update_spreadsheet',
+          {
+            spreadsheetId,
+            requests: [
+              {
+                deleteDimension: {
+                  range: {
+                    sheetId,
+                    dimension: 'ROWS',
+                    startIndex: rowNumber - 1,
+                    endIndex: rowNumber,
+                  },
+                },
+              },
+            ],
+          },
           { cache: false },
         );
       } catch (error) {

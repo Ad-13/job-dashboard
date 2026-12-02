@@ -5,8 +5,11 @@ export const SPREADSHEET_ID = '1xVttLT35glXnlIue_8NLUKLfbFTcnLRQZ1E-08mwHB4';
 export const FIRST_DATA_ROW = 3;
 
 export const SHEET_RANGES = {
-  vacancies: 'Vacancies!B3:U',
+  vacancies: 'Vacancies!B3:W',
   applications: 'Applications!B3:P',
 } as const;
+
+/** Numeric tab ids, needed by row deletion (the Sheets API deletes rows by sheetId, not by name). */
+export const SHEET_TAB_IDS: Record<string, number> = { Applications: 0, Vacancies: 1 };
 
 export const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/edit`;

@@ -5,11 +5,14 @@ export type SheetRow = readonly string[];
 export interface SheetTransport {
   batchGet(ranges: readonly string[]): Promise<Record<string, SheetRow[]>>;
   update(range: string, rows: SheetRow[]): Promise<void>;
+  /** Removes one whole row (1-based) from a tab; the rows below move up. */
+  deleteRow(tab: string, rowNumber: number): Promise<void>;
 }
 
 export interface SheetClient {
   read(range: string): Promise<SheetRow[]>;
   update(range: string, rows: SheetRow[]): Promise<void>;
+  deleteRow(tab: string, rowNumber: number): Promise<void>;
 }
 
 /**
@@ -54,5 +57,6 @@ export function createBatchingSheetClient(transport: SheetTransport): SheetClien
       });
     },
     update: (range, rows) => transport.update(range, rows),
+    deleteRow: (tab, rowNumber) => transport.deleteRow(tab, rowNumber),
   };
 }

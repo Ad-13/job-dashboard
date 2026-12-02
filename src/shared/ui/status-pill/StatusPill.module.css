@@ -90,6 +90,11 @@
   --tone-fg: var(--color-danger);
 }
 
+.note {
+  --tone-bg: color-mix(in srgb, var(--color-note, var(--color-text)) 14%, transparent);
+  --tone-fg: color-mix(in srgb, var(--color-note, var(--color-text)) 70%, var(--color-text));
+}
+
 .positioner {
   z-index: 70;
 }

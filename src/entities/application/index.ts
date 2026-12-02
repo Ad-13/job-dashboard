@@ -6,6 +6,7 @@ export { patchCachedApplication } from './api/cache';
 export { applicationKeys, applicationsQuery } from './api/queries';
 export { ApplicationRepositoryContext, useApplicationRepository } from './api/repository-context';
 export * from './model/application';
+export { type AppliedVacancyLike, appliedDates } from './model/applied-dates';
 export {
   APPLICATION_STATUS_OPTIONS,
   APPLICATION_STATUSES,

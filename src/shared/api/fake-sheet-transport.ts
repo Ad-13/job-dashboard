@@ -65,5 +65,9 @@ export function createFakeSheetTransport(
       });
       tabs.set(tab, grid);
     },
+    async deleteRow(tab, rowNumber) {
+      await wait();
+      tabs.get(tab)?.splice(rowNumber - 1, 1);
+    },
   };
 }

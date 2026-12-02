@@ -12,7 +12,7 @@ interface ColumnBlock {
 /**
  * What the Sheet page shows per tab. Column O of Vacancies (the full posting text) is left out:
  * it is several screens per cell, and each vacancy already shows it in its drawer.
- * Leaving it out also keeps the read small: B..N and P..U instead of B..U.
+ * Leaving it out also keeps the read small: B..N and P..W instead of B..W.
  */
 export const SHEET_VIEW: Record<SheetTab, { label: string; tab: string; blocks: ColumnBlock[] }> = {
   vacancies: {
@@ -20,7 +20,7 @@ export const SHEET_VIEW: Record<SheetTab, { label: string; tab: string; blocks: 
     tab: 'Vacancies',
     blocks: [
       { from: 'B', to: 'N' },
-      { from: 'P', to: 'U' },
+      { from: 'P', to: 'W' },
     ],
   },
   applications: { label: 'Applications', tab: 'Applications', blocks: [{ from: 'B', to: 'P' }] },

@@ -8,6 +8,7 @@ import {
   type VacancyStatus,
   vacancyKeys,
 } from '@/entities/vacancy';
+import { isoDate } from '@/shared/lib/dates';
 import { useToast } from '@/shared/ui';
 
 /**
@@ -24,7 +25,10 @@ export function useChangeVacancyStatus() {
     mutationFn: ({ vacancy, status }: { vacancy: Vacancy; status: VacancyStatus }) =>
       repository.updateStatus(vacancy, status),
     onMutate: async ({ vacancy, status }) => ({
-      previous: await patchCachedVacancy(queryClient, vacancy.id, { status }),
+      previous: await patchCachedVacancy(queryClient, vacancy.id, {
+        status,
+        appliedOn: status === 'applied' ? vacancy.appliedOn || isoDate() : '',
+      }),
     }),
     onError: (error, _variables, context) => {
       if (context?.previous) queryClient.setQueryData(vacancyKeys.list(), context.previous);
