@@ -135,6 +135,44 @@ export function AnalyticsPage() {
           )}
         </Panel>
 
+        <Panel title="Why it ended">
+          {analytics.byReason.length === 0 ? (
+            <p className={styles.empty}>
+              No ended applications yet. Pick a reason next to Rejected, No answer or Withdrawn.
+            </p>
+          ) : (
+            <ResponsiveContainer width="100%" height={200}>
+              <BarChart data={analytics.byReason} layout="vertical" margin={{ left: 8, right: 24 }}>
+                <CartesianGrid horizontal={false} stroke="var(--color-line)" />
+                <XAxis
+                  type="number"
+                  allowDecimals={false}
+                  tick={AXIS}
+                  axisLine={false}
+                  tickLine={false}
+                />
+                <YAxis
+                  type="category"
+                  dataKey="reason"
+                  width={120}
+                  tick={AXIS}
+                  axisLine={false}
+                  tickLine={false}
+                />
+                <Tooltip {...TOOLTIP} />
+                <Bar
+                  dataKey="count"
+                  name="Applications"
+                  fill="var(--color-danger, var(--color-accent))"
+                  fillOpacity={0.7}
+                  radius={[0, 4, 4, 0]}
+                  barSize={18}
+                />
+              </BarChart>
+            </ResponsiveContainer>
+          )}
+        </Panel>
+
         <Panel title="Vacancies by tier">
           <ResponsiveContainer width="100%" height={180}>
             <BarChart data={analytics.byTier}>

@@ -5,7 +5,7 @@ import { stableId } from '@/shared/lib/stable-id';
 const optionalDate = z.union([z.iso.date(), z.literal('')]);
 
 /**
- * One row of the "Applications" tab (columns B..P), kept by the application-tracker skill.
+ * One row of the "Applications" tab (columns B..Q), kept by the application-tracker skill.
  * Link, CV and letter columns currently hold HYPERLINK labels; raw URLs are added
  * as extra columns in step 0.5.
  */
@@ -24,6 +24,8 @@ export const ApplicationSchema = z.object({
   nextStepDate: optionalDate,
   contact: z.string().trim(),
   notes: z.string().trim(),
+  /** Why the process ended (column Q), one of APPLICATION_REASONS; empty while it is still running. */
+  reason: z.string().trim(),
 });
 
 export type Application = z.infer<typeof ApplicationSchema>;
@@ -45,6 +47,7 @@ export function applicationFromRow(row: SheetRow, rowNumber: number): unknown {
     nextStepDate,
     contact,
     notes,
+    reason,
   ] = row;
   return {
     id: stableId(`${company ?? ''}|${role ?? ''}|${rowNumber}`),
@@ -61,5 +64,6 @@ export function applicationFromRow(row: SheetRow, rowNumber: number): unknown {
     nextStepDate: nextStepDate ?? '',
     contact: contact ?? '',
     notes: notes ?? '',
+    reason: reason ?? '',
   };
 }

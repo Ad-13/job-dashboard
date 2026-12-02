@@ -23,7 +23,7 @@ export const SHEET_VIEW: Record<SheetTab, { label: string; tab: string; blocks: 
       { from: 'P', to: 'W' },
     ],
   },
-  applications: { label: 'Applications', tab: 'Applications', blocks: [{ from: 'B', to: 'P' }] },
+  applications: { label: 'Applications', tab: 'Applications', blocks: [{ from: 'B', to: 'Q' }] },
 };
 
 /** Row 2 holds the headers (row 1 is a spacer), so data starts at row 3. */

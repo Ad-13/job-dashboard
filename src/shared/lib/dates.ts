@@ -32,6 +32,12 @@ export function isoDate(date: Date = new Date()): string {
 }
 
 /** Monday of the week that contains `date`, at local midnight. */
+/** The ISO date `days` after `iso` (local time). */
+export function addDays(iso: string, days: number): string {
+  const [y, m, d] = iso.split('-').map(Number);
+  return isoDate(new Date(y ?? 1970, (m ?? 1) - 1, (d ?? 1) + days));
+}
+
 export function startOfWeek(date: Date = new Date()): Date {
   const monday = new Date(date.getFullYear(), date.getMonth(), date.getDate());
   monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));

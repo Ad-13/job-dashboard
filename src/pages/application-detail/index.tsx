@@ -2,6 +2,7 @@ import { useSuspenseQuery } from '@tanstack/react-query';
 import { ArrowLeft } from 'lucide-react';
 import { Link, useParams } from 'react-router';
 import { applicationsQuery, useApplicationRepository } from '@/entities/application';
+import { ReasonMenu } from '@/features/application-reason/ReasonMenu';
 import { ApplicationStatusMenu } from '@/features/application-status/ApplicationStatusMenu';
 import { relativeDay } from '@/shared/lib/dates';
 import { CompanyLine, PageHeader, Panel } from '@/shared/ui';
@@ -41,7 +42,12 @@ export function ApplicationDetailPage() {
       </Link>
       <PageHeader
         title={application.role}
-        status={<ApplicationStatusMenu application={application} />}
+        status={
+          <>
+            <ApplicationStatusMenu application={application} />
+            <ReasonMenu application={application} />
+          </>
+        }
         lede={<CompanyLine size="lg" company={application.company} />}
       />
       <div className={styles.columns}>

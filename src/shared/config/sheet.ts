@@ -6,7 +6,7 @@ export const FIRST_DATA_ROW = 3;
 
 export const SHEET_RANGES = {
   vacancies: 'Vacancies!B3:W',
-  applications: 'Applications!B3:P',
+  applications: 'Applications!B3:Q',
 } as const;
 
 /** Numeric tab ids, needed by row deletion (the Sheets API deletes rows by sheetId, not by name). */

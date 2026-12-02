@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { applicationKeys, useApplicationRepository } from '@/entities/application';
 import {
   patchCachedVacancy,
   STATUS,
@@ -18,12 +19,30 @@ import { useToast } from '@/shared/ui';
  */
 export function useChangeVacancyStatus() {
   const repository = useVacancyRepository();
+  const applications = useApplicationRepository();
   const queryClient = useQueryClient();
   const toast = useToast();
 
   return useMutation({
-    mutationFn: ({ vacancy, status }: { vacancy: Vacancy; status: VacancyStatus }) =>
-      repository.updateStatus(vacancy, status),
+    mutationFn: async ({ vacancy, status }: { vacancy: Vacancy; status: VacancyStatus }) => {
+      await repository.updateStatus(vacancy, status);
+      if (status !== 'applied') return { added: false };
+      // "Applied" ends the vacancy's life here and starts the application's: HR call, interview, offer
+      // or rejected with a reason are tracked in the Applications tab. Skipped if already there.
+      const added = await applications.create({
+        dateApplied: vacancy.appliedOn || isoDate(),
+        company: vacancy.company,
+        role: vacancy.title,
+        location: vacancy.location,
+        source: vacancy.source,
+        postingDate: /^\d{4}-\d{2}-\d{2}$/.test(vacancy.posted) ? vacancy.posted : '',
+        link: vacancy.link,
+        cvUrl: vacancy.cvUrl,
+        letterUrl: vacancy.letterUrl,
+        salary: vacancy.salary,
+      });
+      return { added };
+    },
     onMutate: async ({ vacancy, status }) => ({
       previous: await patchCachedVacancy(queryClient, vacancy.id, {
         status,
@@ -37,12 +56,16 @@ export function useChangeVacancyStatus() {
         description: error.message,
       });
     },
-    onSuccess: (_data, { vacancy, status }) => {
+    onSuccess: ({ added }, { vacancy, status }) => {
       toast.add({
         title: `Marked as ${STATUS[status].label.toLowerCase()}`,
-        description: vacancy.company,
+        description: added ? `${vacancy.company} · added to Applications` : vacancy.company,
       });
     },
-    onSettled: () => queryClient.invalidateQueries({ queryKey: vacancyKeys.all }),
+    onSettled: (data) =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: vacancyKeys.all }),
+        data?.added && queryClient.invalidateQueries({ queryKey: applicationKeys.all }),
+      ]),
   });
 }

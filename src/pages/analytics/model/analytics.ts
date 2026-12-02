@@ -6,6 +6,8 @@ export interface Analytics {
   weekly: Array<{ week: string; found: number; applied: number }>;
   byTier: Array<{ tier: string; count: number }>;
   bySource: Array<{ source: string; count: number }>;
+  /** Why ended applications ended (column Q); empty reasons count as "Not set". */
+  byReason: Array<{ reason: string; count: number }>;
   replyRate: number | null;
 }
 
@@ -64,6 +66,14 @@ export function buildAnalytics(
     byTier: ['A', 'B', 'C'].map((tier) => ({ tier, count: tiers.get(tier) ?? 0 })),
     bySource: [...sources.entries()]
       .map(([source, count]) => ({ source, count }))
+      .sort((a, b) => b.count - a.count),
+    byReason: [
+      ...countBy(
+        applications.filter((a) => isClosed(a.status)),
+        (a) => a.reason || 'Not set',
+      ).entries(),
+    ]
+      .map(([reason, count]) => ({ reason, count }))
       .sort((a, b) => b.count - a.count),
     replyRate: decided === 0 ? null : answered / decided,
   };

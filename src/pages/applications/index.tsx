@@ -15,6 +15,7 @@ import {
   applicationsQuery,
   useApplicationRepository,
 } from '@/entities/application';
+import { ReasonMenu } from '@/features/application-reason/ReasonMenu';
 import { ApplicationStatusMenu } from '@/features/application-status/ApplicationStatusMenu';
 import { relativeDay } from '@/shared/lib/dates';
 import { CompanyLine, PageHeader, Panel, TitleLine } from '@/shared/ui';
@@ -35,7 +36,14 @@ const columns = helper.columns([
     sortFn: 'text',
     cell: ({ row }) => (
       <div className={styles.companyCell}>
-        <TitleLine status={<ApplicationStatusMenu application={row.original} />}>
+        <TitleLine
+          status={
+            <>
+              <ApplicationStatusMenu application={row.original} />
+              <ReasonMenu application={row.original} />
+            </>
+          }
+        >
           <span className={styles.company}>{row.original.role}</span>
         </TitleLine>
         <CompanyLine company={row.original.company} />
@@ -76,7 +84,7 @@ export function ApplicationsPage() {
     <div className={styles.page}>
       <PageHeader
         title="Applications"
-        lede="From the Applications tab of the tracker. Click a row for details."
+        lede="Every vacancy you marked as applied, and what happened next. Click a row for details."
       />
       <Panel
         flush
@@ -84,7 +92,7 @@ export function ApplicationsPage() {
       >
         {data.items.length === 0 ? (
           <p className={styles.empty}>
-            No applications yet. They appear here after a package is sent.
+            No applications yet. Mark a vacancy as applied and it appears here.
           </p>
         ) : (
           <div className={styles.scroll}>

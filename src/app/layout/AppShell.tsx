@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import {
   BarChart3,
+  BookOpen,
   BriefcaseBusiness,
   ExternalLink,
   Globe,
@@ -30,6 +31,7 @@ const NAV_ITEMS = [
   { to: '/analytics', label: 'Analytics', icon: BarChart3 },
   { to: '/agents', label: 'Agents', icon: Network },
   { to: '/sources', label: 'Sources', icon: Globe },
+  { to: '/guide', label: 'How it works', icon: BookOpen },
   { to: '/settings', label: 'Settings', icon: Settings },
 ] as const;
 

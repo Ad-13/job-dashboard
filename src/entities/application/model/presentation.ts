@@ -45,3 +45,22 @@ export const APPLICATION_STATUS_OPTIONS: StatusOption[] = APPLICATION_STATUSES.m
 export const canonicalApplicationStatus = (status: string): string =>
   APPLICATION_STATUSES.find((known) => known.toLowerCase() === status.trim().toLowerCase()) ??
   status;
+
+/**
+ * Why an application ended (column Q). A short fixed list, not free text, so Analytics can count them;
+ * details go to Notes. "Role closed" is not a rejection: the employer stopped hiring (matchmatch case).
+ */
+export const APPLICATION_REASONS = [
+  'Role closed',
+  'Profile mismatch',
+  'Level mismatch',
+  'German required',
+  'After interview',
+  'No reason given',
+] as const;
+
+export const APPLICATION_REASON_OPTIONS: StatusOption[] = APPLICATION_REASONS.map((reason) => ({
+  value: reason,
+  label: reason,
+  tone: 'neutral',
+}));

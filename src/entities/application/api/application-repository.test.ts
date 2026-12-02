@@ -25,6 +25,41 @@ describe('application repository', () => {
     expect(await client.read(`Applications!L${divio.rowNumber}`)).toEqual([['HR call']]);
   });
 
+  it('adds a sent vacancy once, with a follow-up in 14 days', async () => {
+    const { repository } = setup();
+    const input = {
+      dateApplied: '2026-12-02',
+      company: 'Neuffer',
+      role: 'Frontend Developer',
+      location: 'Stuttgart',
+      source: 'LinkedIn',
+      postingDate: '2026-12-01',
+      link: 'https://example.com/job',
+      cvUrl: '',
+      letterUrl: '',
+      salary: '',
+    };
+
+    expect(await repository.create(input)).toBe(true);
+    expect(await repository.create({ ...input, company: ' neuffer ' })).toBe(false);
+
+    const added = (await repository.list()).items.find((a) => a.company === 'Neuffer');
+    expect(added).toMatchObject({ status: 'Applied', nextStepDate: '2026-12-16', reason: '' });
+  });
+
+  it('keeps a reason only while the process is closed', async () => {
+    const { repository } = setup();
+    const [divio] = (await repository.list()).items;
+    if (!divio) throw new Error('sample row missing');
+
+    await repository.updateStatus(divio, 'Rejected');
+    await repository.updateReason(divio, 'Role closed');
+    expect((await repository.list()).items[0]?.reason).toBe('Role closed');
+
+    await repository.updateStatus({ ...divio, reason: 'Role closed' }, 'HR call');
+    expect((await repository.list()).items[0]?.reason).toBe('');
+  });
+
   it('refuses to write when the row holds another application', async () => {
     const { repository } = setup();
     await expect(

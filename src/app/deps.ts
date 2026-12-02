@@ -44,7 +44,7 @@ export function createSampleTransport(latencyMs = 0): SheetTransport {
     {
       'Vacancies!B2:W2': [SAMPLE_VACANCY_HEADER],
       [SHEET_RANGES.vacancies]: SAMPLE_VACANCY_ROWS,
-      'Applications!B2:P2': [SAMPLE_APPLICATION_HEADER],
+      'Applications!B2:Q2': [SAMPLE_APPLICATION_HEADER],
       [SHEET_RANGES.applications]: SAMPLE_APPLICATION_ROWS,
     },
     { latencyMs },

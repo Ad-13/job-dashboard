@@ -1,31 +1,101 @@
 import { type ParsedRows, parseRows } from '@/shared/api/parse-rows';
 import type { SheetClient } from '@/shared/api/sheet-client';
 import { StaleRowError } from '@/shared/api/stale-row-error';
-import { SHEET_RANGES } from '@/shared/config/sheet';
+import { FIRST_DATA_ROW, SHEET_RANGES } from '@/shared/config/sheet';
+import { addDays } from '@/shared/lib/dates';
 import { type Application, ApplicationSchema, applicationFromRow } from '../model/application';
+import { isClosed } from '../model/presentation';
 
-type RowRef = Pick<Application, 'rowNumber' | 'company' | 'role'>;
+type RowRef = Pick<Application, 'rowNumber' | 'company' | 'role'> &
+  Partial<Pick<Application, 'reason'>>;
 
-/** The only column the dashboard writes in the Applications tab (B..P): L = Status. */
-const STATUS_COLUMN = 'L';
+/** Columns the dashboard writes in the Applications tab (B..Q). */
+const WRITABLE = { status: 'L', reason: 'Q' } as const;
+
+/** What a sent vacancy brings into the Applications tab. */
+export interface NewApplication {
+  dateApplied: string;
+  company: string;
+  role: string;
+  location: string;
+  source: string;
+  postingDate: string;
+  link: string;
+  cvUrl: string;
+  letterUrl: string;
+  salary: string;
+}
+
+/** Days until the first follow-up reminder of a new application (Next step date). */
+const FOLLOW_UP_DAYS = 14;
+
+const sameKey = (company: string, role: string) =>
+  `${company.trim().toLowerCase()}|${role.trim().toLowerCase()}`;
 
 export interface ApplicationRepository {
   list(): Promise<ParsedRows<Application>>;
   updateStatus(application: RowRef, status: string): Promise<void>;
+  updateReason(application: RowRef, reason: string): Promise<void>;
+  /**
+   * Adds the application below the last row, unless the same company + role is already there.
+   * Returns false when it was already tracked, so a second click on "applied" adds nothing.
+   */
+  create(application: NewApplication): Promise<boolean>;
 }
 
 export function createApplicationRepository(client: SheetClient): ApplicationRepository {
+  // Rows have no ids, and old link columns hold HYPERLINK labels, not URLs:
+  // company (C) + role (D) identify the row. Check them before every write.
+  async function checkRow({ rowNumber, company, role }: RowRef) {
+    const [row] = await client.read(`Applications!C${rowNumber}:D${rowNumber}`);
+    if (row?.[0]?.trim() !== company || row[1]?.trim() !== role) throw new StaleRowError();
+  }
+
   return {
     async list() {
       const rows = await client.read(SHEET_RANGES.applications);
       return parseRows(rows, applicationFromRow, ApplicationSchema);
     },
-    async updateStatus({ rowNumber, company, role }, status) {
-      // Rows have no ids, and the link columns hold HYPERLINK labels, not URLs:
-      // company (C) + role (D) identify the row. Check them before writing.
-      const [row] = await client.read(`Applications!C${rowNumber}:D${rowNumber}`);
-      if (row?.[0]?.trim() !== company || row[1]?.trim() !== role) throw new StaleRowError();
-      await client.update(`Applications!${STATUS_COLUMN}${rowNumber}`, [[status]]);
+    async updateStatus(application, status) {
+      await checkRow(application);
+      await client.update(`Applications!${WRITABLE.status}${application.rowNumber}`, [[status]]);
+      // A reason belongs to an ended process: moving back to an active status clears it.
+      if (application.reason && !isClosed(status)) {
+        await client.update(`Applications!${WRITABLE.reason}${application.rowNumber}`, [['']]);
+      }
+    },
+    async updateReason(application, reason) {
+      await checkRow(application);
+      await client.update(`Applications!${WRITABLE.reason}${application.rowNumber}`, [[reason]]);
+    },
+    async create(input) {
+      // Read C..D fresh (not from the cache): the sheet may have changed since the list loaded.
+      const rows = await client.read(`Applications!C${FIRST_DATA_ROW}:D`);
+      const key = sameKey(input.company, input.role);
+      if (rows.some(([company = '', role = '']) => sameKey(company, role) === key)) return false;
+
+      const rowNumber = FIRST_DATA_ROW + rows.length;
+      await client.update(`Applications!B${rowNumber}:Q${rowNumber}`, [
+        [
+          input.dateApplied,
+          input.company,
+          input.role,
+          input.location,
+          input.source,
+          input.postingDate,
+          input.link,
+          input.cvUrl,
+          input.letterUrl,
+          input.salary,
+          'Applied',
+          'Wait for reply',
+          addDays(input.dateApplied, FOLLOW_UP_DAYS),
+          '',
+          '',
+          '',
+        ],
+      ]);
+      return true;
     },
   };
 }

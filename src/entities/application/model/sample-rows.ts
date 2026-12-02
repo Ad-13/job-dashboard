@@ -38,4 +38,5 @@ export const SAMPLE_APPLICATION_HEADER: SheetRow = [
   'Next step date',
   'Contact',
   'Notes',
+  'Reason',
 ];

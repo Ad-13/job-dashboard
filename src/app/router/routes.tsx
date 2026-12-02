@@ -5,6 +5,7 @@ import { AgentsPage } from '@/pages/agents';
 import { AnalyticsPage } from '@/pages/analytics';
 import { ApplicationDetailPage } from '@/pages/application-detail';
 import { ApplicationsPage } from '@/pages/applications';
+import { GuidePage } from '@/pages/guide';
 import { NotFoundPage } from '@/pages/not-found';
 import { SettingsPage } from '@/pages/settings';
 import { SHEET_TABS, SheetPage, sheetGridQuery } from '@/pages/sheet';
@@ -110,6 +111,11 @@ export function createRoutes({
           path: 'sources',
           ErrorBoundary: RouteError,
           Component: SourcesPage,
+        },
+        {
+          path: 'guide',
+          ErrorBoundary: RouteError,
+          Component: GuidePage,
         },
         {
           path: 'settings',
