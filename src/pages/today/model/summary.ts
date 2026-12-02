@@ -1,6 +1,12 @@
-import { type Application, appliedDates } from '@/entities/application';
+import {
+  type Application,
+  appliedDates,
+  findApplicationFor,
+  isClosed,
+} from '@/entities/application';
+import { type Contact, contactsFor } from '@/entities/contact';
 import type { Vacancy } from '@/entities/vacancy';
-import { daysUntil, startOfWeek } from '@/shared/lib/dates';
+import { addDays, daysUntil, isoDate, startOfWeek } from '@/shared/lib/dates';
 
 export interface FollowUp {
   application: Application;
@@ -20,6 +26,44 @@ export interface TodaySummary {
   /** Vacancies found per day, oldest first, the last 14 days including today. */
   foundTrend: number[];
   funnel: Array<{ stage: string; count: number }>;
+  /** Applications sent today (both tabs). */
+  appliedToday: number;
+  /** Working days in a row, up to today, with at least `dailyGoal` applications. */
+  streak: number;
+  /** Contacts whose next follow-up is today or overdue. */
+  contactsDue: Array<{ contact: Contact; days: number }>;
+  /** Running applications worth a personal contact that have none yet. */
+  needContact: Array<{ application: Application; reason: 'starred' | 'tier A' }>;
+}
+
+const isWeekend = (iso: string) => {
+  const [y, m, d] = iso.split('-').map(Number);
+  const day = new Date(y ?? 1970, (m ?? 1) - 1, d ?? 1).getDay();
+  return day === 0 || day === 6;
+};
+
+/**
+ * Working days in a row that reached the goal. Today counts once it is reached;
+ * a today still in progress does not break the streak. Weekends are skipped either way.
+ */
+export function goalStreak(
+  applied: readonly string[],
+  dailyGoal: number,
+  now = new Date(),
+): number {
+  const perDay = new Map<string, number>();
+  for (const iso of applied) perDay.set(iso, (perDay.get(iso) ?? 0) + 1);
+  const today = isoDate(now);
+  let day = (perDay.get(today) ?? 0) >= dailyGoal ? today : addDays(today, -1);
+  let streak = 0;
+  for (let guard = 0; guard < 366; guard++) {
+    if (!isWeekend(day)) {
+      if ((perDay.get(day) ?? 0) < dailyGoal) break;
+      streak += 1;
+    }
+    day = addDays(day, -1);
+  }
+  return streak;
 }
 
 const TIER_ORDER = { A: 0, B: 1, C: 2 } as const;
@@ -32,6 +76,8 @@ export function buildTodaySummary(
   vacancies: Vacancy[],
   applications: Application[],
   now = new Date(),
+  contacts: Contact[] = [],
+  dailyGoal = 5,
 ): TodaySummary {
   const toApply = vacancies
     .filter((v) => v.status === 'new' && v.tier !== 'C')
@@ -64,7 +110,28 @@ export function buildTodaySummary(
   const statusCount = (pattern: RegExp) =>
     applications.filter((a) => pattern.test(a.status)).length;
 
+  const today = isoDate(now);
+  const contactsDue = contacts
+    .filter((c) => c.nextFollowUp !== '' && c.status !== 'Closed')
+    .map((contact) => ({ contact, days: daysUntil(contact.nextFollowUp, now) }))
+    .filter((c) => c.days <= 0)
+    .sort((a, b) => a.days - b.days);
+
+  // Starred or tier A vacancies that were sent, still running, and nobody to write to yet.
+  const needContact: TodaySummary['needContact'] = [];
+  for (const vacancy of vacancies) {
+    if (vacancy.status !== 'applied' || !(vacancy.starred || vacancy.tier === 'A')) continue;
+    const application = findApplicationFor(applications, vacancy);
+    if (!application || isClosed(application.status) || application.contact !== '') continue;
+    if (contactsFor(contacts, application).length > 0) continue;
+    needContact.push({ application, reason: vacancy.starred ? 'starred' : 'tier A' });
+  }
+
   return {
+    appliedToday: applied.filter((iso) => iso === today).length,
+    streak: goalStreak(applied, dailyGoal, now),
+    contactsDue,
+    needContact,
     toApply,
     strongCount: toApply.filter((v) => v.tier === 'A').length,
     followUps,

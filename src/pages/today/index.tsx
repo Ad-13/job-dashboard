@@ -1,6 +1,7 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { Link } from 'react-router';
 import { applicationsQuery, useApplicationRepository } from '@/entities/application';
+import { contactsFor, contactsQuery, useContactRepository } from '@/entities/contact';
 import {
   packageCommand,
   useVacancyRepository,
@@ -8,14 +9,16 @@ import {
   VacancyRow,
   vacanciesQuery,
 } from '@/entities/vacancy';
+import { findContactsCommand } from '@/features/contacts/ContactsPanel';
 import { CopyCommandButton } from '@/features/copy-command/CopyCommandButton';
 import { DocsMenu } from '@/features/vacancy-documents';
 import { StarToggle } from '@/features/vacancy-star/StarToggle';
 
 import { SKIN_FEATURES, useAppearance } from '@/shared/lib/appearance';
 import { formatLongDate, relativeDay } from '@/shared/lib/dates';
-import { useWeeklyGoal } from '@/shared/lib/weekly-goal';
+import { useDailyGoal, useWeeklyGoal } from '@/shared/lib/weekly-goal';
 import { Badge, Button, PageHeader, Panel, Stat, StatStrip } from '@/shared/ui';
+import { DailyGoal } from '@/widgets/daily-goal/DailyGoal';
 import { GoalGauge } from '@/widgets/goal-gauge/GoalGauge';
 import { JobGlobe } from '@/widgets/job-globe/JobGlobe';
 import { usePreviewLink } from '@/widgets/vacancy-quick-view/VacancyQuickView';
@@ -36,7 +39,17 @@ function greeting(hour: number) {
 export function TodayPage() {
   const { data: vacancies } = useSuspenseQuery(vacanciesQuery(useVacancyRepository()));
   const { data: applications } = useSuspenseQuery(applicationsQuery(useApplicationRepository()));
-  const summary = buildTodaySummary(vacancies.items, applications.items);
+  const { data: contacts } = useSuspenseQuery(contactsQuery(useContactRepository()));
+  const dailyGoal = useDailyGoal();
+  const summary = buildTodaySummary(
+    vacancies.items,
+    applications.items,
+    new Date(),
+    contacts.items,
+    dailyGoal,
+  );
+  const applicationOf = (contact: (typeof contacts.items)[number]) =>
+    applications.items.find((a) => contactsFor([contact], a).length > 0);
   const maxFunnel = Math.max(1, ...summary.funnel.map((s) => s.count));
   const dueSoon = summary.followUps.filter((f) => f.days <= 3).length;
   const openPreview = usePreviewLink();
@@ -91,6 +104,15 @@ export function TodayPage() {
       )}
 
       {hero === undefined && <PageHeader title="Today" lede={lede} />}
+
+      <DailyGoal
+        today={summary.appliedToday}
+        goal={dailyGoal}
+        weekDays={summary.weekDays}
+        weekTotal={summary.week.applied}
+        streak={summary.streak}
+        todayIndex={todayIndex}
+      />
 
       {stats === 'spotlight' && <Spotlight summary={summary} dueSoon={dueSoon} goal={goal} />}
 
@@ -148,6 +170,52 @@ export function TodayPage() {
         </Panel>
 
         <aside className={styles.side}>
+          <Panel title="People to reach">
+            {summary.contactsDue.length === 0 && summary.needContact.length === 0 ? (
+              <p className={styles.muted}>
+                No messages due. Starred and tier A applications without a contact show up here.
+              </p>
+            ) : (
+              <ul className={styles.followUps}>
+                {summary.contactsDue.map(({ contact, days }) => {
+                  const application = applicationOf(contact);
+                  return (
+                    <li key={contact.id} className={styles.followUp}>
+                      <span className={styles.company}>
+                        {application ? (
+                          <Link to={`/applications/${application.id}`}>{contact.name}</Link>
+                        ) : (
+                          contact.name
+                        )}
+                      </span>
+                      <Badge tone={days < 0 ? 'danger' : 'warning'}>
+                        {relativeDay(contact.nextFollowUp)}
+                      </Badge>
+                      <span className={styles.muted}>
+                        Follow up · {contact.company}
+                        {contact.position ? `, ${contact.position}` : ''}
+                      </span>
+                    </li>
+                  );
+                })}
+                {summary.needContact.map(({ application, reason }) => (
+                  <li key={application.id} className={styles.followUp}>
+                    <span className={styles.company}>
+                      <Link to={`/applications/${application.id}`}>{application.company}</Link>
+                    </span>
+                    <CopyCommandButton
+                      command={findContactsCommand(application)}
+                      label="Find"
+                      variant="ghost"
+                    />
+                    <span className={styles.muted}>
+                      No contact yet ({reason}) · {application.role}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Panel>
           <Panel title="Follow-ups">
             {summary.followUps.length === 0 ? (
               <p className={styles.muted}>Nothing planned.</p>

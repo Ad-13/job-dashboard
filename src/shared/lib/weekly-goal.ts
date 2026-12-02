@@ -1,25 +1,29 @@
 import { useSyncExternalStore } from 'react';
 import { safeStorage } from './safe-storage';
 
-/** Applications per week. Ten matches the pace of early December 2026; Andrew can change it in Settings. */
-export const DEFAULT_WEEKLY_GOAL = 10;
-export const WEEKLY_GOAL_LIMITS = { min: 1, max: 50 } as const;
+/**
+ * Applications per working day. Andrew set 5 on 02.12.2026; Settings can change it.
+ * The weekly goal is derived (five working days), so the two never disagree.
+ */
+export const DEFAULT_DAILY_GOAL = 5;
+export const WORKDAYS_PER_WEEK = 5;
+export const DAILY_GOAL_LIMITS = { min: 1, max: 30 } as const;
 
-const STORAGE_KEY = 'job-dashboard:weekly-goal';
+const STORAGE_KEY = 'job-dashboard:daily-goal';
 
 const clamp = (n: number) =>
-  Math.min(WEEKLY_GOAL_LIMITS.max, Math.max(WEEKLY_GOAL_LIMITS.min, Math.round(n)));
+  Math.min(DAILY_GOAL_LIMITS.max, Math.max(DAILY_GOAL_LIMITS.min, Math.round(n)));
 
 function load(): number {
   const saved = Number(safeStorage.get(STORAGE_KEY));
-  return Number.isFinite(saved) && saved > 0 ? clamp(saved) : DEFAULT_WEEKLY_GOAL;
+  return Number.isFinite(saved) && saved > 0 ? clamp(saved) : DEFAULT_DAILY_GOAL;
 }
 
 /* Same tiny external store as appearance: Settings writes, the Today page re-renders. */
 let current = load();
 const listeners = new Set<() => void>();
 
-export const weeklyGoalStore = {
+export const dailyGoalStore = {
   get: () => current,
   set(goal: number) {
     current = clamp(goal);
@@ -34,5 +38,7 @@ export const weeklyGoalStore = {
   },
 };
 
-export const useWeeklyGoal = () =>
-  useSyncExternalStore(weeklyGoalStore.subscribe, weeklyGoalStore.get, weeklyGoalStore.get);
+export const useDailyGoal = () =>
+  useSyncExternalStore(dailyGoalStore.subscribe, dailyGoalStore.get, dailyGoalStore.get);
+
+export const useWeeklyGoal = () => useDailyGoal() * WORKDAYS_PER_WEEK;

@@ -10,6 +10,8 @@ export * from './model/application';
 export { type AppliedVacancyLike, appliedDates } from './model/applied-dates';
 export { findApplicationFor } from './model/match';
 export {
+  APPLICATION_CHANNEL_OPTIONS,
+  APPLICATION_CHANNELS,
   APPLICATION_REASON_OPTIONS,
   APPLICATION_REASONS,
   APPLICATION_STATUS_OPTIONS,

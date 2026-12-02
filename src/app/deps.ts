@@ -5,6 +5,12 @@ import {
   SAMPLE_APPLICATION_HEADER,
   SAMPLE_APPLICATION_ROWS,
 } from '@/entities/application';
+import {
+  type ContactRepository,
+  createContactRepository,
+  SAMPLE_CONTACT_HEADER,
+  SAMPLE_CONTACT_ROWS,
+} from '@/entities/contact';
 import { SAMPLE_DOCUMENTS } from '@/entities/document';
 import {
   createVacancyRepository,
@@ -33,6 +39,7 @@ export interface AppDeps {
   queryClient: QueryClient;
   vacancies: VacancyRepository;
   applications: ApplicationRepository;
+  contacts: ContactRepository;
   /** The raw sheet, for the read-only Sheet page. */
   sheet: SheetClient;
   /** CVs and letters from Google Drive, for the read-only document reader. */
@@ -44,8 +51,10 @@ export function createSampleTransport(latencyMs = 0): SheetTransport {
     {
       'Vacancies!B2:W2': [SAMPLE_VACANCY_HEADER],
       [SHEET_RANGES.vacancies]: SAMPLE_VACANCY_ROWS,
-      'Applications!B2:Q2': [SAMPLE_APPLICATION_HEADER],
+      'Applications!B2:R2': [SAMPLE_APPLICATION_HEADER],
       [SHEET_RANGES.applications]: SAMPLE_APPLICATION_ROWS,
+      'Contacts!B2:L2': [SAMPLE_CONTACT_HEADER],
+      [SHEET_RANGES.contacts]: SAMPLE_CONTACT_ROWS,
     },
     { latencyMs },
   );
@@ -82,6 +91,7 @@ export function createAppDeps(
     }),
     vacancies: createVacancyRepository(client),
     applications: createApplicationRepository(client),
+    contacts: createContactRepository(client),
     sheet: client,
     documents,
   };

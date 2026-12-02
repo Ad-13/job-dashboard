@@ -46,7 +46,10 @@ function Cell({ value }: { value: string }) {
  */
 export function SheetPage() {
   const [params, setParams] = useSearchParams();
-  const tab: SheetTab = params.get('tab') === 'applications' ? 'applications' : 'vacancies';
+  const requested = params.get('tab');
+  const tab: SheetTab = (SHEET_TABS as readonly string[]).includes(requested ?? '')
+    ? (requested as SheetTab)
+    : 'vacancies';
   const { data } = useSuspenseQuery(sheetGridQuery(useSheetClient(), tab));
 
   return (

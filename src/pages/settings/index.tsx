@@ -13,10 +13,11 @@ export function SettingsPage() {
       <Panel title="Appearance">
         <AppearanceSettings />
       </Panel>
-      <Panel title="Weekly goal">
+      <Panel title="Daily goal">
         <p className={styles.hint}>
-          Applications per week. The Today page counts vacancies you mark as applied and rows in the
-          Applications tab, from Monday to Sunday.
+          Applications per working day. The weekly goal is five days of it. The Today page counts
+          vacancies you mark as applied and rows in the Applications tab; going over the goal counts
+          too.
         </p>
         <WeeklyGoalSettings />
       </Panel>

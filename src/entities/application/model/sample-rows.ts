@@ -21,7 +21,7 @@ export const SAMPLE_APPLICATION_ROWS: SheetRow[] = [
   ],
 ];
 
-/** Header row 2 of the Applications tab (B..P). */
+/** Header row 2 of the Applications tab (B..R). */
 export const SAMPLE_APPLICATION_HEADER: SheetRow = [
   'Date applied',
   'Company',
@@ -39,4 +39,5 @@ export const SAMPLE_APPLICATION_HEADER: SheetRow = [
   'Contact',
   'Notes',
   'Reason',
+  'Channel',
 ];

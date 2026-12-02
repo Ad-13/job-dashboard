@@ -1,5 +1,6 @@
 import type { RouteObject } from 'react-router';
 import { applicationsQuery } from '@/entities/application';
+import { contactsQuery } from '@/entities/contact';
 import { vacanciesQuery } from '@/entities/vacancy';
 import { AgentsPage } from '@/pages/agents';
 import { AnalyticsPage } from '@/pages/analytics';
@@ -38,13 +39,16 @@ export function createRoutes({
   queryClient,
   vacancies,
   applications,
+  contacts,
   sheet,
 }: AppDeps): RouteObject[] {
   const loadVacancies = () =>
     queryClient.query({ ...vacanciesQuery(vacancies), staleTime: 'static' });
   const loadApplications = () =>
     queryClient.query({ ...applicationsQuery(applications), staleTime: 'static' });
-  const loadAll = () => Promise.all([loadVacancies(), loadApplications()]);
+  const loadContacts = () => queryClient.query({ ...contactsQuery(contacts), staleTime: 'static' });
+  const loadAll = () => Promise.all([loadVacancies(), loadApplications(), loadContacts()]);
+  const loadApplicationsWithContacts = () => Promise.all([loadApplications(), loadContacts()]);
   // Both tabs at once: three ranges in one tick, one batch; switching tabs then never waits.
   const loadSheet = () =>
     Promise.all(
@@ -80,13 +84,13 @@ export function createRoutes({
         },
         {
           path: 'applications',
-          loader: loadApplications,
+          loader: loadApplicationsWithContacts,
           ErrorBoundary: RouteError,
           Component: ApplicationsPage,
         },
         {
           path: 'applications/:applicationId',
-          loader: loadApplications,
+          loader: loadApplicationsWithContacts,
           ErrorBoundary: RouteError,
           Component: ApplicationDetailPage,
         },

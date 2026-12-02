@@ -1,6 +1,6 @@
 import type { SheetRow } from '@/shared/api/sheet-client';
 
-export const SHEET_TABS = ['vacancies', 'applications'] as const;
+export const SHEET_TABS = ['vacancies', 'applications', 'contacts'] as const;
 export type SheetTab = (typeof SHEET_TABS)[number];
 
 /** A block of whole columns read from row 2 (the header) down. Single letters are enough: B..R. */
@@ -23,7 +23,8 @@ export const SHEET_VIEW: Record<SheetTab, { label: string; tab: string; blocks: 
       { from: 'P', to: 'W' },
     ],
   },
-  applications: { label: 'Applications', tab: 'Applications', blocks: [{ from: 'B', to: 'Q' }] },
+  applications: { label: 'Applications', tab: 'Applications', blocks: [{ from: 'B', to: 'R' }] },
+  contacts: { label: 'Contacts', tab: 'Contacts', blocks: [{ from: 'B', to: 'L' }] },
 };
 
 /** Row 2 holds the headers (row 1 is a spacer), so data starts at row 3. */

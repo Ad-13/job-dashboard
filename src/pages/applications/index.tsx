@@ -15,9 +15,11 @@ import {
   applicationsQuery,
   useApplicationRepository,
 } from '@/entities/application';
+import { contactsFor, contactsQuery, useContactRepository } from '@/entities/contact';
+import { ChannelMenu } from '@/features/application-channel/ChannelMenu';
 import { ReasonMenu } from '@/features/application-reason/ReasonMenu';
 import { ApplicationStatusMenu } from '@/features/application-status/ApplicationStatusMenu';
-import { relativeDay } from '@/shared/lib/dates';
+import { isoDate, relativeDay } from '@/shared/lib/dates';
 import { Badge, CompanyLine, PageHeader, Panel, TitleLine } from '@/shared/ui';
 import styles from './ApplicationsPage.module.css';
 
@@ -27,6 +29,23 @@ const features = tableFeatures({
   sortFns: { alphanumeric: sortFn_alphanumeric, text: sortFn_text },
 });
 const helper = createColumnHelper<typeof features, Application>();
+
+/** Who you talk to at the company, from the Contacts tab (the query is shared and cached). */
+function PeopleCell({ application }: { application: Application }) {
+  const { data } = useSuspenseQuery(contactsQuery(useContactRepository()));
+  const people = contactsFor(data.items, application);
+  if (people.length === 0)
+    return <span className={styles.muted}>{application.contact || 'None yet'}</span>;
+  const due = people.filter((p) => p.nextFollowUp !== '' && p.nextFollowUp <= isoDate()).length;
+  return (
+    <div className={styles.companyCell}>
+      <span>{people.map((p) => p.name).join(', ')}</span>
+      <span className={styles.muted}>
+        {due > 0 ? `${due} follow-up due` : people.map((p) => p.status).join(', ')}
+      </span>
+    </div>
+  );
+}
 
 // Columns are defined once at module level: a new array every render would make the table recompute.
 const columns = helper.columns([
@@ -49,6 +68,16 @@ const columns = helper.columns([
         <CompanyLine company={row.original.company} />
       </div>
     ),
+  }),
+  helper.accessor('channel', {
+    header: 'Sent via',
+    enableSorting: false,
+    cell: ({ row }) => <ChannelMenu application={row.original} />,
+  }),
+  helper.accessor('contact', {
+    header: 'People',
+    enableSorting: false,
+    cell: ({ row }) => <PeopleCell application={row.original} />,
   }),
   helper.accessor('location', { header: 'Location', enableSorting: false }),
   helper.accessor('dateApplied', { header: 'Applied', sortFn: 'alphanumeric' }),
@@ -84,7 +113,7 @@ export function ApplicationsPage() {
     <div className={styles.page}>
       <PageHeader
         title="Applications"
-        lede="Every vacancy you marked as applied, and what happened next. Click a row for details."
+        lede="Every vacancy you marked as applied: how it was sent, who you talk to, and what happened next. Click a row for details and people."
       />
       {data.invalid.length > 0 && (
         <p className={styles.warning} role="status">

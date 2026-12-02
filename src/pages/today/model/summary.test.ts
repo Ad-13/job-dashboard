@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Vacancy } from '@/entities/vacancy';
-import { buildTodaySummary } from './summary';
+import { buildTodaySummary, goalStreak } from './summary';
 
 const vacancy = (found: string) => ({ found, status: 'new', tier: 'B', posted: '' }) as Vacancy;
 
@@ -51,5 +51,18 @@ describe('today summary trend', () => {
     expect(summary.weekDays).toEqual([1, 1, 2, 0, 0, 0, 0]);
     expect(summary.week.applied).toBe(4);
     expect(summary.prevWeek.applied).toBe(1);
+  });
+});
+
+describe('goal streak', () => {
+  const days = (counts: Record<string, number>) =>
+    Object.entries(counts).flatMap(([iso, n]) => Array.from({ length: n }, () => iso));
+
+  it('counts working days that reached the goal and skips the weekend', () => {
+    const now = new Date('2026-12-02T10:00:00'); // Wednesday, nothing sent yet today
+    const applied = days({ '2026-12-01': 5, '2026-11-30': 6, '2026-11-27': 5, '2026-11-26': 2 });
+    // Tue + Mon + (weekend skipped) + Fri = 3; Thursday missed the goal.
+    expect(goalStreak(applied, 5, now)).toBe(3);
+    expect(goalStreak([...applied, ...days({ '2026-12-02': 5 })], 5, now)).toBe(4);
   });
 });

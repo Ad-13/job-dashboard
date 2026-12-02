@@ -64,3 +64,19 @@ export const APPLICATION_REASON_OPTIONS: StatusOption[] = APPLICATION_REASONS.ma
   label: reason,
   tone: 'neutral',
 }));
+
+/** How an application was sent (column R of the Applications tab). */
+export const APPLICATION_CHANNELS = [
+  'Company site',
+  'Job board',
+  'LinkedIn Easy Apply',
+  'Recruiter',
+  'Referral',
+  'Email',
+] as const;
+
+export const APPLICATION_CHANNEL_OPTIONS: StatusOption[] = APPLICATION_CHANNELS.map((channel) => ({
+  value: channel,
+  label: channel,
+  tone: 'neutral',
+}));

@@ -1,6 +1,7 @@
 import { QueryClientProvider } from '@tanstack/react-query';
 import { lazy, type ReactNode, Suspense } from 'react';
 import { ApplicationRepositoryContext } from '@/entities/application';
+import { ContactRepositoryContext } from '@/entities/contact';
 import { DocumentReaderContext } from '@/entities/document';
 import { VacancyRepositoryContext } from '@/entities/vacancy';
 import { SheetClientContext } from '@/shared/api/sheet-client-context';
@@ -19,11 +20,13 @@ export function AppProviders({ deps, children }: { deps: AppDeps; children: Reac
     <QueryClientProvider client={deps.queryClient}>
       <VacancyRepositoryContext value={deps.vacancies}>
         <ApplicationRepositoryContext value={deps.applications}>
-          <SheetClientContext value={deps.sheet}>
-            <DocumentReaderContext value={deps.documents}>
-              <ToastProvider>{children}</ToastProvider>
-            </DocumentReaderContext>
-          </SheetClientContext>
+          <ContactRepositoryContext value={deps.contacts}>
+            <SheetClientContext value={deps.sheet}>
+              <DocumentReaderContext value={deps.documents}>
+                <ToastProvider>{children}</ToastProvider>
+              </DocumentReaderContext>
+            </SheetClientContext>
+          </ContactRepositoryContext>
         </ApplicationRepositoryContext>
       </VacancyRepositoryContext>
       <Suspense>

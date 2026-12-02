@@ -1,12 +1,17 @@
-import { useWeeklyGoal, WEEKLY_GOAL_LIMITS, weeklyGoalStore } from '@/shared/lib/weekly-goal';
+import {
+  DAILY_GOAL_LIMITS,
+  dailyGoalStore,
+  useDailyGoal,
+  WORKDAYS_PER_WEEK,
+} from '@/shared/lib/weekly-goal';
 import { Button } from '@/shared/ui';
 import styles from './WeeklyGoalSettings.module.css';
 
-const PRESETS = [5, 10, 15, 20, 30];
+const PRESETS = [3, 5, 8, 10];
 
-/** How many applications per week the Today page counts towards. */
+/** How many applications per working day the Today page counts towards. */
 export function WeeklyGoalSettings() {
-  const goal = useWeeklyGoal();
+  const goal = useDailyGoal();
 
   return (
     <div className={styles.goal}>
@@ -14,20 +19,20 @@ export function WeeklyGoalSettings() {
         <Button
           variant="secondary"
           aria-label="One less"
-          disabled={goal <= WEEKLY_GOAL_LIMITS.min}
-          onClick={() => weeklyGoalStore.set(goal - 1)}
+          disabled={goal <= DAILY_GOAL_LIMITS.min}
+          onClick={() => dailyGoalStore.set(goal - 1)}
         >
           −
         </Button>
         <output className={styles.value} aria-live="polite">
           {goal}
-          <span> per week</span>
+          <span> per day · {goal * WORKDAYS_PER_WEEK} per week</span>
         </output>
         <Button
           variant="secondary"
           aria-label="One more"
-          disabled={goal >= WEEKLY_GOAL_LIMITS.max}
-          onClick={() => weeklyGoalStore.set(goal + 1)}
+          disabled={goal >= DAILY_GOAL_LIMITS.max}
+          onClick={() => dailyGoalStore.set(goal + 1)}
         >
           +
         </Button>
@@ -38,7 +43,7 @@ export function WeeklyGoalSettings() {
             key={preset}
             variant={preset === goal ? 'primary' : 'ghost'}
             aria-pressed={preset === goal}
-            onClick={() => weeklyGoalStore.set(preset)}
+            onClick={() => dailyGoalStore.set(preset)}
           >
             {preset}
           </Button>

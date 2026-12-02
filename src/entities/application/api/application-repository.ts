@@ -9,8 +9,8 @@ import { isClosed } from '../model/presentation';
 type RowRef = Pick<Application, 'rowNumber' | 'company' | 'role'> &
   Partial<Pick<Application, 'reason'>>;
 
-/** Columns the dashboard writes in the Applications tab (B..Q). */
-const WRITABLE = { status: 'L', reason: 'Q' } as const;
+/** Columns the dashboard writes in the Applications tab (B..R). */
+const WRITABLE = { status: 'L', reason: 'Q', channel: 'R' } as const;
 
 /** What a sent vacancy brings into the Applications tab. */
 export interface NewApplication {
@@ -24,6 +24,8 @@ export interface NewApplication {
   cvUrl: string;
   letterUrl: string;
   salary: string;
+  /** How it was sent (column R); empty when not known yet. */
+  channel?: string;
 }
 
 /** Days until the first follow-up reminder of a new application (Next step date). */
@@ -36,6 +38,7 @@ export interface ApplicationRepository {
   list(): Promise<ParsedRows<Application>>;
   updateStatus(application: RowRef, status: string): Promise<void>;
   updateReason(application: RowRef, reason: string): Promise<void>;
+  updateChannel(application: RowRef, channel: string): Promise<void>;
   /**
    * Adds the application below the last row, unless the same company + role is already there.
    * Returns false when it was already tracked, so a second click on "applied" adds nothing.
@@ -68,6 +71,10 @@ export function createApplicationRepository(client: SheetClient): ApplicationRep
       await checkRow(application);
       await client.update(`Applications!${WRITABLE.reason}${application.rowNumber}`, [[reason]]);
     },
+    async updateChannel(application, channel) {
+      await checkRow(application);
+      await client.update(`Applications!${WRITABLE.channel}${application.rowNumber}`, [[channel]]);
+    },
     async create(input) {
       // Read C..D fresh (not from the cache): the sheet may have changed since the list loaded.
       const rows = await client.read(`Applications!C${FIRST_DATA_ROW}:D`);
@@ -75,7 +82,7 @@ export function createApplicationRepository(client: SheetClient): ApplicationRep
       if (rows.some(([company = '', role = '']) => sameKey(company, role) === key)) return false;
 
       const rowNumber = FIRST_DATA_ROW + rows.length;
-      await client.update(`Applications!B${rowNumber}:Q${rowNumber}`, [
+      await client.update(`Applications!B${rowNumber}:R${rowNumber}`, [
         [
           input.dateApplied,
           input.company,
@@ -93,6 +100,7 @@ export function createApplicationRepository(client: SheetClient): ApplicationRep
           '',
           '',
           '',
+          input.channel ?? '',
         ],
       ]);
       return true;
