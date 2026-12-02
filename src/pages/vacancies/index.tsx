@@ -2,6 +2,12 @@ import { useSuspenseQuery } from '@tanstack/react-query';
 import { Search } from 'lucide-react';
 import { useSearchParams } from 'react-router';
 import {
+  applicationsQuery,
+  findApplicationFor,
+  isClosed,
+  useApplicationRepository,
+} from '@/entities/application';
+import {
   packageCommand,
   useVacancyRepository,
   VACANCY_STATUSES,
@@ -15,15 +21,17 @@ import { CopyCommandButton } from '@/features/copy-command/CopyCommandButton';
 import { DeleteVacancyButton } from '@/features/vacancy-delete/DeleteVacancyButton';
 import { DocsMenu } from '@/features/vacancy-documents';
 import { StarToggle } from '@/features/vacancy-star/StarToggle';
-import { StatusMenu } from '@/features/vacancy-status/StatusMenu';
+
 import { useChangeVacancyStatus } from '@/features/vacancy-status/useChangeVacancyStatus';
 import { Badge, Button, PageHeader, Panel, Segmented } from '@/shared/ui';
 import { usePreviewLink } from '@/widgets/vacancy-quick-view/VacancyQuickView';
+import { VacancyStage } from '@/widgets/vacancy-stage/VacancyStage';
 import { SORT_LABELS, sortVacancies, VACANCY_SORTS, type VacancySort } from './model/sort';
 import styles from './VacanciesPage.module.css';
 
 type TierFilter = 'all' | VacancyTier;
-type StatusFilter = 'all' | VacancyStatus;
+/** `closed` = applied, and the application ended (Rejected, No answer, Withdrawn). */
+type StatusFilter = 'all' | 'closed' | VacancyStatus;
 
 /** Filters and sort live in the URL (?tier=A&status=new&sort=starred): they survive navigation. */
 function useFilters() {
@@ -32,7 +40,7 @@ function useFilters() {
     ['A', 'B', 'C'].includes(params.get('tier') ?? '') ? params.get('tier') : 'all'
   ) as TierFilter;
   const rawStatus = params.get('status') ?? 'new';
-  const status = ([...VACANCY_STATUSES, 'all'] as string[]).includes(rawStatus)
+  const status = ([...VACANCY_STATUSES, 'closed', 'all'] as string[]).includes(rawStatus)
     ? (rawStatus as StatusFilter)
     : 'new';
   const sort = (VACANCY_SORTS as readonly string[]).includes(params.get('sort') ?? '')
@@ -60,7 +68,18 @@ export function VacanciesPage() {
   const changeStatus = useChangeVacancyStatus();
   const openPreview = usePreviewLink();
 
-  const byStatus = (s: StatusFilter) => data.items.filter((v) => s === 'all' || v.status === s);
+  const { data: applications } = useSuspenseQuery(applicationsQuery(useApplicationRepository()));
+  // A sent vacancy whose process ended leaves "Applied" and moves to "Closed": no need to delete it,
+  // and it still counts for the weekly goal and analytics.
+  const ended = (v: (typeof data.items)[number]) =>
+    v.status === 'applied' && isClosed(findApplicationFor(applications.items, v)?.status ?? '');
+  const byStatus = (s: StatusFilter) =>
+    data.items.filter((v) => {
+      if (s === 'all') return true;
+      if (s === 'closed') return ended(v);
+      if (s === 'applied') return v.status === 'applied' && !ended(v);
+      return v.status === s;
+    });
   const [params, setParams] = useSearchParams();
   const query = (params.get('q') ?? '').trim().toLowerCase();
   const matches = (v: (typeof data.items)[number]) =>
@@ -116,6 +135,7 @@ export function VacanciesPage() {
             { value: 'applying', label: 'Applying', count: byStatus('applying').length },
             { value: 'paused', label: 'Paused', count: byStatus('paused').length },
             { value: 'applied', label: 'Applied', count: byStatus('applied').length },
+            { value: 'closed', label: 'Closed', count: byStatus('closed').length },
             { value: 'skipped', label: 'Skipped', count: byStatus('skipped').length },
             { value: 'all', label: 'All', count: data.items.length },
           ]}
@@ -158,7 +178,7 @@ export function VacanciesPage() {
               <VacancyRow
                 key={vacancy.id}
                 vacancy={vacancy}
-                status={<StatusMenu vacancy={vacancy} />}
+                status={<VacancyStage vacancy={vacancy} />}
                 star={<StarToggle vacancy={vacancy} />}
                 documents={<DocsMenu vacancy={vacancy} />}
                 actions={

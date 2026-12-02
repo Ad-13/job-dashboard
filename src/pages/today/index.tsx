@@ -11,7 +11,7 @@ import {
 import { CopyCommandButton } from '@/features/copy-command/CopyCommandButton';
 import { DocsMenu } from '@/features/vacancy-documents';
 import { StarToggle } from '@/features/vacancy-star/StarToggle';
-import { StatusMenu } from '@/features/vacancy-status/StatusMenu';
+
 import { SKIN_FEATURES, useAppearance } from '@/shared/lib/appearance';
 import { formatLongDate, relativeDay } from '@/shared/lib/dates';
 import { useWeeklyGoal } from '@/shared/lib/weekly-goal';
@@ -19,6 +19,7 @@ import { Badge, Button, PageHeader, Panel, Stat, StatStrip } from '@/shared/ui';
 import { GoalGauge } from '@/widgets/goal-gauge/GoalGauge';
 import { JobGlobe } from '@/widgets/job-globe/JobGlobe';
 import { usePreviewLink } from '@/widgets/vacancy-quick-view/VacancyQuickView';
+import { VacancyStage } from '@/widgets/vacancy-stage/VacancyStage';
 import { buildTodaySummary } from './model/summary';
 import styles from './TodayPage.module.css';
 import { Spotlight } from './ui/Spotlight';
@@ -126,7 +127,7 @@ export function TodayPage() {
                 <VacancyRow
                   key={vacancy.id}
                   vacancy={vacancy}
-                  status={<StatusMenu vacancy={vacancy} />}
+                  status={<VacancyStage vacancy={vacancy} />}
                   star={<StarToggle vacancy={vacancy} />}
                   documents={<DocsMenu vacancy={vacancy} />}
                   actions={

@@ -8,6 +8,7 @@ export { applicationKeys, applicationsQuery } from './api/queries';
 export { ApplicationRepositoryContext, useApplicationRepository } from './api/repository-context';
 export * from './model/application';
 export { type AppliedVacancyLike, appliedDates } from './model/applied-dates';
+export { findApplicationFor } from './model/match';
 export {
   APPLICATION_REASON_OPTIONS,
   APPLICATION_REASONS,

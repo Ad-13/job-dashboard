@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import type { SheetRow } from '@/shared/api/sheet-client';
+import { sheetDate } from '@/shared/lib/dates';
 import { stableId } from '@/shared/lib/stable-id';
 
 export const VACANCY_TIERS = ['A', 'B', 'C'] as const;
@@ -80,14 +81,14 @@ export function vacancyFromRow(row: SheetRow, rowNumber: number): unknown {
   return {
     id: stableId(link ?? `row-${rowNumber}`),
     rowNumber,
-    found,
+    found: sheetDate(found),
     company,
     title,
     location: location ?? '',
     language: language ?? '',
     source: source ?? '',
     link,
-    posted: posted ?? '',
+    posted: sheetDate(posted),
     tier,
     why: why ?? '',
     flags: (flags ?? '')
@@ -103,7 +104,7 @@ export function vacancyFromRow(row: SheetRow, rowNumber: number): unknown {
     foundUrl: foundUrl ?? '',
     companyUrl: companyUrl ?? '',
     sourceNote: sourceNote ?? '',
-    appliedOn: appliedOn ?? '',
+    appliedOn: sheetDate(appliedOn),
     starred: /^(yes|true|1|x|★)$/i.test((starred ?? '').trim()),
   };
 }

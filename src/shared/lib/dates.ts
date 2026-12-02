@@ -32,6 +32,17 @@ export function isoDate(date: Date = new Date()): string {
 }
 
 /** Monday of the week that contains `date`, at local midnight. */
+/**
+ * A date cell as the dashboard expects it (yyyy-mm-dd). When a date cell has no date format,
+ * the Sheets connector returns the serial number (46356 = 2026-11-30); convert it instead of
+ * rejecting the row. Anything else is returned as is.
+ */
+export function sheetDate(value: string | undefined): string {
+  const raw = (value ?? '').trim();
+  if (!/^\d{5}$/.test(raw)) return raw;
+  return new Date(Date.UTC(1899, 11, 30) + Number(raw) * 86_400_000).toISOString().slice(0, 10);
+}
+
 /** The ISO date `days` after `iso` (local time). */
 export function addDays(iso: string, days: number): string {
   const [y, m, d] = iso.split('-').map(Number);

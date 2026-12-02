@@ -11,10 +11,12 @@ export const TIER: Record<
 };
 
 export const STATUS: Record<VacancyStatus, { tone: BadgeTone; label: string }> = {
-  new: { tone: 'accent', label: 'New' },
+  // One colour per stage across the app: blue = sent (also "Applied" in Applications), orange = in
+  // progress (Applying, HR call, interviews), green = Offer, red = Rejected, grey = inactive.
+  new: { tone: 'note', label: 'New' },
   applying: { tone: 'warning', label: 'Applying' },
-  paused: { tone: 'note', label: 'Paused' },
-  applied: { tone: 'success', label: 'Applied' },
+  paused: { tone: 'neutral', label: 'Paused' },
+  applied: { tone: 'accent', label: 'Applied' },
   skipped: { tone: 'neutral', label: 'Skipped' },
 };
 

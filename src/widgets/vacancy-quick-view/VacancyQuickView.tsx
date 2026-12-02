@@ -14,8 +14,10 @@ import {
 import { CopyCommandButton } from '@/features/copy-command/CopyCommandButton';
 import { VacancyDocuments } from '@/features/vacancy-documents';
 import { VacancyNotes } from '@/features/vacancy-notes/VacancyNotes';
-import { StatusMenu } from '@/features/vacancy-status/StatusMenu';
+
 import { Badge, CompanyLine, TitleLine } from '@/shared/ui';
+// Same-layer import on purpose: the drawer shows the same stage pill as the rows.
+import { VacancyStage } from '../vacancy-stage/VacancyStage';
 import styles from './VacancyQuickView.module.css';
 
 export const PREVIEW_PARAM = 'preview';
@@ -65,7 +67,7 @@ export function VacancyQuickView() {
               <div className={styles.top}>
                 <header className={styles.header}>
                   <div>
-                    <TitleLine status={<StatusMenu vacancy={vacancy} />}>
+                    <TitleLine status={<VacancyStage vacancy={vacancy} />}>
                       <Dialog.Title className={styles.title}>{vacancy.title}</Dialog.Title>
                     </TitleLine>
                     <div className={styles.company}>

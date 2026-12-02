@@ -13,8 +13,9 @@ import {
 import { CopyCommandButton } from '@/features/copy-command/CopyCommandButton';
 import { VacancyDocuments } from '@/features/vacancy-documents';
 import { VacancyNotes } from '@/features/vacancy-notes/VacancyNotes';
-import { StatusMenu } from '@/features/vacancy-status/StatusMenu';
+
 import { Badge, CompanyLine, PageHeader, Panel } from '@/shared/ui';
+import { VacancyStage } from '@/widgets/vacancy-stage/VacancyStage';
 import styles from './VacancyDetailPage.module.css';
 
 export function VacancyDetailPage() {
@@ -38,7 +39,7 @@ export function VacancyDetailPage() {
       </Link>
       <PageHeader
         title={vacancy.title}
-        status={<StatusMenu vacancy={vacancy} />}
+        status={<VacancyStage vacancy={vacancy} />}
         lede={
           <span className={styles.badges}>
             <CompanyLine size="lg" company={vacancy.company} href={vacancyLinks(vacancy).company} />

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { daysUntil, relativeDay } from './dates';
+import { daysUntil, relativeDay, sheetDate } from './dates';
 
 describe('dates', () => {
   const today = new Date(2026, 10, 30, 21, 0);
@@ -14,5 +14,13 @@ describe('dates', () => {
     expect(relativeDay('2026-12-14', today)).toBe('in 14 days');
     expect(relativeDay('2026-11-30', today)).toBe('today');
     expect(relativeDay('2026-11-29', today)).toBe('yesterday');
+  });
+});
+
+describe('sheetDate', () => {
+  it('turns a serial number from an unformatted date cell into an ISO date', () => {
+    expect(sheetDate('46356')).toBe('2026-11-30');
+    expect(sheetDate('2026-12-02')).toBe('2026-12-02');
+    expect(sheetDate(undefined)).toBe('');
   });
 });

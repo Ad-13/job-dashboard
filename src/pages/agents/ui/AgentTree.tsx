@@ -4,9 +4,10 @@ import { useState } from 'react';
 import { useVacancyRepository, vacanciesQuery } from '@/entities/vacancy';
 import { CopyCommandButton } from '@/features/copy-command/CopyCommandButton';
 import { VacancyDocuments } from '@/features/vacancy-documents';
-import { StatusMenu } from '@/features/vacancy-status/StatusMenu';
+
 import { Button, CompanyLine, TitleLine } from '@/shared/ui';
 import { usePreviewLink } from '@/widgets/vacancy-quick-view/VacancyQuickView';
+import { VacancyStage } from '@/widgets/vacancy-stage/VacancyStage';
 import { buildTree, type TreeItem } from '../model/tree';
 import styles from './AgentTree.module.css';
 import { TreeNode, type TreeNodeType } from './TreeNode';
@@ -123,7 +124,7 @@ function Details({ item, items }: { item: TreeItem; items: TreeItem[] }) {
     return (
       <>
         <p className={styles.kicker}>Vacancy · tier {v.tier}</p>
-        <TitleLine status={<StatusMenu vacancy={v} />}>
+        <TitleLine status={<VacancyStage vacancy={v} />}>
           <h3>{v.title}</h3>
         </TitleLine>
         <p>

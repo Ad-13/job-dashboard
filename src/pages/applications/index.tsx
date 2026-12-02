@@ -18,7 +18,7 @@ import {
 import { ReasonMenu } from '@/features/application-reason/ReasonMenu';
 import { ApplicationStatusMenu } from '@/features/application-status/ApplicationStatusMenu';
 import { relativeDay } from '@/shared/lib/dates';
-import { CompanyLine, PageHeader, Panel, TitleLine } from '@/shared/ui';
+import { Badge, CompanyLine, PageHeader, Panel, TitleLine } from '@/shared/ui';
 import styles from './ApplicationsPage.module.css';
 
 const features = tableFeatures({
@@ -86,6 +86,13 @@ export function ApplicationsPage() {
         title="Applications"
         lede="Every vacancy you marked as applied, and what happened next. Click a row for details."
       />
+      {data.invalid.length > 0 && (
+        <p className={styles.warning} role="status">
+          <Badge tone="warning">{data.invalid.length} rows skipped</Badge> Sheet rows{' '}
+          {data.invalid.map((r) => r.rowNumber).join(', ')} could not be read. Check the dates and
+          the status there.
+        </p>
+      )}
       <Panel
         flush
         title={`${data.items.length} ${data.items.length === 1 ? 'application' : 'applications'}`}

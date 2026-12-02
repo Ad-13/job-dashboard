@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import type { SheetRow } from '@/shared/api/sheet-client';
+import { sheetDate } from '@/shared/lib/dates';
 import { stableId } from '@/shared/lib/stable-id';
 
 const optionalDate = z.union([z.iso.date(), z.literal('')]);
@@ -52,16 +53,16 @@ export function applicationFromRow(row: SheetRow, rowNumber: number): unknown {
   return {
     id: stableId(`${company ?? ''}|${role ?? ''}|${rowNumber}`),
     rowNumber,
-    dateApplied: dateApplied ?? '',
+    dateApplied: sheetDate(dateApplied),
     company,
     role,
     location: location ?? '',
     source: source ?? '',
-    postingDate: postingDate ?? '',
+    postingDate: sheetDate(postingDate),
     status,
     salary: salary ?? '',
     nextStep: nextStep ?? '',
-    nextStepDate: nextStepDate ?? '',
+    nextStepDate: sheetDate(nextStepDate),
     contact: contact ?? '',
     notes: notes ?? '',
     reason: reason ?? '',

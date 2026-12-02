@@ -68,13 +68,13 @@ export function createRoutes({
         },
         {
           path: 'vacancies',
-          loader: loadVacancies,
+          loader: loadAll,
           ErrorBoundary: RouteError,
           Component: VacanciesPage,
         },
         {
           path: 'vacancies/:vacancyId',
-          loader: loadVacancies,
+          loader: loadAll,
           ErrorBoundary: RouteError,
           Component: VacancyDetailPage,
         },
