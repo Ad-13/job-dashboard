@@ -2,9 +2,10 @@ import { type ParsedRows, parseRows } from '@/shared/api/parse-rows';
 import type { SheetClient } from '@/shared/api/sheet-client';
 import { StaleRowError } from '@/shared/api/stale-row-error';
 import { FIRST_DATA_ROW, SHEET_RANGES } from '@/shared/config/sheet';
-import { addDays } from '@/shared/lib/dates';
+import { addDays, sheetDate } from '@/shared/lib/dates';
 import { type Application, ApplicationSchema, applicationFromRow } from '../model/application';
 import { isClosed } from '../model/presentation';
+import { isSeparatorRow, separatorsBefore } from '../model/separators';
 
 type RowRef = Pick<Application, 'rowNumber' | 'company' | 'role'> &
   Partial<Pick<Application, 'reason'>>;
@@ -70,7 +71,12 @@ export function createApplicationRepository(client: SheetClient): ApplicationRep
   return {
     async list() {
       const rows = await client.read(SHEET_RANGES.applications);
-      return parseRows(rows, applicationFromRow, ApplicationSchema);
+      // Month and day separators become empty rows: skipped, while row numbers stay aligned.
+      return parseRows(
+        rows.map((row) => (isSeparatorRow(row) ? [] : row)),
+        applicationFromRow,
+        ApplicationSchema,
+      );
     },
     async updateStatus(application, status) {
       await checkRow(application);
@@ -89,13 +95,18 @@ export function createApplicationRepository(client: SheetClient): ApplicationRep
       await client.update(`Applications!${WRITABLE.channel}${application.rowNumber}`, [[channel]]);
     },
     async create(input) {
-      // Read C..D fresh (not from the cache): the sheet may have changed since the list loaded.
-      const rows = await client.read(`Applications!C${FIRST_DATA_ROW}:D`);
+      // Read B..D fresh (not from the cache): the sheet may have changed since the list loaded.
+      const rows = await client.read(`Applications!B${FIRST_DATA_ROW}:D`);
       const key = sameKey(input.company, input.role);
-      if (rows.some(([company = '', role = '']) => sameKey(company, role) === key)) return false;
+      if (rows.some(([, company = '', role = '']) => sameKey(company, role) === key)) return false;
 
+      // A new day (and a new month) starts with its separator rows, like the rows above.
+      const lastApplication = rows.filter((row) => !isSeparatorRow(row) && row[2]?.trim()).at(-1);
+      const separators = separatorsBefore(input.dateApplied, sheetDate(lastApplication?.[0]));
       const rowNumber = FIRST_DATA_ROW + rows.length;
-      await client.update(`Applications!B${rowNumber}:R${rowNumber}`, [
+      const lastRow = rowNumber + separators.length;
+      await client.update(`Applications!B${rowNumber}:R${lastRow}`, [
+        ...separators,
         [
           input.dateApplied,
           companyCell(input.company, input.companyUrl),

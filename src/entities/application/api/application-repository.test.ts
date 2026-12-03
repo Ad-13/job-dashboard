@@ -47,6 +47,32 @@ describe('application repository', () => {
     expect(added).toMatchObject({ status: 'Applied', nextStepDate: '2026-12-16', reason: '' });
   });
 
+  it('starts a new day with a separator row that the list skips', async () => {
+    const { client, repository } = setup();
+    const before = await repository.list();
+    await repository.create({
+      dateApplied: '2027-01-04',
+      company: 'Acme',
+      role: 'Frontend Developer',
+      location: '',
+      source: '',
+      postingDate: '',
+      link: '',
+      cvUrl: '',
+      letterUrl: '',
+      salary: '',
+    });
+    const after = await repository.list();
+    expect(after.invalid).toEqual(before.invalid);
+    expect(after.items).toHaveLength(before.items.length + 1);
+    const acme = after.items.find((a) => a.company === 'Acme');
+    // Month row and day row sit right above the new application.
+    const labels = await client.read(
+      `Applications!B${(acme?.rowNumber ?? 0) - 2}:B${(acme?.rowNumber ?? 0) - 1}`,
+    );
+    expect(labels).toEqual([["'January 2027"], ["'2027-01-04"]]);
+  });
+
   it('links the company name to its website when the vacancy has one', () => {
     expect(companyCell('Divio', 'https://www.divio.com')).toBe(
       '=HYPERLINK("https://www.divio.com","Divio")',

@@ -22,3 +22,4 @@ export {
   isInterview,
 } from './model/presentation';
 export { SAMPLE_APPLICATION_HEADER, SAMPLE_APPLICATION_ROWS } from './model/sample-rows';
+export { isSeparatorRow } from './model/separators';
