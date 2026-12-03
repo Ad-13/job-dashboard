@@ -32,12 +32,13 @@ describe('dialog repository', () => {
     if (!first) throw new Error('no sample row');
     await repository.saveMessages(first, [
       ...first.messages,
-      { id: 'm3', from: 'them', text: 'When can you start?' },
-      { id: 'm4', from: 'me', text: 'Sofort.', better: 'Ich kann sofort anfangen.' },
+      { id: 'm5', from: 'them', kind: 'line', text: 'When can you start?' },
+      { id: 'm6', from: 'me', kind: 'line', text: 'Sofort.' },
+      { id: 'm7', from: 'me', kind: 'better', text: 'Ich kann sofort anfangen.', review: true },
     ]);
     const again = (await repository.list()).items[0];
-    expect(again?.messages.map((m) => m.id)).toEqual(['m1', 'm2', 'm3', 'm4']);
-    expect(again?.messages[3]?.better).toBe('Ich kann sofort anfangen.');
+    expect(again?.messages.map((m) => m.id)).toEqual(['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7']);
+    expect(again?.messages.at(-1)).toMatchObject({ kind: 'better', review: true });
   });
 
   it('refuses to write when the row changed in the sheet', async () => {

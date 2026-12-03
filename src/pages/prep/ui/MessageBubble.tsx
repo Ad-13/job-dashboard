@@ -3,31 +3,23 @@ import { useState } from 'react';
 import type { DialogMessage } from '@/entities/dialog';
 import { Button } from '@/shared/ui';
 import styles from './Dialogs.module.css';
+import { NoteMarkdown } from './NoteMarkdown';
 
 /**
- * `original`: the conversation as it happened; lines can be fixed or removed.
- * `review`: the same lines read-only, with Andrew's layer on top: better answers under
- * his lines and notes on any line.
+ * `original`: the conversation as it happened; real lines can be fixed or removed.
+ * `review`: real lines are read-only; everything Andrew adds (better answers, notes,
+ * rehearsed lines) can be edited, removed, and new entries can be inserted after any entry.
  */
 export type BubbleMode = 'original' | 'review';
 
-interface Props {
-  message: DialogMessage;
-  mode: BubbleMode;
-  /** Label of the other side, e.g. the company name. */
-  themLabel: string;
-  onChange: (message: DialogMessage) => void;
-  onDelete: () => void;
-}
-
-/** Inline editor used for the line itself, the better answer and the note. */
-function Editor({
-  value,
+/** Inline editor for a new entry or for an existing one. */
+export function Editor({
+  value = '',
   placeholder,
   onSave,
   onCancel,
 }: {
-  value: string;
+  value?: string;
   placeholder: string;
   onSave: (text: string) => void;
   onCancel: () => void;
@@ -56,6 +48,7 @@ function Editor({
         }}
       />
       <div className={styles.editorActions}>
+        <span className={styles.hint}>Cmd+Enter saves, Esc cancels</span>
         <Button variant="ghost" onClick={onCancel}>
           Cancel
         </Button>
@@ -67,138 +60,110 @@ function Editor({
   );
 }
 
-/** Sets or clears an optional field: an empty text removes the key instead of storing "". */
-function withField(message: DialogMessage, key: 'better' | 'note', value: string): DialogMessage {
-  const { [key]: _old, ...rest } = message;
-  return value ? { ...rest, [key]: value } : rest;
+interface Props {
+  entry: DialogMessage;
+  mode: BubbleMode;
+  /** Label of the other side, e.g. the company name. */
+  themLabel: string;
+  onEdit: (text: string) => void;
+  onDelete: () => void;
+  /** Review mode: open an editor for a new note or better answer right after this entry. */
+  onAddAfter?: (kind: 'note' | 'better') => void;
 }
 
+const PLACEHOLDER: Record<DialogMessage['kind'], string> = {
+  line: 'What was said',
+  better: 'How I would answer next time',
+  note: 'My note',
+};
+
 /**
- * One line of the conversation. The other side sits on the left, Andrew on the right,
- * like in a messenger.
+ * One entry of the conversation. The other side sits on the left, Andrew on the right, like in
+ * a messenger. Better answers are green, notes yellow; rehearsed lines have a dashed outline.
+ * The tools appear on hover (always visible on touch screens).
  */
-export function MessageBubble({ message, mode, themLabel, onChange, onDelete }: Props) {
-  const [editing, setEditing] = useState<'text' | 'better' | 'note' | null>(null);
-  const mine = message.from === 'me';
+export function MessageBubble({ entry, mode, themLabel, onEdit, onDelete, onAddAfter }: Props) {
+  const [editing, setEditing] = useState(false);
   const review = mode === 'review';
+  const mine = entry.from === 'me';
+  // Real lines are fixed in the Dialog view only; the review layer is edited in Review.
+  const editable = review ? Boolean(entry.review) : true;
 
-  const bubble =
-    editing === 'text' ? (
-      <Editor
-        value={message.text}
-        placeholder="What was said"
-        onCancel={() => setEditing(null)}
-        onSave={(text) => {
-          if (text) onChange({ ...message, text });
-          setEditing(null);
-        }}
-      />
+  const speaker =
+    entry.kind === 'better' ? (
+      <>
+        <Check size={13} aria-hidden /> Better answer
+      </>
+    ) : entry.kind === 'note' ? (
+      <>
+        <StickyNote size={13} aria-hidden /> Note
+      </>
     ) : (
-      <div className={styles.bubble}>
-        <span className={styles.speaker}>{mine ? 'Me' : themLabel}</span>
-        <p className={styles.text}>{message.text}</p>
-      </div>
+      <>
+        {mine ? 'Me' : themLabel}
+        {entry.review && ' · rehearsal'}
+      </>
     );
 
-  if (!review) {
-    return (
-      <li className={styles.line} data-from={message.from}>
-        <div className={styles.bubbleWrap}>
-          {bubble}
-          <div className={styles.tools}>
-            <button
-              type="button"
-              className={styles.tool}
-              onClick={() => setEditing('text')}
-              aria-label="Edit line"
-            >
-              <Pencil size={14} aria-hidden />
-            </button>
-            <button
-              type="button"
-              className={styles.tool}
-              onClick={onDelete}
-              aria-label="Delete line"
-            >
-              <Trash2 size={14} aria-hidden />
-            </button>
-          </div>
-        </div>
-      </li>
-    );
-  }
+  const boxClass =
+    entry.kind === 'better' ? styles.better : entry.kind === 'note' ? styles.note : styles.bubble;
 
   return (
-    <li className={styles.line} data-from={message.from}>
-      {bubble}
-
-      {mine &&
-        (editing === 'better' ? (
+    <li className={styles.line} data-from={entry.from} data-kind={entry.kind}>
+      <div className={styles.bubbleWrap}>
+        {editing ? (
           <Editor
-            value={message.better ?? ''}
-            placeholder="How I would answer next time"
-            onCancel={() => setEditing(null)}
-            onSave={(better) => {
-              onChange(withField(message, 'better', better));
-              setEditing(null);
+            value={entry.text}
+            placeholder={PLACEHOLDER[entry.kind]}
+            onCancel={() => setEditing(false)}
+            onSave={(text) => {
+              if (text) onEdit(text);
+              setEditing(false);
             }}
           />
         ) : (
-          message.better && (
-            <button
-              type="button"
-              className={styles.better}
-              onClick={() => setEditing('better')}
-              title="Edit the better answer"
-            >
-              <span className={styles.speaker}>
-                <Check size={13} aria-hidden /> Better answer
-              </span>
-              <span className={styles.text}>{message.better}</span>
-            </button>
-          )
-        ))}
-
-      {editing === 'note' ? (
-        <Editor
-          value={message.note ?? ''}
-          placeholder="My note on this line"
-          onCancel={() => setEditing(null)}
-          onSave={(note) => {
-            onChange(withField(message, 'note', note));
-            setEditing(null);
-          }}
-        />
-      ) : (
-        message.note && (
-          <button
-            type="button"
-            className={styles.note}
-            onClick={() => setEditing('note')}
-            title="Edit the note"
-          >
-            <span className={styles.speaker}>
-              <StickyNote size={13} aria-hidden /> Note
-            </span>
-            <span className={styles.text}>{message.note}</span>
-          </button>
-        )
-      )}
-
-      {editing === null && (
-        <div className={styles.reviewTools}>
-          {mine && !message.better && (
-            <button type="button" className={styles.addTool} onClick={() => setEditing('better')}>
-              <Sparkles size={14} aria-hidden /> Better answer
-            </button>
-          )}
-          {!message.note && (
-            <button type="button" className={styles.addTool} onClick={() => setEditing('note')}>
-              <MessageSquarePlus size={14} aria-hidden /> Note
-            </button>
-          )}
-        </div>
-      )}
+          <div className={boxClass} data-rehearsal={entry.kind === 'line' && entry.review}>
+            <span className={styles.speaker}>{speaker}</span>
+            <div className={styles.text}>
+              <NoteMarkdown>{entry.text}</NoteMarkdown>
+            </div>
+          </div>
+        )}
+        {!editing && (
+          <div className={styles.tools}>
+            {review && onAddAfter && (
+              <button type="button" className={styles.tool} onClick={() => onAddAfter('note')}>
+                <MessageSquarePlus size={14} aria-hidden /> Note
+              </button>
+            )}
+            {review && onAddAfter && mine && entry.kind === 'line' && (
+              <button type="button" className={styles.tool} onClick={() => onAddAfter('better')}>
+                <Sparkles size={14} aria-hidden /> Better answer
+              </button>
+            )}
+            {editable && (
+              <>
+                <button
+                  type="button"
+                  className={styles.tool}
+                  onClick={() => setEditing(true)}
+                  aria-label="Edit"
+                >
+                  <Pencil size={14} aria-hidden />
+                </button>
+                <button
+                  type="button"
+                  className={styles.tool}
+                  onClick={onDelete}
+                  aria-label="Delete"
+                >
+                  <Trash2 size={14} aria-hidden />
+                </button>
+              </>
+            )}
+          </div>
+        )}
+      </div>
     </li>
   );
 }

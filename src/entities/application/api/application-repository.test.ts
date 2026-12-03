@@ -4,7 +4,7 @@ import { createBatchingSheetClient } from '@/shared/api/sheet-client';
 import { StaleRowError } from '@/shared/api/stale-row-error';
 import { SHEET_RANGES } from '@/shared/config/sheet';
 import { SAMPLE_APPLICATION_ROWS } from '../model/sample-rows';
-import { createApplicationRepository } from './application-repository';
+import { companyCell, createApplicationRepository } from './application-repository';
 
 function setup() {
   const transport = createFakeSheetTransport({
@@ -45,6 +45,17 @@ describe('application repository', () => {
 
     const added = (await repository.list()).items.find((a) => a.company === 'Neuffer');
     expect(added).toMatchObject({ status: 'Applied', nextStepDate: '2026-12-16', reason: '' });
+  });
+
+  it('links the company name to its website when the vacancy has one', () => {
+    expect(companyCell('Divio', 'https://www.divio.com')).toBe(
+      '=HYPERLINK("https://www.divio.com","Divio")',
+    );
+    expect(companyCell('Say "Hi" GmbH', 'https://hi.de')).toBe(
+      '=HYPERLINK("https://hi.de","Say ""Hi"" GmbH")',
+    );
+    expect(companyCell('Divio', '')).toBe('Divio');
+    expect(companyCell('Divio', 'javascript:alert(1)')).toBe('Divio');
   });
 
   it('keeps a reason only while the process is closed', async () => {

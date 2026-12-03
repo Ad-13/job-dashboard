@@ -24,12 +24,25 @@ export interface NewApplication {
   cvUrl: string;
   letterUrl: string;
   salary: string;
+  /** The company website (vacancy column T). When known, the company name becomes a link to it. */
+  companyUrl?: string;
   /** How it was sent (column R); empty when not known yet. */
   channel?: string;
 }
 
 /** Days until the first follow-up reminder of a new application (Next step date). */
 const FOLLOW_UP_DAYS = 14;
+
+/**
+ * The company cell: a HYPERLINK to the company site when known (Ad, 03.12: every company in the
+ * tracker should open its website), else plain text. Readers get the label back, so matching by
+ * company name keeps working.
+ */
+export function companyCell(company: string, url?: string): string {
+  if (!url || !/^https?:\/\//.test(url)) return company;
+  const quote = (text: string) => text.replaceAll('"', '""');
+  return `=HYPERLINK("${quote(url)}","${quote(company)}")`;
+}
 
 const sameKey = (company: string, role: string) =>
   `${company.trim().toLowerCase()}|${role.trim().toLowerCase()}`;
@@ -85,7 +98,7 @@ export function createApplicationRepository(client: SheetClient): ApplicationRep
       await client.update(`Applications!B${rowNumber}:R${rowNumber}`, [
         [
           input.dateApplied,
-          input.company,
+          companyCell(input.company, input.companyUrl),
           input.role,
           input.location,
           input.source,

@@ -1,5 +1,5 @@
 import { MessageSquare } from 'lucide-react';
-import { type Dialog, isPractice, outcomeTone } from '@/entities/dialog';
+import { type Dialog, isPractice, originalLines, outcomeTone } from '@/entities/dialog';
 import { Badge } from '@/shared/ui';
 import styles from './Dialogs.module.css';
 
@@ -37,7 +37,7 @@ export function DialogList({
             <span className={styles.itemMeta}>
               {dialog.date}
               <span>
-                <MessageSquare size={12} aria-hidden /> {dialog.messages.length}
+                <MessageSquare size={12} aria-hidden /> {originalLines(dialog.messages).length}
               </span>
             </span>
           </button>

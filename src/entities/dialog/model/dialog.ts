@@ -4,17 +4,19 @@ import { sheetDate } from '@/shared/lib/dates';
 import { stableId } from '@/shared/lib/stable-id';
 
 /**
- * One line of a conversation. `them` is the other side (recruiter, interviewer),
- * `me` is Andrew. `text` is what was really said and stays untouched in the review.
- * The review layer sits next to it: `better` is the answer he would give next time
- * (only on his own lines), `note` is a remark on any line ("he meant X", "say this slower").
+ * One entry of a conversation, in display order.
+ * - `line`: something said. `them` is the other side (recruiter, interviewer), `me` is Andrew.
+ * - `better`: how Andrew would answer next time; sits right after the line it improves.
+ * - `note`: a remark, placed after the entry it is about.
+ * `review` marks entries of the review layer (better answers, notes, rehearsed lines). The Dialog
+ * view shows only real lines (`line` without `review`), so the original stays as it was said.
  */
 export const DialogMessageSchema = z.object({
   id: z.string().min(1),
   from: z.enum(['them', 'me']),
+  kind: z.enum(['line', 'better', 'note']),
   text: z.string(),
-  better: z.string().optional(),
-  note: z.string().optional(),
+  review: z.boolean().optional(),
 });
 export type DialogMessage = z.infer<typeof DialogMessageSchema>;
 
@@ -48,6 +50,31 @@ export function messagesFromCell(cell: string | undefined): unknown[] | null {
   }
 }
 
+/**
+ * Brings stored entries to the current shape. The first version kept the better answer and one
+ * note as fields of a line (`{ text, better, note }`); those become their own entries right
+ * after the line, so old rows keep working and are saved in the new shape on the next edit.
+ */
+export function normalizeMessages(raw: readonly unknown[]): unknown[] {
+  return raw.flatMap((item) => {
+    if (typeof item !== 'object' || item === null) return [item];
+    const { better, note, kind, ...line } = item as Record<string, unknown>;
+    const out: unknown[] = [{ ...line, kind: kind ?? 'line' }];
+    const id = String(line.id ?? '');
+    if (typeof better === 'string' && better) {
+      out.push({ id: `${id}-better`, from: 'me', kind: 'better', text: better, review: true });
+    }
+    if (typeof note === 'string' && note) {
+      out.push({ id: `${id}-note`, from: line.from, kind: 'note', text: note, review: true });
+    }
+    return out;
+  });
+}
+
+/** Lines of the real conversation, without the review layer. */
+export const originalLines = (messages: readonly DialogMessage[]) =>
+  messages.filter((m) => m.kind === 'line' && !m.review);
+
 export const messagesToCell = (messages: readonly DialogMessage[]) => JSON.stringify(messages);
 
 export const splitTags = (cell: string | undefined) =>
@@ -69,7 +96,7 @@ export function dialogFromRow(row: SheetRow, rowNumber: number): unknown {
     tags: splitTags(tags),
     notes: notes ?? '',
     // An unreadable cell fails the schema, so the row shows up in "rows skipped" instead of losing lines.
-    messages: messagesFromCell(messages),
+    messages: ((raw) => (raw ? normalizeMessages(raw) : raw))(messagesFromCell(messages)),
   };
 }
 

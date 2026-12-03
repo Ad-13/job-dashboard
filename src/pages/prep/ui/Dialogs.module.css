@@ -269,16 +269,12 @@
   border-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
 }
 
-/* Review layer: shown as buttons so a click opens the editor. */
+/* Review layer */
 .better,
 .note {
   display: flex;
   flex-direction: column;
   max-width: 100%;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
 }
 
 .better {
@@ -292,32 +288,6 @@
   border: 1px dashed var(--color-warning);
   border-radius: 14px;
   background: var(--color-warning-soft);
-}
-
-.reviewTools {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1);
-}
-
-.addTool {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px 8px;
-  border: 1px dashed var(--color-line-strong);
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--color-text-muted);
-  font: inherit;
-  font-size: 12px;
-  cursor: pointer;
-  transition: var(--transition-colors);
-
-  &:hover {
-    border-color: var(--color-accent);
-    color: var(--color-accent);
-  }
 }
 
 .speaker {
@@ -341,7 +311,6 @@
 
 .text {
   margin: 2px 0 0;
-  white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
@@ -384,6 +353,7 @@
 
 .editorActions {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
   gap: var(--space-2);
 }
@@ -428,4 +398,99 @@
   &:hover {
     color: var(--color-text);
   }
+}
+
+/* A rehearsed line: what could have been said, not what was said. */
+.bubble[data-rehearsal="true"] {
+  border-style: dashed;
+  border-color: var(--color-line-strong);
+}
+
+/* Notes and details: read view */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+
+  & dt {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  & dd {
+    margin: 2px 0 0;
+    font-weight: 600;
+  }
+}
+
+.tagRow {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.notesBox {
+  padding: var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-m);
+  background: var(--color-surface-raised);
+}
+
+.markdown {
+  line-height: 1.55;
+
+  & > :first-child {
+    margin-top: 0;
+  }
+
+  & > :last-child {
+    margin-bottom: 0;
+  }
+
+  & h1,
+  & h2,
+  & h3 {
+    margin: var(--space-4) 0 var(--space-2);
+    font-size: 1.05rem;
+  }
+
+  & p,
+  & ul,
+  & ol {
+    margin: 0 0 var(--space-2);
+  }
+
+  & ul,
+  & ol {
+    padding-left: 1.3em;
+  }
+
+  & code {
+    padding: 1px 5px;
+    border-radius: var(--radius-xs);
+    background: var(--color-surface);
+    font-size: 0.9em;
+  }
+
+  & blockquote {
+    margin: 0 0 var(--space-2);
+    padding-left: var(--space-3);
+    border-left: 3px solid var(--color-accent);
+    color: var(--color-text-muted);
+  }
+
+  & a {
+    color: var(--color-accent);
+  }
+}
+
+.mono {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 13px;
+}
+
+/* After .hint on purpose: inside the editor the hint pushes the buttons to the right. */
+.editorActions .hint {
+  margin-right: auto;
 }

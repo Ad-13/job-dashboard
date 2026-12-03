@@ -40,6 +40,7 @@ export function useChangeVacancyStatus() {
         cvUrl: vacancy.cvUrl,
         letterUrl: vacancy.letterUrl,
         salary: vacancy.salary,
+        companyUrl: vacancy.companyUrl,
       });
       return { added };
     },
