@@ -11,6 +11,12 @@ import {
   SAMPLE_CONTACT_HEADER,
   SAMPLE_CONTACT_ROWS,
 } from '@/entities/contact';
+import {
+  createDialogRepository,
+  type DialogRepository,
+  SAMPLE_DIALOG_HEADER,
+  SAMPLE_DIALOG_ROWS,
+} from '@/entities/dialog';
 import { SAMPLE_DOCUMENTS } from '@/entities/document';
 import {
   createVacancyRepository,
@@ -32,7 +38,12 @@ import {
   type SheetTransport,
 } from '@/shared/api/sheet-client';
 import { env } from '@/shared/config/env';
-import { SHEET_RANGES, SPREADSHEET_ID } from '@/shared/config/sheet';
+import {
+  PREP_RANGES,
+  PREP_SPREADSHEET_ID,
+  SHEET_RANGES,
+  SPREADSHEET_ID,
+} from '@/shared/config/sheet';
 
 /** Everything the app needs from the outside world, created once at startup. */
 export interface AppDeps {
@@ -40,6 +51,7 @@ export interface AppDeps {
   vacancies: VacancyRepository;
   applications: ApplicationRepository;
   contacts: ContactRepository;
+  dialogs: DialogRepository;
   /** The raw sheet, for the read-only Sheet page. */
   sheet: SheetClient;
   /** CVs and letters from Google Drive, for the read-only document reader. */
@@ -55,6 +67,8 @@ export function createSampleTransport(latencyMs = 0): SheetTransport {
       [SHEET_RANGES.applications]: SAMPLE_APPLICATION_ROWS,
       'Contacts!B2:L2': [SAMPLE_CONTACT_HEADER],
       [SHEET_RANGES.contacts]: SAMPLE_CONTACT_ROWS,
+      'Dialogs!B2:I2': [SAMPLE_DIALOG_HEADER],
+      [PREP_RANGES.dialogs]: SAMPLE_DIALOG_ROWS,
     },
     { latencyMs },
   );
@@ -63,6 +77,7 @@ export function createSampleTransport(latencyMs = 0): SheetTransport {
 export function createAppDeps(
   transport?: SheetTransport,
   documentReader?: DocumentReader,
+  prepTransport?: SheetTransport,
 ): AppDeps {
   const sheetTransport =
     transport ??
@@ -75,6 +90,14 @@ export function createAppDeps(
       ? createClaudeDocumentReader()
       : createFakeDocumentReader(SAMPLE_DOCUMENTS, { latencyMs: 250 }));
   const client = createBatchingSheetClient(sheetTransport);
+  // Prep data sits in a second spreadsheet. Tests and the sample build pass one transport
+  // that holds every range, so the prep client falls back to it.
+  const prepClient = createBatchingSheetClient(
+    prepTransport ??
+      (transport === undefined && env.VITE_DATA_SOURCE === 'sheets'
+        ? createClaudeSheetTransport(PREP_SPREADSHEET_ID)
+        : sheetTransport),
+  );
 
   return {
     // Sheet data changes only when the chat or the user edits it: one minute of freshness
@@ -92,6 +115,7 @@ export function createAppDeps(
     vacancies: createVacancyRepository(client),
     applications: createApplicationRepository(client),
     contacts: createContactRepository(client),
+    dialogs: createDialogRepository(prepClient),
     sheet: client,
     documents,
   };

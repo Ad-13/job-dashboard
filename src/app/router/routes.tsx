@@ -1,6 +1,7 @@
 import type { RouteObject } from 'react-router';
 import { applicationsQuery } from '@/entities/application';
 import { contactsQuery } from '@/entities/contact';
+import { dialogsQuery } from '@/entities/dialog';
 import { vacanciesQuery } from '@/entities/vacancy';
 import { AgentsPage } from '@/pages/agents';
 import { AnalyticsPage } from '@/pages/analytics';
@@ -8,6 +9,7 @@ import { ApplicationDetailPage } from '@/pages/application-detail';
 import { ApplicationsPage } from '@/pages/applications';
 import { GuidePage } from '@/pages/guide';
 import { NotFoundPage } from '@/pages/not-found';
+import { PrepPage } from '@/pages/prep';
 import { SettingsPage } from '@/pages/settings';
 import { SHEET_TABS, SheetPage, sheetGridQuery } from '@/pages/sheet';
 import { SourcesPage } from '@/pages/sources';
@@ -40,6 +42,7 @@ export function createRoutes({
   vacancies,
   applications,
   contacts,
+  dialogs,
   sheet,
 }: AppDeps): RouteObject[] {
   const loadVacancies = () =>
@@ -47,6 +50,7 @@ export function createRoutes({
   const loadApplications = () =>
     queryClient.query({ ...applicationsQuery(applications), staleTime: 'static' });
   const loadContacts = () => queryClient.query({ ...contactsQuery(contacts), staleTime: 'static' });
+  const loadDialogs = () => queryClient.query({ ...dialogsQuery(dialogs), staleTime: 'static' });
   const loadAll = () => Promise.all([loadVacancies(), loadApplications(), loadContacts()]);
   const loadApplicationsWithContacts = () => Promise.all([loadApplications(), loadContacts()]);
   // Both tabs at once: three ranges in one tick, one batch; switching tabs then never waits.
@@ -93,6 +97,12 @@ export function createRoutes({
           loader: loadApplicationsWithContacts,
           ErrorBoundary: RouteError,
           Component: ApplicationDetailPage,
+        },
+        {
+          path: 'prep',
+          loader: loadDialogs,
+          ErrorBoundary: RouteError,
+          Component: PrepPage,
         },
         {
           path: 'sheet',

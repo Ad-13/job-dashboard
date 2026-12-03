@@ -84,3 +84,16 @@
   margin: 0;
   color: var(--color-text-muted);
 }
+
+.headLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-text);
+  }
+}

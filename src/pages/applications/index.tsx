@@ -8,7 +8,7 @@ import {
   tableFeatures,
   useTable,
 } from '@tanstack/react-table';
-import { ArrowDown, ArrowUp } from 'lucide-react';
+import { ArrowDown, ArrowUp, ExternalLink } from 'lucide-react';
 import { useNavigate } from 'react-router';
 import {
   type Application,
@@ -19,6 +19,7 @@ import { contactsFor, contactsQuery, useContactRepository } from '@/entities/con
 import { ChannelMenu } from '@/features/application-channel/ChannelMenu';
 import { ReasonMenu } from '@/features/application-reason/ReasonMenu';
 import { ApplicationStatusMenu } from '@/features/application-status/ApplicationStatusMenu';
+import { REPORT_SHEET_URL } from '@/shared/config/sheet';
 import { isoDate, relativeDay } from '@/shared/lib/dates';
 import { Badge, CompanyLine, PageHeader, Panel, TitleLine } from '@/shared/ui';
 import styles from './ApplicationsPage.module.css';
@@ -114,6 +115,17 @@ export function ApplicationsPage() {
       <PageHeader
         title="Applications"
         lede="Every vacancy you marked as applied: how it was sent, who you talk to, and what happened next. Click a row for details and people."
+        aside={
+          <a
+            className={styles.headLink}
+            href={REPORT_SHEET_URL}
+            target="_blank"
+            rel="noreferrer noopener"
+            title="Bewerbungsnachweis: the Applications tab grouped by month, German labels, without notes and salary. File, Download, PDF there."
+          >
+            Jobcenter report <ExternalLink size={13} aria-hidden />
+          </a>
+        }
       />
       {data.invalid.length > 0 && (
         <p className={styles.warning} role="status">
