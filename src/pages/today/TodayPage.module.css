@@ -196,3 +196,9 @@
     justify-items: start;
   }
 }
+
+/* Several links in one panel header, kept together on the right. */
+.panelLinks {
+  display: flex;
+  gap: var(--space-4);
+}

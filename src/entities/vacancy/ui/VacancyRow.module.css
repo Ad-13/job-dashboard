@@ -15,6 +15,24 @@
   &:hover {
     background: color-mix(in srgb, var(--color-surface-raised) 55%, transparent);
   }
+
+  /* Found by today's /job-digest: a thin accent bar, so the new batch is visible at a glance. */
+  &[data-fresh] {
+    box-shadow: inset 3px 0 0 var(--color-accent);
+  }
+}
+
+/* "New today" label next to the title. Outline only, so it does not compete with the status pill. */
+.today {
+  flex: none;
+  padding: 0 7px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: var(--color-accent);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
 }
 
 .body {

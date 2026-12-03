@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { postedLabel } from '@/shared/lib/dates';
 import { Badge, CompanyLine, Lamp, TitleLine } from '@/shared/ui';
+import { isFoundToday } from '../model/freshness';
 import { vacancyLinks } from '../model/links';
 import { TIER } from '../model/presentation';
 import type { Vacancy } from '../model/vacancy';
@@ -26,12 +27,14 @@ export function VacancyRow({
   documents?: ReactNode;
 }) {
   const tier = TIER[vacancy.tier];
+  const fresh = isFoundToday(vacancy);
   const meta = [vacancy.location, vacancy.language, postedLabel(vacancy.posted)]
     .filter(Boolean)
     .join(' · ');
 
   return (
-    <li className={styles.row}>
+    // `data-fresh` draws an accent bar on the left: today's digest stands out from earlier ones.
+    <li className={styles.row} data-fresh={fresh || undefined}>
       <Lamp state={tier.lamp} label={`Tier ${vacancy.tier}: ${tier.label}`} />
       <div className={styles.body}>
         <TitleLine status={status}>
@@ -39,6 +42,11 @@ export function VacancyRow({
           <Link to={`/vacancies/${vacancy.id}`} className={styles.title}>
             {vacancy.title}
           </Link>
+          {fresh && (
+            <span className={styles.today} title={`Found by /job-digest today (${vacancy.found})`}>
+              New today
+            </span>
+          )}
         </TitleLine>
         {/* Line 2: where the vacancy lives (posting, aggregator, source check). Line 3: the company. */}
         <div className={styles.links}>

@@ -8,6 +8,7 @@ import {
   useApplicationRepository,
 } from '@/entities/application';
 import {
+  isFoundToday,
   packageCommand,
   useVacancyRepository,
   VACANCY_STATUSES,
@@ -32,8 +33,10 @@ import styles from './VacanciesPage.module.css';
 type TierFilter = 'all' | VacancyTier;
 /** `closed` = applied, and the application ended (Rejected, No answer, Withdrawn). */
 type StatusFilter = 'all' | 'closed' | VacancyStatus;
+/** `today` = only rows the latest /job-digest saved today, so a new batch is not lost among older ones. */
+type FoundFilter = 'any' | 'today';
 
-/** Filters and sort live in the URL (?tier=A&status=new&sort=starred): they survive navigation. */
+/** Filters and sort live in the URL (?tier=A&status=new&found=today&sort=starred): they survive navigation. */
 function useFilters() {
   const [params, setParams] = useSearchParams();
   const tier = (
@@ -46,7 +49,8 @@ function useFilters() {
   const sort = (VACANCY_SORTS as readonly string[]).includes(params.get('sort') ?? '')
     ? (params.get('sort') as VacancySort)
     : 'recommended';
-  const set = (key: 'tier' | 'status' | 'sort', value: string) =>
+  const found: FoundFilter = params.get('found') === 'today' ? 'today' : 'any';
+  const set = (key: 'tier' | 'status' | 'sort' | 'found', value: string) =>
     setParams((prev) => {
       const next = new URLSearchParams(prev);
       next.set(key, value);
@@ -59,12 +63,14 @@ function useFilters() {
     setStatus: (v: StatusFilter) => set('status', v),
     sort,
     setSort: (v: VacancySort) => set('sort', v),
+    found,
+    setFound: (v: FoundFilter) => set('found', v),
   };
 }
 
 export function VacanciesPage() {
   const { data } = useSuspenseQuery(vacanciesQuery(useVacancyRepository()));
-  const { tier, status, setTier, setStatus, sort, setSort } = useFilters();
+  const { tier, status, setTier, setStatus, sort, setSort, found, setFound } = useFilters();
   const changeStatus = useChangeVacancyStatus();
   const openPreview = usePreviewLink();
 
@@ -84,13 +90,16 @@ export function VacanciesPage() {
   const query = (params.get('q') ?? '').trim().toLowerCase();
   const matches = (v: (typeof data.items)[number]) =>
     query === '' || `${v.title} ${v.company}`.toLowerCase().includes(query);
+  const inFound = (v: (typeof data.items)[number]) => found === 'any' || isFoundToday(v);
   const visible = sortVacancies(
     byStatus(status)
+      .filter(inFound)
       .filter((v) => tier === 'all' || v.tier === tier)
       .filter(matches),
     sort,
   );
-  const inStatus = byStatus(status);
+  const inStatus = byStatus(status).filter(inFound);
+  const foundTodayInStatus = byStatus(status).filter((v) => isFoundToday(v)).length;
 
   return (
     <div className={styles.page}>
@@ -138,6 +147,15 @@ export function VacanciesPage() {
             { value: 'closed', label: 'Closed', count: byStatus('closed').length },
             { value: 'skipped', label: 'Skipped', count: byStatus('skipped').length },
             { value: 'all', label: 'All', count: data.items.length },
+          ]}
+        />
+        <Segmented
+          label="Found"
+          value={found}
+          onChange={setFound}
+          options={[
+            { value: 'any', label: 'Any day' },
+            { value: 'today', label: 'New today', count: foundTodayInStatus },
           ]}
         />
         <Segmented

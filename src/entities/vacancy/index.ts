@@ -9,6 +9,7 @@ export {
 } from './api/vacancy-repository';
 export { packageCommand } from './model/command';
 export { hasDocuments, type VacancyDocument, vacancyDocuments } from './model/documents';
+export { isFoundToday } from './model/freshness';
 export { hostOf, vacancyLinks } from './model/links';
 export { STATUS, TIER, VACANCY_STATUS_OPTIONS } from './model/presentation';
 export { SAMPLE_VACANCY_HEADER, SAMPLE_VACANCY_ROWS } from './model/sample-rows';

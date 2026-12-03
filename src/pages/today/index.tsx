@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { applicationsQuery, useApplicationRepository } from '@/entities/application';
 import { contactsFor, contactsQuery, useContactRepository } from '@/entities/contact';
 import {
+  isFoundToday,
   packageCommand,
   useVacancyRepository,
   VacancyList,
@@ -48,6 +49,8 @@ export function TodayPage() {
     contacts.items,
     dailyGoal,
   );
+  // Today's /job-digest batch (new rows only), linked to the Vacancies filter.
+  const foundToday = vacancies.items.filter((v) => v.status === 'new' && isFoundToday(v)).length;
   const applicationOf = (contact: (typeof contacts.items)[number]) =>
     applications.items.find((a) => contactsFor([contact], a).length > 0);
   const maxFunnel = Math.max(1, ...summary.funnel.map((s) => s.count));
@@ -134,9 +137,16 @@ export function TodayPage() {
           flush
           title="Apply today"
           actions={
-            <Link to="/vacancies" className={styles.panelLink}>
-              All vacancies
-            </Link>
+            <span className={styles.panelLinks}>
+              {foundToday > 0 && (
+                <Link to="/vacancies?status=new&found=today" className={styles.panelLink}>
+                  {foundToday} new today
+                </Link>
+              )}
+              <Link to="/vacancies" className={styles.panelLink}>
+                All vacancies
+              </Link>
+            </span>
           }
         >
           {summary.toApply.length === 0 ? (
